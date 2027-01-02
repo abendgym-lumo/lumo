@@ -8,7 +8,7 @@
    Lernpfad v-<Name> und Aufgabenpaket pk-<Name> stehen gemeinsam als <Name>. */
 const AHS_PLAN = (() => {
   const P = {
-    '5': { n: 'ph1-grundlagen po-energie ph1-leistung po-kraftwerke po-pv po-mobil po-treibhaus po-klima po-klimahandeln ph1-strom ph1-schaltung po-haushalt po-feldalltag po-spulekond po-diode po-transistor po-mini', x: '' },
+    '5': { n: 'ph1-grundlagen po-energie ph1-leistung po-kraftwerke po-pv po-mobil po-treibhaus po-klima po-klimahandeln ph1-strom ph1-schaltung po-haushalt po-feldalltag po-spulekond po-diode po-transistor po-mini', x: 'po-kraftarbeit ph1-energie' },
     '6g': { n: 'po-groessen ph1-grundlagen ph1-bewegung ph1-fall ph1-newton ph1-kraefte ph1-impuls ph1-rotation ph1-energie ph1-leistung po-waerme po-entropie ph1-schwingung ph1-resonanz ph1-wellen ph1-schall ph1-strom ph1-schaltung',
       x: 'po-drehmoment po-brechung po-batterie ph1-kepler ph1-gravitation' },
     '6r': { n: 'ph1-impuls ph1-rotation po-drehmoment ph1-schwingung ph1-resonanz ph1-wellen ph1-schall po-brechung ph1-strom ph1-schaltung po-batterie po-pv ph2-ladung ph2-feld ph2-magnet',

@@ -38,6 +38,28 @@ In allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwä
 [[Klick]]
 
 Die Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben.""")
+T('Kalorien und Kilowattstunden', """**Auf dem Müsliriegel stehen Kalorien, auf der Stromrechnung Kilowattstunden. Kann man beides vergleichen?** Was schafft ein Riegel, wenn man ihn verheizt oder in Strom verwandelt?
+
+[[Animation pokal]]
+
+[[Klick]]
+
+| Einheit | So kann man sie sich vorstellen |
+| 1 kcal (Kilokalorie) | [[+]] erwärmt 1 Liter Wasser um 1 °C |
+| 1 kWh (Kilowattstunde) | [[+]] erwärmt 10 Liter Wasser von 10 °C bis fast zum Kochen |
+| 1 J (Joule) | [[+]] sehr klein: 1 kcal sind rund 4200 J |
+
+[[Klick]]
+
+Du brauchst am Tag ungefähr 2400 kcal. Wie viele Kilowattstunden sind das? Eine kWh hat rund 860 kcal.
+
+~ E = [[2400 | 860]] kWh [[+]] ≈ 2,8 kWh
+
+Als Strom würde das nicht einmal 1 € kosten.
+
+[[Klick]]
+
+> **Joule, Kilokalorie und Kilowattstunde messen dasselbe:** Energie. So wie man einen Weg in Metern, Kilometern oder Meilen angeben kann.""")
 T('Ein Ball verliert nichts', """**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.
 
 [[Animation poball]]
@@ -54,6 +76,7 @@ T('Ein Ball verliert nichts', """**Ein Ball springt immer niedriger. Wohin geht 
 
 > **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**.""")
 A('Übung 1', [
+ tab('kcal', 'Auf der Packung', 'Auf Lebensmitteln stehen kcal und kJ. 1 kcal sind rund 4,2 kJ.', [['', 'kcal', 'kJ'], ['Joghurt', '100', '?420'], ['Käsesemmel', '300', '?1260'], ['Tafel Schokolade', '?500', '2100']], 'Mal 4,2 oder durch 4,2.', '100 · 4,2 = 420 kJ; 300 · 4,2 = 1260 kJ; 2100 : 4,2 = 500 kcal.'),
  zu('kette', 'Woher, wohin?', 'Welche Energie wird hier vor allem in welche umgewandelt?', [['Elektromotor', 'elektrisch → Bewegung'], ['Solarzelle', 'Strahlung → elektrisch'], ['Bremsen beim Fahrrad', 'Bewegung → Wärme'], ['Akku laden', 'elektrisch → chemisch']], 'Was geht hinein, was kommt heraus?', 'Motor: elektrisch zu Bewegung. Solarzelle: Strahlung zu elektrisch. Bremse: Bewegung zu Wärme. Laden: elektrisch zu chemisch.'),
  tab('schaukel', 'Auf der Schaukel', 'Lea schaukelt. Ganz oben hat sie 300 J Lageenergie. Unten hat sie 270 J Bewegungsenergie. Auf der anderen Seite kommt sie nur mehr auf 240 J Lageenergie.', [['Stelle', 'mechanisch', 'Wärme bis hierher'], ['links oben', '300 J', '?0'], ['unten', '270 J', '?30'], ['rechts oben', '240 J', '?60']], 'Die Summe ist immer 300 J.', '300 J − 270 J = 30 J und 300 J − 240 J = 60 J sind in Wärme übergegangen.', gen=[.1, .5, .5], fe={2: [['30', 'Zähle alles seit dem Start: 300 J − 240 J.']]}),
 ])
@@ -136,7 +159,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |
 > | Erhaltung | Die Summe bleibt immer gleich. |
 > | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |
-> | Einheit | 1 kWh = 3,6 Millionen J |
+> | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |
 > | sparen | weniger Energie entwerten |
 
 **Rückblick:** Welche Antwort vom Anfang passt am besten? [[+]] C. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt.""")
@@ -144,7 +167,7 @@ A('Selbsttest', [
  mc('st', 'Der Rest', 'Ein Mixer nimmt 300 J elektrische Energie auf und rührt damit Teig. Eine halbe Stunde später ist alles still. Wo sind die 300 J?', ['in der Umgebung, als etwas wärmerer Teig, Mixer und Luft', 'Sie sind verbraucht, es gibt sie nicht mehr.', 'im Stromnetz, sie fließen zurück', 'im Mixer, für das nächste Mal gespeichert'], ['Energie verschwindet nie.', 'Zurück fließt nur die Ladung, nicht die umgewandelte Energie.', 'Ein Mixer hat keinen Speicher.'], 'Was passiert durch das Reiben im Teig?', 'Alles ist durch Reibung zu Wärme geworden und hat sich verteilt.'),
  lue('st', 'Kurz gesagt', 'Energie bleibt {{erhalten|nur kurz da|nie gleich}}. Bei jeder Umwandlung wird ein Teil {{entwertet|vernichtet|erzeugt}}: Er verteilt sich als {{Wärme|Strom|Lageenergie}} in der Umgebung. Eine Kilowattstunde ist eine Einheit für {{Energie|Leistung|Zeit}}.', 'Erhaltung und Entwertung gelten gleichzeitig.', 'Energie bleibt erhalten, wird aber entwertet, meist zu Wärme. kWh ist eine Energieeinheit, kW eine Leistungseinheit.'),
 ])
-PF('Energie im Alltag und in der Physik', 'Energieformen, Erhaltung und Entwertung, die Kilowattstunde und woher Österreichs Energie kommt.')
+PF('Energie im Alltag und in der Physik', 'Energieformen, Kalorien und Kilowattstunden, Erhaltung und Entwertung, und woher Österreichs Energie kommt.')
 PK([
  ein('pk-formen', 'Gespeichert oder unterwegs?', 'Welche Energieform steckt dahinter?', ['chemische Energie', 'Lageenergie', 'Bewegungsenergie'], [['Holzscheit', 'chemische Energie'], ['Schnee oben am Hang', 'Lageenergie'], ['Wind', 'Bewegungsenergie'], ['voller Akku', 'chemische Energie'], ['Radfahrerin am Gipfel', 'Lageenergie'], ['rollende Kugel', 'Bewegungsenergie']], 'Was müsste passieren, damit die Energie frei wird?', 'Chemisch: Holz, Akku. Lage: Schnee, Radfahrerin am Gipfel. Bewegung: Wind, Kugel.'),
  tab('pk-trampolin', 'Flummi', 'Ein Flummi hat vor dem Fallen 2 J Lageenergie. Bei jedem Aufprall geht die Hälfte der mechanischen Energie in Wärme über.', [['nach Aufprall Nr.', 'mechanisch in J', 'Wärme in J'], ['1', '?1', '?1'], ['2', '?0,5', '?1,5'], ['3', '?0,25', '?1,75']], 'Immer halbieren. Die Summe bleibt 2 J.', 'Mechanisch 1 J; 0,5 J; 0,25 J. Wärme: der Rest auf 2 J.'),
@@ -152,6 +175,154 @@ PK([
  mc('pk-waage', 'Wer braucht mehr?', 'Was entwertet in einer Woche am meisten Energie?', ['jeden Tag 10 Minuten heiß duschen', 'eine LED-Lampe (10 W), die die ganze Woche brennt', 'jeden Tag das Handy laden', 'jeden Tag 4 Stunden Laptop (30 W)'], ['10 W · 168 h sind nur 1,7 kWh.', 'Ein Handyakku fasst etwa 0,015 kWh.', '30 W · 28 h sind nicht einmal 1 kWh.'], 'Wasser erwärmen braucht sehr viel Energie.', '10 Minuten duschen sind rund 3 kWh, in der Woche rund 20 kWh. Lampe 1,7 kWh, Laptop 0,8 kWh, Handy 0,1 kWh.'),
  tab('pk-uh', 'Ein Haushalt im Jahr', 'Eine Familie braucht im Jahr 20 000 kWh. Ergänze.', [['wofür', 'kWh', 'Anteil in %'], ['Heizung und Warmwasser', '11000', '?55'], ['Auto', '?6000', '30'], ['Strom für Geräte und Licht', '?3000', '15']], '1 % sind 200 kWh.', '11 000 : 200 = 55 %. 30 % sind 6000 kWh, 15 % sind 3000 kWh. Am meisten bringt es, beim Heizen und Fahren anzusetzen.'),
  mc('pk-perpetuum', 'Das Rad, das nie stehen bleibt', 'Im Internet wird ein Rad verkauft, das angeblich ohne Antrieb ewig läuft und dabei noch eine Lampe betreibt. Was ist der beste Einwand?', ['Die Lampe gibt ständig Energie ab, und es kommt keine nach. Das widerspricht der Energieerhaltung.', 'Das Rad ist sicher zu teuer.', 'Lampen brauchen Gleichstrom.', 'So etwas darf man in Österreich nicht verkaufen.'], ['Der Preis sagt nichts darüber, ob es geht.', 'Die Stromart ist nicht das Problem.', 'Ein Verbot wäre kein physikalisches Argument.'], 'Was geht hinaus, was kommt herein?', 'Licht und Reibungswärme gehen dauernd hinaus. Ohne Zufuhr muss die Energie des Rades abnehmen, es bleibt stehen.'),
+])
+
+# ===================================================================================================================== kraftarbeit
+# Klassischer Weg zur Energie, zum Einblenden (Johannes 02.01.2027: „baue so einen klassischen Lernpfad auch“). Der neue Lehrplan verlangt ihn in der 5. Klasse nicht.
+B.neu('kraftarbeit')
+T('Schwer gearbeitet?', """**Mia drückt eine Minute lang mit aller Kraft gegen eine Hauswand. Tom schiebt ein Regal 2 m weit. Wer hat gearbeitet?** Was glaubst du?
+
+| | Meine Vermutung |
+| A | beide, denn beide kommen ins Schwitzen |
+| B | im Sinn der Physik nur Tom |
+| C | im Sinn der Physik nur Mia, weil sie fester drückt |
+
+Begründe in einem Satz.""")
+T('Zur Erinnerung: Was ist eine Kraft?', """**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.
+
+[[Klick]]
+
+| Eine Kraft kann … | Beispiel |
+| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |
+| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |
+| ihn verformen | [[+]] Schwamm drücken |
+
+[[Klick]]
+
+Die Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.
+
+| Masse | Gewichtskraft |
+| 100 g | 1 N |
+| 1 kg | [[+]] rund 10 N |
+| 30 kg | [[+]] rund 300 N |
+
+[[Klick]]
+
+> ~ F_G = m · g
+> | Zeichen | Bedeutung | Einheit |
+> | F_G | Gewichtskraft | N |
+> | m | Masse | kg |
+> | g | Ortsfaktor, g ≈ 10 N/kg | N/kg |""")
+T('Über die Rampe', """**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.
+
+[[Animation porampe]]
+
+[[Klick]]
+
+| | Kraft | Weg | Kraft · Weg |
+| senkrecht heben | 300 N | 1 m | [[+]] 300 J |
+| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |
+| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |
+
+[[Klick]]
+
+Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.
+
+[[Klick]]
+
+> ~ W = F · s
+> | Zeichen | Bedeutung | Einheit |
+> | W | Arbeit | 1 N · 1 m = 1 J |
+> | F | Kraft in Richtung des Weges | N |
+> | s | Weg | m |
+
+**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit.""")
+A('Übung 1', [
+ tab('arbeit', 'Kraft mal Weg', 'Ergänze die Tabelle.', [['', 'Kraft in N', 'Weg in m', 'Arbeit in J'], ['Regal schieben', '200', '2', '?400'], ['gegen die Wand drücken', '500', '0', '?0'], ['Schublade öffnen', '10', '?0,5', '5']], 'W = F · s', '200 · 2 = 400 J. Ohne Weg: 0 J. 5 : 10 = 0,5 m.', gen=[1, .01, .01]),
+ mc('serpentine', 'Serpentinen', 'Warum führen Bergstraßen in Kehren hinauf und nicht gerade?', ['Der Weg ist länger, dafür braucht man weniger Kraft.', 'Man braucht insgesamt viel weniger Energie.', 'In den Kurven wird man schneller.', 'Kehren sind kürzer.'], ['Die Höhe ist dieselbe, also ist die Arbeit gegen die Schwerkraft gleich groß.', 'In Kurven muss man eher bremsen.', 'Sie sind viel länger.'], 'Denk an die Rampe.', 'Gleiche Höhe, gleiche Arbeit, aber kleinere Kraft auf längerem Weg.'),
+])
+T('Gespeicherte Arbeit', """**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**
+
+[[Klick]]
+
+Sie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.
+
+[[Klick]]
+
+~ m = 30 kg
+~ h = 1 m
+~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J
+
+[[Klick]]
+
+> ~ E = m · g · h
+> | Zeichen | Bedeutung | Einheit |
+> | E | Lageenergie | J |
+> | m · g | Gewichtskraft | N |
+> | h | Höhe | m |
+
+**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten.""")
+T('Ein Riegel für den Pöstlingberg', """**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!
+
+[[Klick]]
+
+~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J
+~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal
+
+[[Klick]]
+
+Muskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.
+
+~ 4 · 39 kcal [[+]] ≈ 160 kcal
+
+[[Klick]]
+
+Das ist gut **ein Riegel**. [[+]] Dazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.
+
+[[Klick]]
+
+Als Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig.""")
+A('Übung 2', [
+ tab('hoch', 'Wie viel Lageenergie?', 'Rechne mit g ≈ 10 N/kg.', [['', 'm in kg', 'h in m', 'E in J'], ['Buch ins Regal', '1', '2', '?20'], ['Wasserkiste in den 2. Stock', '15', '6', '?900'], ['Tom auf den 3-m-Turm', '70', '3', '?2100']], 'E = m · g · h', '1 · 10 · 2 = 20 J; 15 · 10 · 6 = 900 J; 70 · 10 · 3 = 2100 J.'),
+ mc('halten', 'Nur halten', 'Jonas hält eine volle Einkaufstasche fünf Minuten lang ruhig in der Hand. Was stimmt?', ['An der Tasche verrichtet er keine Arbeit, seine Muskeln brauchen trotzdem Energie.', 'Er verrichtet viel Arbeit an der Tasche.', 'Seine Muskeln brauchen keine Energie.', 'Die Tasche bekommt immer mehr Lageenergie.'], ['Ohne Weg keine Arbeit.', 'Er wird müde und warm: Die Muskelfasern ziehen sich dauernd neu zusammen.', 'Sie bleibt gleich hoch.'], 'W = F · s. Wie groß ist s?', 'Ein Haken an der Wand könnte die Tasche ohne jede Energie halten. Der Muskel nicht, er wandelt chemische Energie in Wärme um.'),
+])
+T('Zwei Wege zur Energie', """**Energie kann man auf zwei Arten einführen.** Was passt besser zu welchem Beispiel?
+
+| über Kalorien und Kilowattstunden | über Kraft und Arbeit |
+| [[+]] Wie viel Wasser kann man damit erwärmen? | [[+]] Welche Kraft wirkt auf welchem Weg? |
+| [[+]] gut für Heizung, Strom, Nahrung | [[+]] gut für Heben, Schieben, Klettern |
+| [[+]] misst man mit Thermometer oder Stromzähler | [[+]] misst man mit Kraftmesser und Maßband |
+
+[[Klick]]
+
+Dass beides dieselbe Größe ist, zeigte James Joule um 1845: Er ließ ein Gewicht sinken, das im Wasser ein Rührrad drehte. [[+]] Das Wasser wurde wärmer, und zwar immer gleich viel für gleich viel Arbeit.
+
+[[Klick]]
+
+**Deine Meinung:** Welcher Weg hilft dir mehr, dir Energie vorzustellen? Begründe mit einem eigenen Beispiel.""")
+T('Das Wichtigste auf einen Blick', """> | | Merke |
+> | Kraft | ändert Bewegung oder Form, Einheit N |
+> | Gewichtskraft | F_G = m · g, 1 kg rund 10 N |
+> | Arbeit | W = F · s, ohne Weg keine Arbeit |
+> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |
+> | Lageenergie | E = m · g · h |
+> | Einheit | 1 N · 1 m = 1 J |
+
+**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem? [[+]] Ihre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.
+
+Mehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]].""")
+A('Selbsttest', [
+ lue('st', 'Arbeit', 'Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Wärme|Strom}} im Körper.', 'Reibung weglassen.', 'Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.'),
+ tab('st', 'Kran', 'Ein Kran hebt 500 kg Ziegel 20 m hoch.', [['', ''], ['Gewichtskraft in N', '?5000'], ['Arbeit in J', '?100000']], 'F_G = m · g, dann W = F · s.', '500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.'),
+])
+PF('Kraft und Arbeit', 'Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet.')
+PK([
+ re('pk-kiste', 'Kiste schieben', 'Um eine Kiste zu schieben, braucht man {f} N. Wie viel Arbeit ist das auf 4 m?', {'f': [50, 100, 200]}, 'f*4', 'J', 'W = F · s', '{f} N · 4 m = {=ERG} J.', [['f/4', 'Kraft mal Weg, nicht durch Weg.']]),
+ tab('pk-rampe', 'Immer 600 J', 'Ein Fass soll auf einen Anhänger, dafür sind 600 J nötig (ohne Reibung).', [['Rampe in m', 'Kraft in N'], ['1', '600'], ['2', '?300'], ['3', '?200'], ['?6', '100']], 'Kraft mal Weg ist immer 600.', '600 : 2 = 300 N; 600 : 3 = 200 N; 600 : 100 = 6 m.'),
+ ein('pk-weg', 'Arbeit oder keine Arbeit?', 'Wird physikalische Arbeit verrichtet?', ['Arbeit', 'keine Arbeit'], [['Koffer in das Gepäcksnetz heben', 'Arbeit'], ['Hantel ruhig über dem Kopf halten', 'keine Arbeit'], ['Schlitten einen Hang hinaufziehen', 'Arbeit'], ['an einem festgewachsenen Baum ziehen', 'keine Arbeit'], ['Bogen spannen', 'Arbeit']], 'Gibt es einen Weg in Richtung der Kraft?', 'Ohne Weg keine Arbeit: Hantel halten, am Baum ziehen.'),
+ mc('pk-flasche', 'Der Flaschenzug', 'Mit einem Flaschenzug braucht man nur ein Viertel der Kraft. Was ist der Preis dafür?', ['Man muss viermal so viel Seil ziehen.', 'Die Last wird viermal so schwer.', 'Man braucht viermal so viel Energie.', 'Es gibt keinen Preis.'], ['Die Last ändert sich nicht.', 'Ohne Reibung bleibt die Arbeit gleich.', 'Energie bekommt man nie geschenkt.'], 'Kraft mal Weg bleibt gleich.', 'Ein Viertel der Kraft, vierfacher Weg: gleiche Arbeit.'),
+ tab('pk-stiege', 'Stiegen statt Lift', 'Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.', [['', ''], ['Lageenergie je Tag in J', '?10000'], ['in 42 Tagen in J', '?420000'], ['das sind in kcal (1 kcal = 4200 J)', '?100']], 'm · g · h, dann mal 42.', '50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.'),
+ mc('pk-joule', 'Joules Rührrad', 'Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?', ['Die Lageenergie des Gewichts wird durch Reibung zu Wärme.', 'Das Gewicht ist heiß.', 'Die Luft im Raum heizt.', 'Wasser erwärmt sich von selbst.'], ['Es hat Zimmertemperatur.', 'Joule hat das Gefäß gut isoliert.', 'Ohne Energie wird nichts wärmer.'], 'Energieerhaltung.', 'Arbeit und Wärme sind zwei Formen derselben Größe. Darum heißt die Einheit Joule.'),
 ])
 
 # ===================================================================================================================== kraftwerke

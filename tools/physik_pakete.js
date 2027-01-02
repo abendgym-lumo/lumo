@@ -2005,6 +2005,22 @@
   ]
  },
  {
+  "id": "pk-po-kraftarbeit",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kraft und Arbeit",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Kraft und Arbeit“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-kraftarbeit-pk-kiste",
+   "po-kraftarbeit-pk-rampe-tab",
+   "po-kraftarbeit-pk-weg-ein",
+   "po-kraftarbeit-pk-flasche-mc",
+   "po-kraftarbeit-pk-stiege-tab",
+   "po-kraftarbeit-pk-joule-mc"
+  ]
+ },
+ {
   "id": "pk-po-kraftwerke",
   "m": 5,
   "v": 1,
@@ -2098,6 +2114,102 @@
    "po-klimahandeln-pk-klein-mc",
    "po-klimahandeln-pk-frage-mc",
    "po-klimahandeln-pk-tricks-luecke"
+  ]
+ },
+ {
+  "id": "pk-po-haushalt",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Strom im Haushalt und Sicherheit",
+  "thema": "Strom im Alltag",
+  "beschr": "Passt zum Lernpfad „Strom im Haushalt und Sicherheit“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-haushalt-pk-strom",
+   "po-haushalt-pk-reihe-mc",
+   "po-haushalt-pk-fi-luecke",
+   "po-haushalt-pk-kwh-tab",
+   "po-haushalt-pk-gummi-mc",
+   "po-haushalt-pk-laden-mc"
+  ]
+ },
+ {
+  "id": "pk-po-feldalltag",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Induktionsherd, kabelloses Laden und RFID",
+  "thema": "Strom im Alltag",
+  "beschr": "Passt zum Lernpfad „Induktionsherd, kabelloses Laden und RFID“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-feldalltag-pk-magnet-mc",
+   "po-feldalltag-pk-kochen-tab",
+   "po-feldalltag-pk-dreh-mc",
+   "po-feldalltag-pk-rfid-luecke",
+   "po-feldalltag-pk-reich-mc",
+   "po-feldalltag-pk-auto-mc"
+  ]
+ },
+ {
+  "id": "pk-po-spulekond",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kondensator und Spule",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Kondensator und Spule“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-spulekond-pk-ladung",
+   "po-spulekond-pk-touch-mc",
+   "po-spulekond-pk-entladen-tab",
+   "po-spulekond-pk-netz-mc",
+   "po-spulekond-pk-funke-mc",
+   "po-spulekond-pk-vergleich-luecke"
+  ]
+ },
+ {
+  "id": "pk-po-diode",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Diode und LED",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Diode und LED“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-diode-pk-rest",
+   "po-diode-pk-kreis-tab",
+   "po-diode-pk-multimeter-mc",
+   "po-diode-pk-blau-mc",
+   "po-diode-pk-richtung-ein",
+   "po-diode-pk-warm-mc"
+  ]
+ },
+ {
+  "id": "pk-po-transistor",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Der Transistor",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Der Transistor“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-transistor-pk-basis",
+   "po-transistor-pk-und-tab",
+   "po-transistor-pk-hoer-mc",
+   "po-transistor-pk-daemm-mc",
+   "po-transistor-pk-sensor-zuord",
+   "po-transistor-pk-moore-mc"
+  ]
+ },
+ {
+  "id": "pk-po-mini",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Sensoren und Mini-Computer",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Sensoren und Mini-Computer“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-mini-pk-eva-ein",
+   "po-mini-pk-prog-luecke",
+   "po-mini-pk-kal-tab",
+   "po-mini-pk-oft-mc",
+   "po-mini-pk-wahl-mc",
+   "po-mini-pk-co2-tab"
   ]
  }
 ]

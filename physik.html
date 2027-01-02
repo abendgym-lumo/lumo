@@ -6244,6 +6244,7 @@ const BANK=[
 {"id":"pu4-fo-pk-uhr-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Wozu so genaue Uhren?","text":"Wozu braucht man Uhren, die auf Milliardstel Sekunden genau gehen? Tipp: Licht kommt in einer Milliardstel Sekunde 30 cm weit.","opts":["für die Ortung mit Satelliten wie GPS","damit man nie zu spät in die Schule kommt","damit der Tag länger wird"],"fb":["","Dafür reicht die Armbanduhr.","Der Tag bleibt gleich lang."],"lsg":"Das Handy misst, wie lange das Signal vom Satelliten braucht. Eine Milliardstel Sekunde falsch sind schon 30 cm."},
 {"id":"pu4-fo-pk-meldung-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Gute Quelle","text":"Welcher Nachricht kannst du am ehesten trauen? Tipp: Name, Messung, zweite Gruppe.","opts":["„Universität Wien: Zwei Gruppen haben es gemessen.“","„Mein Cousin hat gehört, dass …“","„Nur heute! Wundermittel um 99 €!“"],"fb":["","Wer hat es nachgeprüft?","Hier will jemand etwas verkaufen."],"lsg":"Hier weiß man, wer es sagt und dass es nachgeprüft wurde."},
 /* Aufgaben zu den Lernpfaden v-po-…, erzeugt von tools/physik_pfade_o.py, nicht von Hand ändern */
+{"id": "po-energie-kcal-tab", "m": 1, "th": "Energie", "ti": "Auf der Packung", "text": "Auf Lebensmitteln stehen kcal und kJ. 1 kcal sind rund 4,2 kJ.", "hint": "Mal 4,2 oder durch 4,2.", "lsg": "100 · 4,2 = 420 kJ; 300 · 4,2 = 1260 kJ; 2100 : 4,2 = 500 kcal.", "typ": "tabelle", "tab": [["", "kcal", "kJ"], ["Joghurt", "100", "?420"], ["Käsesemmel", "300", "?1260"], ["Tafel Schokolade", "?500", "2100"]], "gen": [8.4, 25.2, 10.0], "fol": {}, "fe": {}},
 {"id": "po-energie-kette-zuord", "m": 1, "th": "Energie", "ti": "Woher, wohin?", "text": "Welche Energie wird hier vor allem in welche umgewandelt?", "hint": "Was geht hinein, was kommt heraus?", "lsg": "Motor: elektrisch zu Bewegung. Solarzelle: Strahlung zu elektrisch. Bremse: Bewegung zu Wärme. Laden: elektrisch zu chemisch.", "typ": "zuord", "paare": [["Elektromotor", "elektrisch → Bewegung"], ["Solarzelle", "Strahlung → elektrisch"], ["Bremsen beim Fahrrad", "Bewegung → Wärme"], ["Akku laden", "elektrisch → chemisch"]]},
 {"id": "po-energie-schaukel-tab", "m": 1, "th": "Energie", "ti": "Auf der Schaukel", "text": "Lea schaukelt. Ganz oben hat sie 300 J Lageenergie. Unten hat sie 270 J Bewegungsenergie. Auf der anderen Seite kommt sie nur mehr auf 240 J Lageenergie.", "hint": "Die Summe ist immer 300 J.", "lsg": "300 J − 270 J = 30 J und 300 J − 240 J = 60 J sind in Wärme übergegangen.", "typ": "tabelle", "tab": [["Stelle", "mechanisch", "Wärme bis hierher"], ["links oben", "300 J", "?0"], ["unten", "270 J", "?30"], ["rechts oben", "240 J", "?60"]], "gen": [0.1, 0.5, 0.5], "fol": {}, "fe": {"2": [["30", "Zähle alles seit dem Start: 300 J − 240 J."]]}},
 {"id": "po-energie-geraete-tab", "m": 1, "th": "Energie", "ti": "Ein Abend zu Hause", "text": "Berechne die Energie in kWh.", "hint": "E = P · t, Leistung in kW, Zeit in h.", "lsg": "Backrohr 2 · 1 = 2 kWh, Fernseher 0,1 · 3 = 0,3 kWh, Lampe 0,01 · 5 = 0,05 kWh. Eine Stunde backen braucht so viel wie die Lampe in 200 Stunden.", "typ": "tabelle", "tab": [["Gerät", "Leistung", "Zeit", "Energie in kWh"], ["Backrohr", "2 kW", "1 h", "?2"], ["Fernseher", "0,1 kW", "3 h", "?0,3"], ["LED-Lampe", "0,01 kW", "5 h", "?0,05"]], "gen": [0.04, 0.006, 0.001], "fol": {}, "fe": {}},
@@ -6256,6 +6257,18 @@ const BANK=[
 {"id": "po-energie-pk-waage-mc", "m": 1, "th": "Energie", "ti": "Wer braucht mehr?", "text": "Was entwertet in einer Woche am meisten Energie?", "hint": "Wasser erwärmen braucht sehr viel Energie.", "lsg": "10 Minuten duschen sind rund 3 kWh, in der Woche rund 20 kWh. Lampe 1,7 kWh, Laptop 0,8 kWh, Handy 0,1 kWh.", "typ": "mc", "opts": ["jeden Tag 10 Minuten heiß duschen", "eine LED-Lampe (10 W), die die ganze Woche brennt", "jeden Tag das Handy laden", "jeden Tag 4 Stunden Laptop (30 W)"], "fb": ["", "10 W · 168 h sind nur 1,7 kWh.", "Ein Handyakku fasst etwa 0,015 kWh.", "30 W · 28 h sind nicht einmal 1 kWh."]},
 {"id": "po-energie-pk-uh-tab", "m": 1, "th": "Energie", "ti": "Ein Haushalt im Jahr", "text": "Eine Familie braucht im Jahr 20 000 kWh. Ergänze.", "hint": "1 % sind 200 kWh.", "lsg": "11 000 : 200 = 55 %. 30 % sind 6000 kWh, 15 % sind 3000 kWh. Am meisten bringt es, beim Heizen und Fahren anzusetzen.", "typ": "tabelle", "tab": [["wofür", "kWh", "Anteil in %"], ["Heizung und Warmwasser", "11000", "?55"], ["Auto", "?6000", "30"], ["Strom für Geräte und Licht", "?3000", "15"]], "gen": [1.1, 120.0, 60.0], "fol": {}, "fe": {}},
 {"id": "po-energie-pk-perpetuum-mc", "m": 1, "th": "Energie", "ti": "Das Rad, das nie stehen bleibt", "text": "Im Internet wird ein Rad verkauft, das angeblich ohne Antrieb ewig läuft und dabei noch eine Lampe betreibt. Was ist der beste Einwand?", "hint": "Was geht hinaus, was kommt herein?", "lsg": "Licht und Reibungswärme gehen dauernd hinaus. Ohne Zufuhr muss die Energie des Rades abnehmen, es bleibt stehen.", "typ": "mc", "opts": ["Die Lampe gibt ständig Energie ab, und es kommt keine nach. Das widerspricht der Energieerhaltung.", "Das Rad ist sicher zu teuer.", "Lampen brauchen Gleichstrom.", "So etwas darf man in Österreich nicht verkaufen."], "fb": ["", "Der Preis sagt nichts darüber, ob es geht.", "Die Stromart ist nicht das Problem.", "Ein Verbot wäre kein physikalisches Argument."]},
+{"id": "po-kraftarbeit-arbeit-tab", "m": 1, "th": "Energie", "ti": "Kraft mal Weg", "text": "Ergänze die Tabelle.", "hint": "W = F · s", "lsg": "200 · 2 = 400 J. Ohne Weg: 0 J. 5 : 10 = 0,5 m.", "typ": "tabelle", "tab": [["", "Kraft in N", "Weg in m", "Arbeit in J"], ["Regal schieben", "200", "2", "?400"], ["gegen die Wand drücken", "500", "0", "?0"], ["Schublade öffnen", "10", "?0,5", "5"]], "gen": [1, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-kraftarbeit-serpentine-mc", "m": 1, "th": "Energie", "ti": "Serpentinen", "text": "Warum führen Bergstraßen in Kehren hinauf und nicht gerade?", "hint": "Denk an die Rampe.", "lsg": "Gleiche Höhe, gleiche Arbeit, aber kleinere Kraft auf längerem Weg.", "typ": "mc", "opts": ["Der Weg ist länger, dafür braucht man weniger Kraft.", "Man braucht insgesamt viel weniger Energie.", "In den Kurven wird man schneller.", "Kehren sind kürzer."], "fb": ["", "Die Höhe ist dieselbe, also ist die Arbeit gegen die Schwerkraft gleich groß.", "In Kurven muss man eher bremsen.", "Sie sind viel länger."]},
+{"id": "po-kraftarbeit-hoch-tab", "m": 1, "th": "Energie", "ti": "Wie viel Lageenergie?", "text": "Rechne mit g ≈ 10 N/kg.", "hint": "E = m · g · h", "lsg": "1 · 10 · 2 = 20 J; 15 · 10 · 6 = 900 J; 70 · 10 · 3 = 2100 J.", "typ": "tabelle", "tab": [["", "m in kg", "h in m", "E in J"], ["Buch ins Regal", "1", "2", "?20"], ["Wasserkiste in den 2. Stock", "15", "6", "?900"], ["Tom auf den 3-m-Turm", "70", "3", "?2100"]], "gen": [0.4, 18.0, 42.0], "fol": {}, "fe": {}},
+{"id": "po-kraftarbeit-halten-mc", "m": 1, "th": "Energie", "ti": "Nur halten", "text": "Jonas hält eine volle Einkaufstasche fünf Minuten lang ruhig in der Hand. Was stimmt?", "hint": "W = F · s. Wie groß ist s?", "lsg": "Ein Haken an der Wand könnte die Tasche ohne jede Energie halten. Der Muskel nicht, er wandelt chemische Energie in Wärme um.", "typ": "mc", "opts": ["An der Tasche verrichtet er keine Arbeit, seine Muskeln brauchen trotzdem Energie.", "Er verrichtet viel Arbeit an der Tasche.", "Seine Muskeln brauchen keine Energie.", "Die Tasche bekommt immer mehr Lageenergie."], "fb": ["", "Ohne Weg keine Arbeit.", "Er wird müde und warm: Die Muskelfasern ziehen sich dauernd neu zusammen.", "Sie bleibt gleich hoch."]},
+{"id": "po-kraftarbeit-st-luecke", "m": 1, "th": "Energie", "ti": "Arbeit", "text": "Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Wärme|Strom}} im Körper.", "hint": "Reibung weglassen.", "lsg": "Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.", "typ": "luecke"},
+{"id": "po-kraftarbeit-st-tab", "m": 1, "th": "Energie", "ti": "Kran", "text": "Ein Kran hebt 500 kg Ziegel 20 m hoch.", "hint": "F_G = m · g, dann W = F · s.", "lsg": "500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.", "typ": "tabelle", "tab": [["", ""], ["Gewichtskraft in N", "?5000"], ["Arbeit in J", "?100000"]], "gen": [100.0, 2000.0], "fol": {}, "fe": {}},
+{"id": "po-kraftarbeit-pk-kiste", "m": 1, "th": "Energie", "ti": "Kiste schieben", "text": "Um eine Kiste zu schieben, braucht man {f} N. Wie viel Arbeit ist das auf 4 m?", "hint": "W = F · s", "lsg": "{f} N · 4 m = {=ERG} J.", "vars": {"f": {"w": [50, 100, 200]}}, "f": "f*4", "u": "J", "err": [["f/4", "Kraft mal Weg, nicht durch Weg."]]},
+{"id": "po-kraftarbeit-pk-rampe-tab", "m": 1, "th": "Energie", "ti": "Immer 600 J", "text": "Ein Fass soll auf einen Anhänger, dafür sind 600 J nötig (ohne Reibung).", "hint": "Kraft mal Weg ist immer 600.", "lsg": "600 : 2 = 300 N; 600 : 3 = 200 N; 600 : 100 = 6 m.", "typ": "tabelle", "tab": [["Rampe in m", "Kraft in N"], ["1", "600"], ["2", "?300"], ["3", "?200"], ["?6", "100"]], "gen": [6.0, 4.0, 0.12], "fol": {}, "fe": {}},
+{"id": "po-kraftarbeit-pk-weg-ein", "m": 1, "th": "Energie", "ti": "Arbeit oder keine Arbeit?", "text": "Wird physikalische Arbeit verrichtet?", "hint": "Gibt es einen Weg in Richtung der Kraft?", "lsg": "Ohne Weg keine Arbeit: Hantel halten, am Baum ziehen.", "typ": "einordnen", "felder": [{"t": "Arbeit"}, {"t": "keine Arbeit"}], "karten": [["Koffer in das Gepäcksnetz heben", "Arbeit"], ["Hantel ruhig über dem Kopf halten", "keine Arbeit"], ["Schlitten einen Hang hinaufziehen", "Arbeit"], ["an einem festgewachsenen Baum ziehen", "keine Arbeit"], ["Bogen spannen", "Arbeit"]]},
+{"id": "po-kraftarbeit-pk-flasche-mc", "m": 1, "th": "Energie", "ti": "Der Flaschenzug", "text": "Mit einem Flaschenzug braucht man nur ein Viertel der Kraft. Was ist der Preis dafür?", "hint": "Kraft mal Weg bleibt gleich.", "lsg": "Ein Viertel der Kraft, vierfacher Weg: gleiche Arbeit.", "typ": "mc", "opts": ["Man muss viermal so viel Seil ziehen.", "Die Last wird viermal so schwer.", "Man braucht viermal so viel Energie.", "Es gibt keinen Preis."], "fb": ["", "Die Last ändert sich nicht.", "Ohne Reibung bleibt die Arbeit gleich.", "Energie bekommt man nie geschenkt."]},
+{"id": "po-kraftarbeit-pk-stiege-tab", "m": 1, "th": "Energie", "ti": "Stiegen statt Lift", "text": "Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.", "hint": "m · g · h, dann mal 42.", "lsg": "50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.", "typ": "tabelle", "tab": [["", ""], ["Lageenergie je Tag in J", "?10000"], ["in 42 Tagen in J", "?420000"], ["das sind in kcal (1 kcal = 4200 J)", "?100"]], "gen": [200.0, 8400.0, 2.0], "fol": {}, "fe": {}},
+{"id": "po-kraftarbeit-pk-joule-mc", "m": 1, "th": "Energie", "ti": "Joules Rührrad", "text": "Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?", "hint": "Energieerhaltung.", "lsg": "Arbeit und Wärme sind zwei Formen derselben Größe. Darum heißt die Einheit Joule.", "typ": "mc", "opts": ["Die Lageenergie des Gewichts wird durch Reibung zu Wärme.", "Das Gewicht ist heiß.", "Die Luft im Raum heizt.", "Wasser erwärmt sich von selbst."], "fb": ["", "Es hat Zimmertemperatur.", "Joule hat das Gefäß gut isoliert.", "Ohne Energie wird nichts wärmer."]},
 {"id": "po-kraftwerke-eta-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Kraftwerke vergleichen", "text": "Ergänze die Tabelle.", "hint": "Wirkungsgrad = heraus : hinein.", "lsg": "300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.", "typ": "tabelle", "tab": [["Kraftwerk", "hinein", "heraus", "Wirkungsgrad in %"], ["Gas", "500 MJ", "300 MJ", "?60"], ["Wasser", "200 MJ", "180 MJ", "?90"], ["Kohle, Werte in MJ", "1000", "?400", "40"]], "gen": [1.2, 1.8, 8.0], "fol": {}, "fe": {}},
 {"id": "po-kraftwerke-dreh-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Der Außenseiter", "text": "Welches Kraftwerk kommt ohne Generator aus?", "hint": "Wo dreht sich nichts?", "lsg": "In der Solarzelle setzt Licht direkt Elektronen in Bewegung.", "typ": "mc", "opts": ["Photovoltaikanlage", "Windpark", "Gaskraftwerk", "Gezeitenkraftwerk"], "fb": ["", "Im Windrad sitzt der Generator in der Gondel.", "Dort treibt heißes Gas eine Turbine mit Generator.", "Dort dreht strömendes Meerwasser eine Turbine."]},
 {"id": "po-kraftwerke-netz-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Mittag und Abend", "text": "In einer Gemeinde wird gemessen. Was muss der Speicher leisten? Laden positiv, Entladen negativ.", "hint": "Speicher = Erzeugung − Bedarf.", "lsg": "9 − 5 = 4 MW laden, um 16 Uhr nichts, 2 − 7 = −5 MW: entladen.", "typ": "tabelle", "tab": [["Uhrzeit", "Erzeugung in MW", "Bedarf in MW", "Speicher in MW"], ["12 Uhr", "9", "5", "?4"], ["16 Uhr", "6", "6", "?0"], ["20 Uhr", "2", "7", "?-5"]], "gen": [0.1, 0.1, 0.1], "fol": {}, "fe": {"2": [["5", "Der Betrag stimmt, aber der Speicher gibt ab: Vorzeichen minus."]]}},
@@ -6329,7 +6342,79 @@ const BANK=[
 {"id": "po-klimahandeln-pk-hitze-mc", "m": 1, "th": "Klimaphysik", "ti": "Kühle Stadt", "text": "Welche Maßnahme ist zugleich Klimaschutz und Anpassung?", "hint": "Zwei Fliegen mit einer Klappe.", "lsg": "Dämmung spart Heizenergie und hält die Hitze draußen.", "typ": "mc", "opts": ["ein Haus gut dämmen: weniger Heizen im Winter, kühler im Sommer", "eine Klimaanlage mit Strom aus Kohle", "den Parkplatz schwarz asphaltieren", "im Sommer wegfliegen, wo es kühler ist"], "fb": ["", "Sie kühlt den Raum, verursacht aber CO₂.", "Dunkle Flächen heizen sich auf.", "Der Flug verursacht viel CO₂."]},
 {"id": "po-klimahandeln-pk-klein-mc", "m": 1, "th": "Klimaphysik", "ti": "Österreich ist so klein", "text": "„Österreich verursacht nur 0,2 % der weltweiten Emissionen. Unser Beitrag ist egal.“ Was ist ein gutes Gegenargument?", "hint": "Wie ist es beim Wählen oder Steuerzahlen?", "lsg": "Je Person liegt Österreich über dem Weltdurchschnitt, und kleine Beiträge summieren sich.", "typ": "mc", "opts": ["Viele Länder verursachen jeweils wenig, zusammen aber einen großen Teil. Wenn alle so denken, tut niemand etwas.", "Die Zahl ist erfunden.", "Österreich ist das größte Land der Welt.", "Emissionen schaden nur dort, wo sie entstehen."], "fb": ["", "Die Größenordnung stimmt.", "Das ist offensichtlich falsch.", "CO₂ verteilt sich in der ganzen Atmosphäre."]},
 {"id": "po-klimahandeln-pk-frage-mc", "m": 1, "th": "Klimaphysik", "ti": "Messen oder werten?", "text": "Welche Frage kann die Physik allein beantworten?", "hint": "Was kann man messen oder berechnen?", "lsg": "CO₂-Mengen kann man berechnen. Die anderen Fragen brauchen Werte, dabei helfen Fakten.", "typ": "mc", "opts": ["Wie viel CO₂ spart eine Wärmepumpe gegenüber einer Gasheizung?", "Ist es gerecht, dass alle gleich viel CO₂-Steuer zahlen?", "Sollen Inlandsflüge verboten werden?", "Wie viel ist uns eine schöne Landschaft wert?"], "fb": ["", "Gerechtigkeit ist eine Wertfrage.", "Ein Verbot muss politisch entschieden werden.", "Das ist eine Wertfrage."]},
-{"id": "po-klimahandeln-pk-tricks-luecke", "m": 1, "th": "Klimaphysik", "ti": "Tricks erkennen", "text": "Wer nur passende Daten zeigt, betreibt {{Rosinenpicken|Klimaschutz|Modellbildung}}. Wer einen Schauspieler als Fachmann auftreten lässt, nutzt {{Pseudo-Experten|Messreihen|Szenarien}}. Wer absolute Sicherheit verlangt, stellt {{unerfüllbare Erwartungen|faire Fragen|Messgeräte}} auf.", "hint": "PLURV.", "lsg": "Rosinenpicken, Pseudo-Experten, unerfüllbare Erwartungen.", "typ": "luecke"}
+{"id": "po-klimahandeln-pk-tricks-luecke", "m": 1, "th": "Klimaphysik", "ti": "Tricks erkennen", "text": "Wer nur passende Daten zeigt, betreibt {{Rosinenpicken|Klimaschutz|Modellbildung}}. Wer einen Schauspieler als Fachmann auftreten lässt, nutzt {{Pseudo-Experten|Messreihen|Szenarien}}. Wer absolute Sicherheit verlangt, stellt {{unerfüllbare Erwartungen|faire Fragen|Messgeräte}} auf.", "hint": "PLURV.", "lsg": "Rosinenpicken, Pseudo-Experten, unerfüllbare Erwartungen.", "typ": "luecke"},
+{"id": "po-haushalt-koerper-tab", "m": 2, "th": "Strom im Alltag", "ti": "Trocken oder nass", "text": "Jemand berührt eine Spannungsquelle. Ergänze den Strom.", "hint": "I = U : R, dann mal 1000 für mA.", "lsg": "5 : 5000 = 0,001 A = 1 mA. 230 : 10 000 = 23 mA. 230 : 1000 = 230 mA.", "typ": "tabelle", "tab": [["Spannung", "Widerstand", "Strom in mA"], ["5 V", "5000 Ω", "?1"], ["230 V", "10 000 Ω", "?23"], ["230 V", "1000 Ω", "?230"]], "gen": [0.02, 0.46, 4.6], "fol": {}, "fe": {"0": [["0,001", "Das sind Ampere. 1 A = 1000 mA."]]}},
+{"id": "po-haushalt-badezimmer-mc", "m": 2, "th": "Strom im Alltag", "ti": "Im Badezimmer", "text": "Warum sind elektrische Geräte neben der Badewanne besonders gefährlich?", "hint": "Was ändert sich am Widerstand?", "lsg": "Kleiner Widerstand heißt großer Strom. Darum gibt es im Bad strenge Abstände für Steckdosen.", "typ": "mc", "opts": ["Nasse Haut hat einen kleinen Widerstand, und das Wasser verbindet den Körper gut mit der Erde.", "Im Bad ist die Spannung höher.", "Wasser lädt sich von selbst auf.", "Warme Luft leitet den Strom."], "fb": ["", "Auch im Bad sind es 230 V.", "Wasser ist keine Spannungsquelle.", "Luft ist ein sehr guter Isolator."]},
+{"id": "po-haushalt-wer-ein", "m": 2, "th": "Strom im Alltag", "ti": "Wer schaltet ab?", "text": "Welcher Schutz greift zuerst?", "hint": "Fehlt Strom beim Rückweg, oder fließt einfach zu viel?", "lsg": "Strom in die Erde: FI. Zu viel Strom auf L und N (Überlast, Kurzschluss): Leitungsschutzschalter.", "typ": "einordnen", "felder": [{"t": "FI-Schalter"}, {"t": "Leitungsschutzschalter"}], "karten": [["Ein Kind steckt einen Nagel in die Steckdose.", "FI-Schalter"], ["Drei Heizgeräte laufen an einer Leitung.", "Leitungsschutzschalter"], ["Zwei blanke Drähte L und N berühren einander.", "Leitungsschutzschalter"], ["Strom fließt über den nassen Rasen in die Erde.", "FI-Schalter"]]},
+{"id": "po-haushalt-kosten-tab", "m": 2, "th": "Strom im Alltag", "ti": "Stromfresser suchen", "text": "Eine kWh kostet 30 Cent. Ergänze für ein Jahr.", "hint": "300 · 0,30 €.", "lsg": "300 · 0,3 = 90 €, 100 · 0,3 = 30 €. Man spart 200 kWh und 60 € im Jahr.", "typ": "tabelle", "tab": [["Gerät", "kWh im Jahr", "Kosten in €"], ["Kühlschrank, alt", "300", "?90"], ["Kühlschrank, neu", "100", "?30"], ["Ersparnis", "?200", "?60"]], "gen": [1.8, 0.6, 4.0, 1.2], "fol": {}, "fe": {}},
+{"id": "po-haushalt-st-zuord", "m": 2, "th": "Strom im Alltag", "ti": "Aufgaben im Haus", "text": "Ordne zu.", "hint": "Braun, blau, grün-gelb.", "lsg": "L: 230 V. N: Rückweg. PE: Gehäuse. FI: vergleicht.", "typ": "zuord", "paare": [["Außenleiter", "230 V gegen die Erde"], ["Neutralleiter", "führt den Strom zurück"], ["Schutzleiter", "mit dem Gehäuse verbunden"], ["FI", "schaltet ab, wenn Strom fehlt"]]},
+{"id": "po-haushalt-st-mc", "m": 2, "th": "Strom im Alltag", "ti": "Sicherung fliegt", "text": "Die Sicherung löst immer wieder aus. Ein Bekannter sagt: „Bau einfach eine stärkere ein!“ Was sagst du?", "hint": "Was schützt der Schalter?", "lsg": "Die Sicherung passt zur Dicke der Leitung. Besser: Geräte auf mehrere Stromkreise verteilen oder den Fehler suchen lassen.", "typ": "mc", "opts": ["Auf keinen Fall: Die Leitung könnte überhitzen und einen Brand auslösen.", "Gute Idee, dann hat man mehr Strom.", "Egal, die Sicherung schützt nur das Gerät.", "Besser gar keine Sicherung."], "fb": ["", "Mehr Strom macht die Leitung heiß.", "Sie schützt vor allem die Leitung in der Wand.", "Dann brennt es bei einem Kurzschluss."]},
+{"id": "po-haushalt-pk-strom", "m": 2, "th": "Strom im Alltag", "ti": "Strom eines Geräts", "text": "Ein Gerät mit {p} W hängt an 230 V. Wie groß ist der Strom?", "hint": "I = P : U.", "lsg": "{p} W : 230 V = {=ERG} A.", "vars": {"p": {"w": [460, 1150, 2300]}}, "f": "p/230", "u": "A", "err": [["p*230", "Dividieren, nicht multiplizieren."], ["230/p", "Leistung durch Spannung, nicht umgekehrt."]]},
+{"id": "po-haushalt-pk-reihe-mc", "m": 2, "th": "Strom im Alltag", "ti": "Alles in Serie?", "text": "Was wäre, wenn im Haus alle Geräte in Serie geschaltet wären?", "hint": "Denk an eine alte Lichterkette.", "lsg": "In Serie gibt es nur einen Weg. Ist er unterbrochen, fließt nirgends mehr Strom.", "typ": "mc", "opts": ["Schaltet man ein Gerät aus, gehen alle aus.", "Jedes Gerät hätte 230 V.", "Man bräuchte keine Sicherung.", "Der Strom wäre gratis."], "fb": ["", "In Serie teilt sich die Spannung auf.", "Ein Kurzschluss wäre weiterhin möglich.", "Bezahlt wird die Energie."]},
+{"id": "po-haushalt-pk-fi-luecke", "m": 2, "th": "Strom im Alltag", "ti": "So arbeitet der FI", "text": "Der FI vergleicht den Strom im Außenleiter mit dem im {{Neutralleiter|Schutzleiter|Gartenschlauch}}. Sind beide {{gleich groß|verschieden|null}}, ist alles in Ordnung. Fehlen mehr als 30 {{mA|A|V}}, schaltet er ab.", "hint": "Hin und zurück.", "lsg": "Neutralleiter; gleich groß; mA.", "typ": "luecke"},
+{"id": "po-haushalt-pk-kwh-tab", "m": 2, "th": "Strom im Alltag", "ti": "Ein Abend zu Hause", "text": "Ergänze die Energie.", "hint": "Zuerst in kW umrechnen.", "lsg": "2 · 1 = 2 kWh; 0,1 · 3 = 0,3 kWh; 0,02 · 2 = 0,04 kWh. Heizen kostet am meisten.", "typ": "tabelle", "tab": [["Gerät", "Leistung", "Zeit", "Energie in kWh"], ["Backofen", "2 kW", "1 h", "?2"], ["Fernseher", "100 W", "3 h", "?0,3"], ["Ladegerät", "20 W", "2 h", "?0,04"]], "gen": [0.01, 0.005, 0.001], "fol": {}, "fe": {}},
+{"id": "po-haushalt-pk-gummi-mc", "m": 2, "th": "Strom im Alltag", "ti": "Gummistiefel", "text": "Eine Elektrikerin trägt Schuhe mit dicker Gummisohle. Warum?", "hint": "I = U : R.", "lsg": "Großes R, kleines I. Trotzdem gilt: zuerst abschalten, prüfen, dann arbeiten.", "typ": "mc", "opts": ["Der Widerstand zur Erde wird sehr groß, der Strom durch den Körper winzig.", "Gummi erhöht die Spannung.", "Damit der Strom schneller abfließt.", "Damit sie sich elektrisch auflädt."], "fb": ["", "Die Spannung im Netz bleibt 230 V.", "Er soll gerade nicht durch den Körper fließen.", "Aufladung ist hier eher unerwünscht."]},
+{"id": "po-haushalt-pk-laden-mc", "m": 2, "th": "Strom im Alltag", "ti": "Warum 5 V?", "text": "Handys werden über USB mit 5 V bis rund 20 V geladen. Warum ist das sicherer als 230 V?", "hint": "Rechne 5 V : 5000 Ω.", "lsg": "5 V : 5000 Ω = 1 mA. Das Netzteil trennt das Handy vom 230-V-Netz. Billige Netzteile ohne Prüfzeichen können hier versagen.", "typ": "mc", "opts": ["Bei kleiner Spannung fließt durch den Körper nur ein winziger Strom.", "Weil USB keinen Strom führt.", "Weil 5 V keine Spannung ist.", "Weil das Kabel dünn ist."], "fb": ["", "Zum Laden fließen sogar mehrere Ampere, aber nicht durch dich.", "Doch, aber eine kleine.", "Dünne Kabel sind nicht von selbst sicher."]},
+{"id": "po-feldalltag-herd-luecke", "m": 2, "th": "Strom im Alltag", "ti": "Vom Strom zur Wärme", "text": "In der Spule fließt {{Wechselstrom|Gleichstrom|kein Strom}}. Er erzeugt ein {{sich änderndes|gleichbleibendes|elektrisches}} Magnetfeld. Im Topfboden entstehen dadurch {{Wirbelströme|Funken|Schallwellen}}, und der Boden wird {{heiß|kalt|durchsichtig}}.", "hint": "Nur ein sich änderndes Feld erzeugt Spannung.", "lsg": "Wechselstrom, sich änderndes Magnetfeld, Wirbelströme, heiß.", "typ": "luecke"},
+{"id": "po-feldalltag-platte-mc", "m": 2, "th": "Strom im Alltag", "ti": "Trotzdem warm", "text": "Nach dem Kochen ist die Glasplatte des Induktionsherds doch heiß. Warum?", "hint": "In welche Richtung fließt Wärme?", "lsg": "Wärme geht vom heißen Topf ins Glas. Darum gibt es auch hier eine Restwärme-Anzeige.", "typ": "mc", "opts": ["Der heiße Topf hat sie erwärmt.", "Im Glas fließen Wirbelströme.", "Die Spule glüht.", "Das Glas speichert das Magnetfeld."], "fb": ["", "Glas ist ein Isolator.", "Die Spule wird gekühlt und glüht nicht.", "Nach dem Ausschalten ist das Feld sofort weg."]},
+{"id": "po-feldalltag-wo-zuord", "m": 2, "th": "Strom im Alltag", "ti": "Wer ist was?", "text": "Überall sind zwei Partner beteiligt. Was spielt die Rolle der zweiten Spule?", "hint": "Wo kommt die Energie an?", "lsg": "Herd: Topfboden. Ladeschale: Handyspule. Kassa: Kartenspule. Trafo: Sekundärspule.", "typ": "zuord", "paare": [["Induktionsherd", "Topfboden"], ["Ladeschale", "Spule im Handy"], ["Lesegerät an der Kassa", "Spule in der Karte"], ["Transformator", "Sekundärspule"]]},
+{"id": "po-feldalltag-alu-mc", "m": 2, "th": "Strom im Alltag", "ti": "Karte in Alufolie", "text": "Jemand wickelt die Bankomatkarte in Alufolie. Warum kann man sie dann nicht mehr auslesen?", "hint": "Was passiert in einem Leiter im Wechselfeld?", "lsg": "Die Wirbelströme in der Folie erzeugen ein Gegenfeld. Genauso wirken Schutzhüllen.", "typ": "mc", "opts": ["In der Folie entstehen Ströme, die das Feld abschirmen. Die Karte bekommt keine Energie.", "Alufolie löscht den Chip.", "Alufolie ist magnetisch.", "Die Folie macht die Karte zu schwer."], "fb": ["", "Ohne Folie geht die Karte wieder.", "Aluminium wird von Magneten nicht angezogen.", "Das Gewicht spielt keine Rolle."]},
+{"id": "po-feldalltag-st-mc", "m": 2, "th": "Strom im Alltag", "ti": "Gleichstrom", "text": "Was würde geschehen, wenn man die Spule im Herd mit Gleichstrom betreibt?", "hint": "Was braucht man für Induktion?", "lsg": "Nur ein sich änderndes Feld erzeugt eine Spannung.", "typ": "mc", "opts": ["Das Magnetfeld bliebe gleich, im Topf entstünde kein Strom, er bliebe kalt.", "Der Topf würde doppelt so heiß.", "Der Topf würde schweben.", "Die Glasplatte würde magnetisch."], "fb": ["", "Ohne Änderung keine Induktion.", "Ein Eisentopf würde höchstens angezogen.", "Glas wird nicht magnetisch."]},
+{"id": "po-feldalltag-st-ein", "m": 2, "th": "Strom im Alltag", "ti": "Mit Induktion?", "text": "Was arbeitet mit Induktion?", "hint": "Wo geht Energie ohne Draht durch ein Magnetfeld?", "lsg": "Zahnbürste, Trafo und Karte: Induktion. Der Toaster heizt mit Strom durch Draht, die Taschenlampe braucht nur Gleichstrom.", "typ": "einordnen", "felder": [{"t": "mit Induktion"}, {"t": "anders"}], "karten": [["elektrische Zahnbürste auf der Ladestation", "mit Induktion"], ["Toaster", "anders"], ["Trafo am Strommast", "mit Induktion"], ["Taschenlampe mit Batterie", "anders"], ["Zugangskarte an der Tür", "mit Induktion"]]},
+{"id": "po-feldalltag-pk-magnet-mc", "m": 2, "th": "Strom im Alltag", "ti": "Test im Geschäft", "text": "Wie prüfst du im Geschäft am schnellsten, ob ein Topf für Induktion geeignet ist?", "hint": "Eisen ist magnetisch.", "lsg": "Hält der Magnet, ist genug Eisen im Boden.", "typ": "mc", "opts": ["Ich halte einen kleinen Magneten an den Boden.", "Ich schaue, ob er glänzt.", "Ich klopfe darauf.", "Ich wiege ihn."], "fb": ["", "Auch Aluminium glänzt.", "Der Klang verrät das nicht zuverlässig.", "Das Gewicht sagt nichts über Magnetismus."]},
+{"id": "po-feldalltag-pk-kochen-tab", "m": 2, "th": "Strom im Alltag", "ti": "Ein Liter Wasser", "text": "Zum Kochen braucht 1 Liter Wasser rund 0,1 kWh im Wasser. Ergänze, was der Herd aufnimmt.", "hint": "0,1 : 0,4 und 0,1 : 0,8.", "lsg": "0,25 kWh und 0,125 kWh. Induktion braucht hier nur halb so viel.", "typ": "tabelle", "tab": [["Herd", "Wirkungsgrad", "nimmt auf in kWh"], ["Gasherd", "40 %", "?0,25"], ["Induktionsherd", "80 %", "?0,125"]], "gen": [0.005, 0.003], "fol": {}, "fe": {}},
+{"id": "po-feldalltag-pk-dreh-mc", "m": 2, "th": "Strom im Alltag", "ti": "Schneller wechseln", "text": "Ein Induktionsherd arbeitet mit rund 20 000 bis 50 000 Hz statt mit 50 Hz. Welchen Vorteil hat das?", "hint": "Je schneller die Änderung …", "lsg": "Schnellere Änderung, größere Spannung, stärkere Wirbelströme. Außerdem hört man das Brummen nicht.", "typ": "mc", "opts": ["Das Feld ändert sich viel schneller, die induzierte Spannung im Topf wird größer.", "Man spart die Spule.", "Der Topf wird leichter.", "Man hört dann Musik."], "fb": ["", "Ohne Spule kein Feld.", "Die Masse ändert sich nicht.", "Über 20 000 Hz hört man nichts, das ist ein weiterer Vorteil."]},
+{"id": "po-feldalltag-pk-rfid-luecke", "m": 2, "th": "Strom im Alltag", "ti": "Die Karte an der Kassa", "text": "Das Lesegerät erzeugt ein {{wechselndes Magnetfeld|Licht|Geräusch}}. In der Spule der Karte entsteht eine {{Spannung|Batterie|Bremskraft}}. Damit arbeitet der {{Chip|Magnetstreifen|Kassazettel}}. Eine Batterie braucht die Karte {{nicht|dringend|nur im Winter}}.", "hint": "Induktion.", "lsg": "Magnetfeld, Spannung, Chip, keine Batterie.", "typ": "luecke"},
+{"id": "po-feldalltag-pk-reich-mc", "m": 2, "th": "Strom im Alltag", "ti": "Absichtlich kurz", "text": "Warum ist es gut, dass NFC nur wenige Zentimeter weit reicht?", "hint": "Denk an Sicherheit beim Bezahlen.", "lsg": "Die kurze Reichweite ist ein einfacher Schutz. Zusätzlich sind die Daten verschlüsselt.", "typ": "mc", "opts": ["So kann kaum jemand unbemerkt aus der Ferne meine Karte auslesen.", "Weil das Feld sonst giftig wäre.", "Weil die Karte sonst schmilzt.", "Weil Funk weiter als 4 cm unmöglich ist."], "fb": ["", "Die Felder sind sehr schwach.", "Dafür ist die Energie viel zu klein.", "WLAN reicht viel weiter."]},
+{"id": "po-feldalltag-pk-auto-mc", "m": 2, "th": "Strom im Alltag", "ti": "Laden während der Fahrt", "text": "Forschende testen Straßen mit eingebauten Spulen, die E-Autos beim Fahren laden. Welche Frage ist für eine faire Bewertung am wichtigsten?", "hint": "Was passiert bei größerem Abstand der Spulen?", "lsg": "Wirkungsgrad, Kosten, Rohstoffe und Nutzen (kleinere Akkus) muss man abwägen.", "typ": "mc", "opts": ["Wie viel Energie geht durch den Abstand verloren, und was kostet der Bau je Kilometer?", "Welche Farbe haben die Autos?", "Wie heißt die Firma?", "Ist die Idee neu?"], "fb": ["", "Das ändert nichts an Nutzen und Kosten.", "Der Name ist kein Argument.", "Neu heißt nicht automatisch gut."]},
+{"id": "po-spulekond-kond-luecke", "m": 2, "th": "Elektronik", "ti": "Was passiert beim Laden?", "text": "Beim Laden ist der Strom zuerst {{groß|null|gleich bleibend}} und wird dann {{kleiner|größer}}. Die Spannung am Kondensator {{steigt|sinkt|bleibt null}}. Ist er voll, fließt {{kein Strom|viel Strom}} mehr.", "hint": "Schau in der Animation auf die Lampe.", "lsg": "Zuerst groß, dann kleiner, die Spannung steigt, am Ende fließt kein Strom.", "typ": "luecke"},
+{"id": "po-spulekond-blitz-mc", "m": 2, "th": "Elektronik", "ti": "Energie und Leistung", "text": "Ein Kondensator speichert 2 J. Der Blitz dauert eine Tausendstelsekunde. Wie groß ist die Leistung?", "hint": "P = E : t.", "lsg": "2 J : 0,001 s = 2000 W. Wenig Energie, aber in sehr kurzer Zeit.", "typ": "mc", "opts": ["2000 W", "2 W", "0,002 W", "200 000 W"], "fb": ["", "Das wäre die Leistung, wenn es 1 s dauert.", "Energie durch Zeit, nicht mal Zeit.", "Das ist zu viel, 2 : 0,001 rechnen."]},
+{"id": "po-spulekond-wer-ein", "m": 2, "th": "Elektronik", "ti": "Spule oder Kondensator?", "text": "Ordne zu.", "hint": "Draht oder Platten?", "lsg": "Spule: Draht, Magnetfeld, lässt Gleichstrom durch. Kondensator: Platten, elektrisches Feld, sperrt Gleichstrom.", "typ": "einordnen", "felder": [{"t": "Spule"}, {"t": "Kondensator"}], "karten": [["Energie im Magnetfeld", "Spule"], ["Energie im elektrischen Feld", "Kondensator"], ["lässt Gleichstrom auf Dauer durch", "Spule"], ["sperrt Gleichstrom auf Dauer", "Kondensator"], ["besteht aus gewickeltem Draht", "Spule"], ["besteht aus zwei getrennten Flächen", "Kondensator"]]},
+{"id": "po-spulekond-defi-mc", "m": 2, "th": "Elektronik", "ti": "Warum dauert das Laden?", "text": "Ein Defibrillator braucht einige Sekunden, bis er bereit ist. Warum?", "hint": "Sammeln, dann abgeben.", "lsg": "Die kleine Leistung der Batterie braucht Zeit, um die Energie für den kurzen Stromstoß zu sammeln.", "typ": "mc", "opts": ["Die Batterie füllt zuerst den Kondensator auf.", "Der Strom ist sehr langsam.", "Er muss sich erst aufwärmen.", "Er sucht ein WLAN."], "fb": ["", "Das elektrische Signal ist fast so schnell wie Licht.", "Wärme braucht er nicht.", "Er funktioniert auch ohne Netz."]},
+{"id": "po-spulekond-st-mc", "m": 2, "th": "Elektronik", "ti": "Batterie weg", "text": "Man trennt einen geladenen Kondensator von der Batterie und hält eine LED daran. Was geschieht?", "hint": "Denk an das Entladen.", "lsg": "Die Ladungen gleichen sich über die LED aus. Die Spannung sinkt, das Licht erlischt.", "typ": "mc", "opts": ["Sie leuchtet kurz und wird dann dunkel.", "Sie leuchtet für immer.", "Sie leuchtet nicht, ohne Batterie gibt es keinen Strom.", "Der Kondensator lädt sich weiter auf."], "fb": ["", "Der Vorrat ist begrenzt.", "Die getrennten Ladungen gleichen sich aus, dabei fließt Strom.", "Woher sollte die Energie kommen?"]},
+{"id": "po-spulekond-st-zuord", "m": 2, "th": "Elektronik", "ti": "Was passt?", "text": "Ordne zu.", "hint": "Das Schwungrad ist träge.", "lsg": "Spülkasten: Kondensator. Schwungrad: Spule, beide ändern sich nicht gern schnell.", "typ": "zuord", "paare": [["Spülkasten", "Kondensator"], ["schweres Schwungrad", "Spule"], ["Farad", "Einheit der Kapazität"], ["Eisenkern", "verstärkt das Magnetfeld"]]},
+{"id": "po-spulekond-pk-ladung", "m": 2, "th": "Elektronik", "ti": "Ladung", "text": "Ein Kondensator hat eine Kapazität von {c} mF. Wie viel Ladung in Millicoulomb (mC) speichert er bei 5 V?", "hint": "Kapazität heißt: Ladung je Volt.", "lsg": "{c} mF heißt {c} mC je Volt. Bei 5 V sind es {=ERG} mC.", "vars": {"c": {"w": [1, 2, 10]}}, "f": "c*5", "u": "mC", "err": [["c/5", "Je Volt so viel, bei 5 V fünfmal so viel."]]},
+{"id": "po-spulekond-pk-touch-mc", "m": 2, "th": "Elektronik", "ti": "Handschuhe", "text": "Warum reagiert der Touchscreen nicht auf normale Wollhandschuhe?", "hint": "Spezielle Handschuhe haben leitende Fäden.", "lsg": "Der Schirm misst Änderungen der Kapazität. Leitende Fingerspitzen lösen das Problem.", "typ": "mc", "opts": ["Wolle leitet nicht, und der Finger ist zu weit weg, um das elektrische Feld merklich zu ändern.", "Der Schirm braucht Wärme.", "Wolle ist zu weich zum Drücken.", "Handschuhe laden das Handy auf."], "fb": ["", "Auch kalte Finger funktionieren.", "Auf Druck kommt es nicht an.", "Wolle kann sich aufladen, aber das Handy lädt sie nicht."]},
+{"id": "po-spulekond-pk-entladen-tab", "m": 2, "th": "Elektronik", "ti": "Immer die Hälfte", "text": "Ein Kondensator wird über eine Lampe entladen. Alle 2 s halbiert sich die Spannung.", "hint": "Immer halbieren.", "lsg": "12, 6, 3, 1,5 V. So einen Verlauf nennt man exponentielle Abnahme.", "typ": "tabelle", "tab": [["Zeit", "0 s", "2 s", "4 s", "6 s"], ["Spannung in V", "12", "?6", "?3", "?1,5"]], "gen": [0.12, 0.06, 0.03], "fol": {}, "fe": {}},
+{"id": "po-spulekond-pk-netz-mc", "m": 2, "th": "Elektronik", "ti": "Warum leuchtet es noch?", "text": "Man zieht den Stecker des Ladegeräts. Die kleine LED leuchtet noch kurz weiter. Warum?", "hint": "Welches Bauteil glättet die Spannung?", "lsg": "Der Glättungskondensator entlädt sich über die LED.", "typ": "mc", "opts": ["Ein Kondensator im Ladegerät gibt seine gespeicherte Energie ab.", "Im Kabel ist noch Strom unterwegs.", "Die LED hat eine eigene Batterie.", "Das Auge bildet sich das ein."], "fb": ["", "Im Kabel bleibt nichts übrig, sobald der Kreis offen ist.", "Die meisten haben keine.", "Es dauert länger als jedes Nachbild."]},
+{"id": "po-spulekond-pk-funke-mc", "m": 2, "th": "Elektronik", "ti": "Der Funke beim Ausschalten", "text": "Schaltet man einen großen Elektromagneten plötzlich aus, springt am Schalter ein Funke. Warum?", "hint": "Je schneller die Änderung, desto …", "lsg": "Sehr schnelle Änderung, sehr hohe Spannung. In Benzinmotoren nutzt man das für die Zündkerze.", "typ": "mc", "opts": ["Die Spule wehrt sich gegen das plötzliche Ende des Stroms und erzeugt eine hohe Spannung.", "Der Schalter ist schmutzig.", "Der Magnet zieht die Funken an.", "Der Strom wird beim Ausschalten größer."], "fb": ["", "Auch ein sauberer Schalter funkt.", "Funken entstehen durch hohe Spannung in Luft.", "Er will nur weiterfließen."]},
+{"id": "po-spulekond-pk-vergleich-luecke", "m": 2, "th": "Elektronik", "ti": "Wasser-Vergleich", "text": "Der Kondensator gleicht einem {{Spülkasten|Wasserfall|Schwimmreifen}}, der langsam {{gefüllt|erhitzt|gestrichen}} und schnell geleert wird. Die Spule gleicht einem schweren {{Wasserrad|Spülkasten|Trichter}}, das erst {{langsam|sofort}} in Schwung kommt.", "hint": "Speichern oder träge sein.", "lsg": "Spülkasten, gefüllt, Wasserrad, langsam.", "typ": "luecke"},
+{"id": "po-diode-kette-mc", "m": 2, "th": "Elektronik", "ti": "Zwei Dioden", "text": "Zwei Dioden sind in Serie geschaltet, aber gegeneinander gedreht. Was passiert mit der Lampe dahinter?", "hint": "Zwei Einbahnstraßen gegeneinander.", "lsg": "In jeder Richtung sperrt eine der beiden.", "typ": "mc", "opts": ["Sie leuchtet nie, egal wie die Batterie liegt.", "Sie leuchtet immer.", "Sie leuchtet doppelt so hell.", "Sie blinkt."], "fb": ["", "Eine der beiden sperrt immer.", "Dioden liefern keine Energie.", "Dafür bräuchte man eine Schaltung, die an- und ausschaltet."]},
+{"id": "po-diode-farbe-ein", "m": 2, "th": "Elektronik", "ti": "Welche LED leuchtet?", "text": "Eine Batterie mit 2,4 V ist richtig angeschlossen (mit passendem Widerstand). Welche LED leuchtet?", "hint": "Die Batterie muss mehr als die Schwellspannung liefern.", "lsg": "Rot, Gelb und Grün: 2,4 V reichen. Blau und Weiß brauchen rund 3 V.", "typ": "einordnen", "felder": [{"t": "leuchtet"}, {"t": "leuchtet nicht"}], "karten": [["rot, 1,8 V", "leuchtet"], ["gelb, 2,0 V", "leuchtet"], ["grün, 2,2 V", "leuchtet"], ["blau, 3,0 V", "leuchtet nicht"], ["weiß, 3,0 V", "leuchtet nicht"]]},
+{"id": "po-diode-vor-tab", "m": 2, "th": "Elektronik", "ti": "Der passende Vorwiderstand", "text": "Alle LEDs sollen mit 20 mA leuchten.", "hint": "R = Spannung am Widerstand : 0,02 A.", "lsg": "2 : 0,02 = 100 Ω; 6 : 0,02 = 300 Ω; 10 : 0,02 = 500 Ω.", "typ": "tabelle", "tab": [["Batterie", "LED", "bleibt für R", "Widerstand in Ω"], ["5 V", "3 V", "2 V", "?100"], ["9 V", "3 V", "?6", "?300"], ["12 V", "2 V", "?10", "?500"]], "gen": [2.0, 0.12, 6.0, 0.2, 10.0], "fol": {}, "fe": {}},
+{"id": "po-diode-teile-zuord", "m": 2, "th": "Elektronik", "ti": "Im Ladegerät", "text": "Welche Aufgabe hat welcher Teil?", "hint": "Reihenfolge wie im Bild.", "lsg": "Trafo, Dioden, Kondensator, LED.", "typ": "zuord", "paare": [["Trafo", "verkleinert die Spannung"], ["Dioden", "lassen nur eine Richtung durch"], ["Kondensator", "glättet"], ["Kontroll-LED", "zeigt an, dass es läuft"]]},
+{"id": "po-diode-st-mc", "m": 2, "th": "Elektronik", "ti": "Solarlampe im Garten", "text": "In einer Solarlampe lädt das Solarmodul am Tag den Akku. Zwischen beiden sitzt eine Diode. Wozu?", "hint": "Einbahnstraße!", "lsg": "Der Strom kann nur vom Modul zum Akku fließen, nicht zurück.", "typ": "mc", "opts": ["Damit sich der Akku in der Nacht nicht über das Modul entlädt.", "Damit das Modul leuchtet.", "Damit mehr Sonne einfällt.", "Zur Dekoration."], "fb": ["", "Das Modul soll Strom liefern, nicht leuchten.", "Auf das Licht hat sie keinen Einfluss.", "Jedes Bauteil kostet und hat einen Zweck."]},
+{"id": "po-diode-st-luecke", "m": 2, "th": "Elektronik", "ti": "LED", "text": "Die LED leuchtet nur, wenn Plus an der {{p-Schicht|n-Schicht}} liegt und die Spannung {{größer|kleiner}} als die Schwellspannung ist. Ein {{Vorwiderstand|Magnet|Kondensator}} schützt sie vor zu viel Strom.", "hint": "Positiv an p.", "lsg": "p-Schicht, größer, Vorwiderstand.", "typ": "luecke"},
+{"id": "po-diode-pk-rest", "m": 2, "th": "Elektronik", "ti": "Was bleibt für den Widerstand?", "text": "Eine LED mit 3 V hängt an {u} V. Welche Spannung liegt am Vorwiderstand?", "hint": "In Serie teilt sich die Spannung auf.", "lsg": "{u} V − 3 V = {=ERG} V.", "vars": {"u": {"w": [5, 9, 12]}}, "f": "u-3", "u": "V", "err": [["u", "Die LED nimmt 3 V davon."]]},
+{"id": "po-diode-pk-kreis-tab", "m": 2, "th": "Elektronik", "ti": "Lichterkette", "text": "Blaue LEDs mit je 3 V werden in Serie geschaltet.", "hint": "In Serie addieren sich die Spannungen.", "lsg": "2 · 3 = 6 V, 4 · 3 = 12 V, 24 : 3 = 8 Stück.", "typ": "tabelle", "tab": [["Anzahl", "nötige Spannung in V"], ["2", "?6"], ["4", "?12"], ["?8", "24"]], "gen": [0.12, 0.24, 0.16], "fol": {}, "fe": {}},
+{"id": "po-diode-pk-multimeter-mc", "m": 2, "th": "Elektronik", "ti": "Diode testen", "text": "Ein Messgerät zeigt in einer Richtung fast keinen Widerstand, in der anderen einen riesigen. Was heißt das?", "hint": "Einbahnstraße.", "lsg": "In Durchlassrichtung leitet sie, in Sperrrichtung nicht.", "typ": "mc", "opts": ["Die Diode ist in Ordnung.", "Die Diode ist kaputt.", "Es ist ein normaler Draht.", "Das Messgerät ist kaputt."], "fb": ["", "Genau so soll sie sich verhalten.", "Ein Draht leitet in beiden Richtungen.", "Zwei verschiedene Werte sind hier richtig."]},
+{"id": "po-diode-pk-blau-mc", "m": 2, "th": "Elektronik", "ti": "Warum kam Blau so spät?", "text": "Rote LEDs gibt es seit den 1960er-Jahren, helle blaue erst seit den 1990ern. 2014 gab es dafür den Nobelpreis. Warum war Blau so wichtig?", "hint": "Wie macht man Weiß?", "lsg": "Ohne blaue LED gäbe es keine weißen LED-Lampen und keine heutigen Bildschirme.", "typ": "mc", "opts": ["Aus blauem Licht und einer gelben Leuchtschicht entsteht weißes Licht für Lampen.", "Blau ist die schönste Farbe.", "Blaues Licht braucht keine Energie.", "Rote LEDs sind verboten."], "fb": ["", "Um Geschmack ging es nicht.", "Blaue LEDs brauchen sogar mehr Spannung.", "Sie sind weiter in Gebrauch."]},
+{"id": "po-diode-pk-richtung-ein", "m": 2, "th": "Elektronik", "ti": "Leitet oder sperrt?", "text": "Ein Dreieck im Schaltzeichen zeigt nach rechts zum Strich. Wann leitet die Diode?", "hint": "Siliziumdiode: Schwelle 0,7 V.", "lsg": "Plus muss links sein und die Spannung über 0,7 V.", "typ": "einordnen", "felder": [{"t": "leitet"}, {"t": "sperrt"}], "karten": [["Plus links, Minus rechts, 5 V", "leitet"], ["Minus links, Plus rechts, 5 V", "sperrt"], ["Plus links, Minus rechts, 0,2 V", "sperrt"], ["Plus links, Minus rechts, 1,5 V", "leitet"]]},
+{"id": "po-diode-pk-warm-mc", "m": 2, "th": "Elektronik", "ti": "Auch LEDs werden warm", "text": "Eine LED macht rund 40 % des Stroms zu Licht. Was ist mit dem Rest?", "hint": "Energieerhaltung.", "lsg": "60 % werden Wärme. Bei der Glühlampe sind es rund 95 %.", "typ": "mc", "opts": ["Er wird Wärme, darum haben starke LEDs Kühlrippen.", "Er verschwindet.", "Er fließt in die Steckdose zurück.", "Er wird zu Schall."], "fb": ["", "Energie geht nicht verloren.", "Bezahlt wird alles.", "Man hört nichts."]},
+{"id": "po-transistor-verst-tab", "m": 2, "th": "Elektronik", "ti": "Verstärkung", "text": "Der Transistor verstärkt 200-fach.", "hint": "Mal 200 oder durch 200.", "lsg": "0,1 · 200 = 20 mA; 0,5 · 200 = 100 mA; 400 : 200 = 2 mA.", "typ": "tabelle", "tab": [["Basisstrom", "Kollektorstrom in mA"], ["0,1 mA", "?20"], ["0,5 mA", "?100"], ["?2", "400"]], "gen": [0.4, 2.0, 0.04], "fol": {}, "fe": {}},
+{"id": "po-transistor-energie-mc", "m": 2, "th": "Elektronik", "ti": "Gratis-Energie?", "text": "„Ein Transistor macht aus wenig Strom viel Strom. Damit kann man Energie gewinnen!“ Was stimmt nicht?", "hint": "Wer dreht, liefert nicht das Wasser.", "lsg": "Auch der Wasserhahn macht kein Wasser.", "typ": "mc", "opts": ["Die Energie kommt aus der Batterie. Der Transistor steuert nur, wie viel fließt.", "Nichts, das stimmt so.", "Transistoren brauchen gar keinen Strom.", "Nur große Transistoren gewinnen Energie."], "fb": ["", "Energie entsteht nie aus nichts.", "Ohne Batterie fließt gar nichts.", "Auch große steuern nur."]},
+{"id": "po-transistor-logik-ein", "m": 2, "th": "Elektronik", "ti": "UND oder ODER?", "text": "Welche Logik steckt dahinter?", "hint": "Beide nötig oder reicht eines?", "lsg": "Presse und Mikrowelle: UND. Autolicht und Alarm: ODER.", "typ": "einordnen", "felder": [{"t": "UND"}, {"t": "ODER"}], "karten": [["Die Presse läuft nur, wenn beide Hände an den Tasten sind.", "UND"], ["Das Licht im Auto geht an, wenn irgendeine Tür offen ist.", "ODER"], ["Alarm, wenn Fenster oder Tür aufgeht.", "ODER"], ["Die Mikrowelle startet nur bei geschlossener Tür und gedrückter Starttaste.", "UND"]]},
+{"id": "po-transistor-feucht-mc", "m": 2, "th": "Elektronik", "ti": "Zu empfindlich", "text": "Der Feuchtigkeitsmelder leuchtet auch bei trockener Erde ein wenig. Was hilft?", "hint": "Der Basisstrom muss kleiner werden.", "lsg": "Größerer Widerstand, kleinerer Basisstrom, der Transistor bleibt bei trockener Erde aus.", "typ": "mc", "opts": ["die Nägel weiter auseinander stecken, dann ist der Widerstand größer", "eine stärkere Batterie nehmen", "die LED umdrehen", "dickere Nägel nehmen"], "fb": ["", "Dann fließt noch mehr Basisstrom.", "Dann leuchtet sie gar nicht mehr.", "Das macht den Widerstand eher kleiner."]},
+{"id": "po-transistor-st-luecke", "m": 2, "th": "Elektronik", "ti": "Transistor", "text": "Fließt kein Basisstrom, ist der Transistor {{gesperrt|offen wie ein Draht|geladen}}. Ein kleiner {{Basisstrom|Kollektorstrom|Wasserstrahl}} genügt, und der viel größere {{Kollektorstrom|Basisstrom}} fließt. Die Energie liefert {{die Batterie|der Transistor|die Basis}}.", "hint": "Klein steuert groß.", "lsg": "Gesperrt, Basisstrom, Kollektorstrom, Batterie.", "typ": "luecke"},
+{"id": "po-transistor-st-mc", "m": 2, "th": "Elektronik", "ti": "Verdoppeln", "text": "Ein Chip hat 1 Milliarde Transistoren. Die Zahl verdoppelt sich alle 2 Jahre. Wie viele sind es nach 6 Jahren?", "hint": "Wie oft wird verdoppelt?", "lsg": "1, 2, 4, 8: nach drei Verdopplungen 8 Milliarden.", "typ": "mc", "opts": ["8 Milliarden", "6 Milliarden", "3 Milliarden", "12 Milliarden"], "fb": ["", "6 Jahre sind drei Verdopplungen.", "Nicht plus 1 je Schritt, sondern mal 2.", "Rechne 1, 2, 4, 8."]},
+{"id": "po-transistor-pk-basis", "m": 2, "th": "Elektronik", "ti": "Wie viel Basisstrom?", "text": "Ein Motor braucht {i} mA. Der Transistor verstärkt 100-fach. Wie groß muss der Basisstrom mindestens sein?", "hint": "Durch 100.", "lsg": "{i} mA : 100 = {=ERG} mA.", "vars": {"i": {"w": [50, 200, 500]}}, "f": "i/100", "u": "mA", "err": [["i*100", "Der Basisstrom ist kleiner, nicht größer."]]},
+{"id": "po-transistor-pk-und-tab", "m": 2, "th": "Elektronik", "ti": "Wahr oder falsch?", "text": "Alarmanlage: Alarm = (Tür offen ODER Fenster offen) UND eingeschaltet. Trag 1 oder 0 ein.", "hint": "Zuerst die Klammer.", "lsg": "1 ODER 0 = 1, UND 1 = 1. 0 ODER 0 = 0. Ist sie ausgeschaltet, gibt es nie Alarm.", "typ": "tabelle", "tab": [["Tür", "Fenster", "eingeschaltet", "Alarm"], ["1", "0", "1", "?1"], ["0", "0", "1", "?0"], ["1", "1", "0", "?0"]], "gen": [0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-transistor-pk-hoer-mc", "m": 2, "th": "Elektronik", "ti": "Hörgerät", "text": "Was macht ein Transistor im Hörgerät?", "hint": "Klein steuert groß.", "lsg": "Das kleine Mikrofonsignal steuert den größeren Strom für den Lautsprecher.", "typ": "mc", "opts": ["Er verstärkt das schwache Signal des Mikrofons mit Energie aus der Batterie.", "Er sammelt Schall.", "Er macht aus Lärm Energie.", "Er kühlt das Ohr."], "fb": ["", "Das macht das Mikrofon.", "Dafür wäre Schall viel zu schwach.", "Mit Kühlung hat er nichts zu tun."]},
+{"id": "po-transistor-pk-daemm-mc", "m": 2, "th": "Elektronik", "ti": "Dämmerungslicht", "text": "Eine Lampe soll bei Dunkelheit angehen. Der Lichtsensor leitet bei Licht gut, im Dunkeln schlecht. Wann bekommt die Basis Strom, wenn der Sensor den Basisstrom bei Licht zum Minuspol ableitet?", "hint": "Der Sensor nimmt der Basis bei Licht den Strom weg.", "lsg": "Im Dunkeln leitet der Sensor kaum, der Strom fließt in die Basis, die Lampe geht an.", "typ": "mc", "opts": ["im Dunkeln", "bei hellem Licht", "immer", "nie"], "fb": ["", "Bei Licht leitet der Sensor den Strom an der Basis vorbei.", "Dann wäre es kein Dämmerungslicht.", "Im Dunkeln bleibt der Strom für die Basis übrig."]},
+{"id": "po-transistor-pk-sensor-zuord", "m": 2, "th": "Elektronik", "ti": "Sensor und Gerät", "text": "Welcher Sensor gehört vor die Basis?", "hint": "Was soll gemessen werden?", "lsg": "Licht, Temperatur, Schall, Wasser.", "typ": "zuord", "paare": [["Dämmerungslicht", "Lichtsensor"], ["Frostwarner", "Temperatursensor"], ["Klatschschalter", "Mikrofon"], ["Pegelmelder im Keller", "zwei blanke Drähte"]]},
+{"id": "po-transistor-pk-moore-mc", "m": 2, "th": "Elektronik", "ti": "Gesetz oder Trend?", "text": "Warum ist das „Mooresche Gesetz“ kein physikalisches Gesetz?", "hint": "Könnte die Industrie damit aufhören?", "lsg": "Naturgesetze gelten immer. Ein Trend hängt von Menschen, Geld und Grenzen der Technik ab.", "typ": "mc", "opts": ["Es beschreibt eine Entwicklung der Technik, die auch wieder enden kann.", "Weil Moore kein Physiker war.", "Weil es nur in Amerika gilt.", "Weil man es nicht in Zahlen ausdrücken kann."], "fb": ["", "Wer es formuliert hat, entscheidet nicht.", "Gesetze der Natur gelten überall, ein Trend hängt nicht am Land.", "Doch, die Verdopplung ist eine Zahl."]},
+{"id": "po-mini-eva-ein", "m": 2, "th": "Elektronik", "ti": "Eingabe, Verarbeitung, Ausgabe", "text": "Ein Bewegungsmelder schaltet das Licht im Stiegenhaus. Und andere Geräte …", "hint": "Sensor oder Aktor?", "lsg": "Eingabe: Sensoren und Taster. Verarbeitung: Mikrocontroller. Ausgabe: Motor und Lautsprecher.", "typ": "einordnen", "felder": [{"t": "Eingabe"}, {"t": "Verarbeitung"}, {"t": "Ausgabe"}], "karten": [["Temperatursensor", "Eingabe"], ["Motor", "Ausgabe"], ["Mikrocontroller", "Verarbeitung"], ["Lautsprecher", "Ausgabe"], ["Taster", "Eingabe"], ["Lichtsensor", "Eingabe"]]},
+{"id": "po-mini-regel-mc", "m": 2, "th": "Elektronik", "ti": "Kühlschrank", "text": "Ein Kühlschrank kühlt ab 7 °C und hört bei 4 °C auf. Warum nicht ab 5 °C bis 5 °C?", "hint": "Denk an das nervöse Fenster.", "lsg": "Mit 3 °C Abstand läuft der Motor seltener, dafür länger. Das schont ihn.", "typ": "mc", "opts": ["Der Motor würde ständig ein- und ausschalten.", "Dann wäre es zu kalt.", "Dann bräuchte er kein Kabel.", "Weil 5 °C verboten sind."], "fb": ["", "Die Temperatur wäre sogar genauer.", "Energie braucht er immer.", "Es geht um das Schalten, nicht um den Wert."]},
+{"id": "po-mini-zahl-tab", "m": 2, "th": "Elektronik", "ti": "Zahl und Spannung", "text": "Der Mikrocontroller macht aus 0 V bis 5 V eine Zahl von 0 bis 1000.", "hint": "1 V entspricht 200.", "lsg": "2,5 · 200 = 500; 200 : 200 = 1 V; 4 · 200 = 800.", "typ": "tabelle", "tab": [["Spannung in V", "Zahl"], ["5", "1000"], ["2,5", "?500"], ["?1", "200"], ["4", "?800"]], "gen": [10.0, 0.02, 16.0], "fol": {}, "fe": {}},
+{"id": "po-mini-fehler-mc", "m": 2, "th": "Elektronik", "ti": "Finde den Fehler", "text": "Programm: „wenn es dunkel ist, Licht ein“. Das Licht geht an, aber am Morgen nie mehr aus. Was fehlt?", "hint": "Was tut das Programm, wenn es hell ist?", "lsg": "Ein Computer macht nur, was dasteht. Für „hell“ muss man auch etwas festlegen.", "typ": "mc", "opts": ["ein „sonst Licht aus“", "eine stärkere Lampe", "ein zweiter Lichtsensor", "eine Batterie"], "fb": ["", "Die Helligkeit ist nicht das Problem.", "Der eine Sensor genügt.", "Strom ist ja da, das Licht brennt."]},
+{"id": "po-mini-st-zuord", "m": 2, "th": "Elektronik", "ti": "Gerät und Regel", "text": "Ordne zu.", "hint": "Wenn … dann …", "lsg": "Jedes Gerät vergleicht einen Messwert mit einer Regel.", "typ": "zuord", "paare": [["Rauchmelder", "wenn Rauch, dann Ton"], ["Thermostat", "wenn zu kalt, dann heizen"], ["Einparkhilfe", "wenn näher, dann schneller piepsen"], ["Regensensor am Auto", "wenn nass, dann wischen"]]},
+{"id": "po-mini-st-mc", "m": 2, "th": "Elektronik", "ti": "Der Sensor spinnt", "text": "Der Feuchtigkeitssensor fällt aus und meldet immer 0. Was macht die Gießanlage?", "hint": "Was bedeutet 0 für das Programm?", "lsg": "Gute Technik rechnet mit Fehlern. Man plant Grenzen und Warnungen ein.", "typ": "mc", "opts": ["Sie gießt immer weiter. Das Programm braucht eine Sicherung, zum Beispiel höchstens 3-mal am Tag.", "Sie merkt den Fehler von selbst.", "Sie gießt nie.", "Sie ruft den Gärtner an."], "fb": ["", "Nur, wenn man das programmiert hat.", "0 heißt für das Programm „ganz trocken“.", "Dafür bräuchte sie eine eigene Funktion."]},
+{"id": "po-mini-pk-eva-ein", "m": 2, "th": "Elektronik", "ti": "Die Schiebetür", "text": "Automatische Tür im Supermarkt: Was ist was?", "hint": "Was misst, was entscheidet, was handelt?", "lsg": "Radar und Taste: Eingabe. Steuerung: Verarbeitung. Motor und Ton: Ausgabe.", "typ": "einordnen", "felder": [{"t": "Eingabe"}, {"t": "Verarbeitung"}, {"t": "Ausgabe"}], "karten": [["Radar über der Tür", "Eingabe"], ["Motor der Tür", "Ausgabe"], ["Steuerung im Kasten", "Verarbeitung"], ["Notfalltaste", "Eingabe"], ["Warnton", "Ausgabe"]]},
+{"id": "po-mini-pk-prog-luecke", "m": 2, "th": "Elektronik", "ti": "Programm für das Nachtlicht", "text": "wenn Helligkeit {{kleiner|größer}} als 100, dann Licht {{ein|aus}}, sonst Licht {{aus|ein}}. Damit es in der Dämmerung nicht flackert, schaltet es erst bei {{mehr als 150|genau 100|weniger als 50}} wieder aus.", "hint": "Der Ausschaltwert muss über dem Einschaltwert liegen.", "lsg": "Kleiner als 100: ein. Sonst aus, und zwar erst über 150 (Hysterese).", "typ": "luecke"},
+{"id": "po-mini-pk-kal-tab", "m": 2, "th": "Elektronik", "ti": "Kalibrieren", "text": "Ein Sensor zeigt bei 0 °C die Zahl 100 und bei 50 °C die Zahl 600. Dazwischen gleichmäßig.", "hint": "Je Grad wächst die Zahl um 10.", "lsg": "500 : 50 = 10 je Grad. 100 + 100 = 200; 100 + 250 = 350; (500 − 100) : 10 = 40 °C.", "typ": "tabelle", "tab": [["Temperatur in °C", "Zahl"], ["0", "100"], ["10", "?200"], ["25", "?350"], ["?40", "500"]], "gen": [4.0, 7.0, 0.8], "fol": {}, "fe": {}},
+{"id": "po-mini-pk-oft-mc", "m": 2, "th": "Elektronik", "ti": "Wie oft messen?", "text": "Ein Sensor mit Batterie soll ein Jahr lang die Temperatur im Wald messen. Was spart am meisten Energie?", "hint": "Wie schnell ändert sich die Messgröße?", "lsg": "Mikrocontroller können schlafen und brauchen dann fast keinen Strom.", "typ": "mc", "opts": ["alle 30 Minuten kurz messen und dazwischen schlafen", "jede Sekunde messen", "das Display dauernd eingeschaltet lassen", "die Messwerte laut ansagen"], "fb": ["", "So schnell ändert sich die Temperatur nicht.", "Im Wald schaut niemand hin.", "Lautsprecher brauchen viel Energie."]},
+{"id": "po-mini-pk-wahl-mc", "m": 2, "th": "Elektronik", "ti": "Messen oder überwachen?", "text": "Eine Schule will mit CO₂-Sensoren lüften. Jemand schlägt vor, zusätzlich Kameras einzubauen, um die Personen zu zählen. Was ist ein gutes Argument dagegen?", "hint": "Datenschutz.", "lsg": "Datensparsamkeit: So wenig Daten wie möglich, so viele wie nötig.", "typ": "mc", "opts": ["Für das Lüften genügt der CO₂-Wert. Man soll nur messen, was man wirklich braucht.", "Kameras sind zu klein.", "CO₂ kann man nicht messen.", "Kameras brauchen keinen Strom."], "fb": ["", "Die Größe ist kein Argument.", "Doch, mit günstigen Sensoren.", "Doch, und das wäre kein Nachteil."]},
+{"id": "po-mini-pk-co2-tab", "m": 2, "th": "Elektronik", "ti": "Die Lüftungs-Ampel", "text": "Im Klassenzimmer steigt der CO₂-Wert in 10 Minuten um 200 ppm. Nach dem Lüften sind es 500 ppm.", "hint": "Je Minute 20 ppm.", "lsg": "500 + 20 · 20 = 900 ppm. 1400 − 500 = 900, 900 : 20 = 45 Minuten.", "typ": "tabelle", "tab": [["Minuten", "ppm"], ["0", "500"], ["20", "?900"], ["?45", "1400"]], "gen": [18.0, 0.9], "fol": {}, "fe": {}}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -16184,7 +16269,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "m": 5,
   "v": 1,
   "titel": "Energie im Alltag und in der Physik",
-  "beschr": "Energieformen, Erhaltung und Entwertung, die Kilowattstunde und woher Österreichs Energie kommt. Etwa 50 Minuten.",
+  "beschr": "Energieformen, Kalorien und Kilowattstunden, Erhaltung und Entwertung, und woher Österreichs Energie kommt. Etwa 55 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
@@ -16199,6 +16284,11 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    },
    {
     "typ": "text",
+    "titel": "Kalorien und Kilowattstunden",
+    "text": "**Auf dem Müsliriegel stehen Kalorien, auf der Stromrechnung Kilowattstunden. Kann man beides vergleichen?** Was schafft ein Riegel, wenn man ihn verheizt oder in Strom verwandelt?\n\n[[Animation pokal]]\n\n[[Klick]]\n\n| Einheit | So kann man sie sich vorstellen |\n| 1 kcal (Kilokalorie) | [[+]] erwärmt 1 Liter Wasser um 1 °C |\n| 1 kWh (Kilowattstunde) | [[+]] erwärmt 10 Liter Wasser von 10 °C bis fast zum Kochen |\n| 1 J (Joule) | [[+]] sehr klein: 1 kcal sind rund 4200 J |\n\n[[Klick]]\n\nDu brauchst am Tag ungefähr 2400 kcal. Wie viele Kilowattstunden sind das? Eine kWh hat rund 860 kcal.\n\n~ E = [[2400 | 860]] kWh [[+]] ≈ 2,8 kWh\n\nAls Strom würde das nicht einmal 1 € kosten.\n\n[[Klick]]\n\n> **Joule, Kilokalorie und Kilowattstunde messen dasselbe:** Energie. So wie man einen Weg in Metern, Kilometern oder Meilen angeben kann."
+   },
+   {
+    "typ": "text",
     "titel": "Ein Ball verliert nichts",
     "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lageenergie ganz oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
    },
@@ -16206,6 +16296,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
+     "po-energie-kcal-tab",
      "po-energie-kette-zuord",
      "po-energie-schaukel-tab"
     ]
@@ -16241,7 +16332,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheit | 1 kWh = 3,6 Millionen J |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
+    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
    },
    {
     "typ": "aufgaben",
@@ -16249,6 +16340,75 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "aufgaben": [
      "po-energie-st-mc",
      "po-energie-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-kraftarbeit",
+  "m": 5,
+  "v": 1,
+  "titel": "Kraft und Arbeit",
+  "beschr": "Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet. Etwa 50 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Schwer gearbeitet?",
+    "text": "**Mia drückt eine Minute lang mit aller Kraft gegen eine Hauswand. Tom schiebt ein Regal 2 m weit. Wer hat gearbeitet?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | beide, denn beide kommen ins Schwitzen |\n| B | im Sinn der Physik nur Tom |\n| C | im Sinn der Physik nur Mia, weil sie fester drückt |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zur Erinnerung: Was ist eine Kraft?",
+    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | N |\n> | m | Masse | kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | N/kg |"
+   },
+   {
+    "typ": "text",
+    "titel": "Über die Rampe",
+    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit | 1 N · 1 m = 1 J |\n> | F | Kraft in Richtung des Weges | N |\n> | s | Weg | m |\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-kraftarbeit-arbeit-tab",
+     "po-kraftarbeit-serpentine-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gespeicherte Arbeit",
+    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lageenergie | J |\n> | m · g | Gewichts­kraft | N |\n> | h | Höhe | m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Riegel für den Pöstlingberg",
+    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.\n\n~ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-kraftarbeit-hoch-tab",
+     "po-kraftarbeit-halten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Wege zur Energie",
+    "text": "**Energie kann man auf zwei Arten einführen.** Was passt besser zu welchem Beispiel?\n\n| über Kalorien und Kilowattstunden | über Kraft und Arbeit |\n| [[+]] Wie viel Wasser kann man damit erwärmen? | [[+]] Welche Kraft wirkt auf welchem Weg? |\n| [[+]] gut für Heizung, Strom, Nahrung | [[+]] gut für Heben, Schieben, Klettern |\n| [[+]] misst man mit Thermometer oder Stromzähler | [[+]] misst man mit Kraft­messer und Maßband |\n\n[[Klick]]\n\nDass beides dieselbe Größe ist, zeigte James Joule um 1845: Er ließ ein Gewicht sinken, das im Wasser ein Rührrad drehte.\n\n[[Klick]]\n\nDas Wasser wurde wärmer, und zwar immer gleich viel für gleich viel Arbeit.\n\n[[Klick]]\n\n**Deine Meinung:** Welcher Weg hilft dir mehr, dir Energie vorzustellen? Begründe mit einem eigenen Beispiel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lageenergie | E = m · g · h |\n> | Einheit | 1 N · 1 m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-kraftarbeit-st-luecke",
+     "po-kraftarbeit-st-tab"
     ]
    }
   ]
@@ -16690,6 +16850,420 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "aufgaben": [
      "po-klimahandeln-st-mc",
      "po-klimahandeln-st-rosine-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-haushalt",
+  "m": 5,
+  "v": 1,
+  "titel": "Strom im Haushalt und Sicherheit",
+  "beschr": "Was in der Steckdose steckt, wie viel Strom für Menschen gefährlich ist, und wie Schutzleiter, FI und Sicherung schützen. Etwa 50 Minuten.",
+  "thema": "Strom im Alltag",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was macht der dritte Kontakt?",
+    "text": "**Eine Lampe braucht nur zwei Drähte. Warum hat die Steckdose dann noch zwei Metallbügel?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Sie halten den Stecker fest, sonst nichts. |\n| B | Sie bringen zusätzlichen Strom für starke Geräte. |\n| C | Sie schützen mich, wenn das Gerät kaputt ist. |\n\nBegründe in einem Satz. Am Ende kommen wir darauf zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Leiter in der Wand",
+    "text": "**Welcher Draht ist der gefährliche?**\n\n[[Bild po-steckdose]]\n\n[[Klick]]\n\n| Leiter | Farbe | Aufgabe |\n| Außenleiter L („Phase“) | braun, schwarz oder grau | [[+]] hat 230 V gegen die Erde |\n| Neutralleiter N | blau | [[+]] führt den Strom zurück |\n| Schutz­leiter PE | grün-gelb | [[+]] mit dem Gehäuse und der Erde verbunden, normal ohne Strom |\n\n[[Klick]]\n\nDie Spannung wechselt 50-mal in der Sekunde hin und her: **Wechselspannung**, 230 V, 50 Hz.\n\n[[Klick]]\n\n> **Im Haushalt sind alle Steckdosen parallel geschaltet.** Jedes Gerät bekommt 230 V, und jedes kann man einzeln ausschalten."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Strom verträgt der Mensch?",
+    "text": "**Warum spürt man eine Flachbatterie nicht, während eine Steckdose tötet?** Probiere es hier, und **nur** hier.\n\n[[Animation pokoerper]]\n\n[[Klick]]\n\nEin Mensch mit feuchten Händen hat rund 1000 Ω. Er berührt 230 V.\n\n~ R = 1000 Ω\n~ U = 230 V\n~ I = [[U | R]] [[+]] = [[230 V | 1000 Ω]] [[+]] = 0,23 A = 230 mA\n\n[[Klick]]\n\n| Strom durch den Körper | Wirkung |\n| ab 0,5 mA | [[+]] man spürt ein Kribbeln |\n| ab 10 mA | [[+]] Muskeln verkrampfen, man kann nicht loslassen |\n| ab rund 30 mA | [[+]] Lebensgefahr, das Herz kann flimmern |\n\n[[Klick]]\n\n> Gefährlich ist der **Strom** durch den Körper. Er ist umso größer, je höher die **Spannung** und je kleiner der **Widerstand** ist. Nässe macht den Widerstand klein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-haushalt-koerper-tab",
+     "po-haushalt-badezimmer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Schutzengel",
+    "text": "**Was passiert, wenn in der Waschmaschine ein Draht das Gehäuse berührt?**\n\n[[Animation pufi]]\n\n[[Klick]]\n\n| Schutz | reagiert auf | schützt |\n| Schutz­leiter | [[+]] Draht berührt das Gehäuse | [[+]] Strom fließt durch den Draht, nicht durch dich |\n| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet in Sekundenbruchteilen ab |\n| Leitungs­schutz­schalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Überhitzen |\n\n[[Klick]]\n\n> Der **Leitungsschutzschalter** schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI."
+   },
+   {
+    "typ": "text",
+    "titel": "Zu viel auf einmal",
+    "text": "**Wasserkocher, Heizstrahler und Föhn an einem Verteiler. Was passiert?**\n\n[[Animation pusicher]]\n\n[[Klick]]\n\nAus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 W | 230 V]] [[+]] = 10 A\n\n[[Klick]]\n\nWie viele solche Geräte verträgt eine Leitung mit 16 A?\n\n[[Klick]]\n\nNur eines. Zwei würden 20 A brauchen, und der Schalter löst aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Was kostet das?",
+    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | kWh |\n> | P | Leistung | kW |\n> | t | Zeit | h |\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-haushalt-wer-ein",
+     "po-haushalt-kosten-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sicherheits-Check",
+    "text": "**Findest du alle sechs Gefahren?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\n**Was tun, wenn jemand am Strom hängt?**\n\n| | |\n| 1 | [[+]] Nicht anfassen! Zuerst Strom abschalten (Sicherung, Stecker). |\n| 2 | [[+]] Rettung rufen: 144. |\n| 3 | [[+]] Atmung prüfen, wenn nötig Herzdruckmassage und Defibrillator. |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Freund will den kaputten Toaster selbst aufschrauben, um Müll zu vermeiden. Reparieren ist gut für die Umwelt. Was rätst du ihm? Nenn ein Argument für das Reparieren und eine Bedingung."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Steckdose | 230 V Wechselspannung, 50 Hz |\n> | L, N, PE | Außenleiter, Neutralleiter, Schutz­leiter |\n> | gefährlich | ab rund 30 mA durch den Körper |\n> | FI | vergleicht hin und zurück, schützt Menschen |\n> | Leitungs­schutz­schalter | schützt Leitungen vor zu viel Strom |\n> | Energie | E = P · t, in kWh |\n\n**Rückblick:** C ist richtig. Die Bügel sind der Schutzleiter. Manche Geräte haben keinen dritten Kontakt. Wie sind sie geschützt?\n\n[[Klick]]\n\nSie haben ein Gehäuse aus Kunststoff, das doppelt isoliert (Zeichen: zwei Quadrate ineinander)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-haushalt-st-zuord",
+     "po-haushalt-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-feldalltag",
+  "m": 5,
+  "v": 1,
+  "titel": "Induktionsherd, kabelloses Laden und RFID",
+  "beschr": "Wie Energie ohne Draht durch ein Magnetfeld geht: im Topfboden, im Handy und in der Bankomatkarte. Etwa 50 Minuten.",
+  "thema": "Strom im Alltag",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Heiß, aber nicht die Platte",
+    "text": "**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Wo entsteht die Wärme?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | in der Glasplatte |\n| B | direkt im Boden des Topfs |\n| C | im Wasser, wie in der Mikrowelle |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Berührung",
+    "text": "**Zur Erinnerung: Bewegt man einen Magneten in eine Spule, entsteht eine Spannung.** Das nennt man Induktion. Geht es auch ohne Bewegung?\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Strom in einer Spule macht ein Magnet­feld. |\n| 2 | [[+]] Wechsel­strom macht ein Magnet­feld, das sich dauernd **ändert**. |\n| 3 | [[+]] Ein sich änderndes Magnet­feld erzeugt in einem Leiter daneben eine Spannung. |\n\n[[Klick]]\n\n> **Induktion:** Ändert sich das Magnetfeld in einer Leiterschleife, entsteht dort eine Spannung. Je **schneller** die Änderung, desto größer die Spannung."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Induktionsherd",
+    "text": "**Warum funktioniert nicht jeder Topf?** Probiere drei Töpfe.\n\n[[Animation poherd]]\n\n[[Klick]]\n\n| Topf | wird heiß? | Warum? |\n| Eisen, Stahl (magnetisch) | [[+]] ja | [[+]] starkes Feld, Wirbel­ströme im Boden |\n| Glas | [[+]] nein | [[+]] kein Leiter, kein Strom |\n| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, also wenig Wärme |\n\n[[Klick]]\n\n> **Wirbelströme** sind im Kreis fließende Ströme, die ein wechselndes Magnetfeld in einem Stück Metall erzeugt. Sie machen den Topfboden heiß.\n\n[[Klick]]\n\nWie findest du heraus, ob dein Topf geeignet ist?\n\n[[Klick]]\n\nMit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-feldalltag-herd-luecke",
+     "po-feldalltag-platte-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Laden ohne Kabel",
+    "text": "**Handy auf die Ladeschale, und es lädt. Worauf muss man achten?** Verändere Abstand und Lage.\n\n[[Animation poladen]]\n\n[[Klick]]\n\n| | kommt im Handy an |\n| genau in der Mitte, dünne Hülle | [[+]] rund 80 % |\n| dicke Hülle | [[+]] deutlich weniger |\n| 2 cm daneben | [[+]] fast nichts |\n\n[[Klick]]\n\nZwei Spulen, eine in der Schale, eine im Handy: So funktioniert auch ein **Transformator**, nur mit Eisenkern dazwischen.\n\n[[Klick]]\n\n**Stellung nehmen:** Mit Kabel kommen rund 90 % an, ohne Kabel rund 70 bis 80 %. Was spricht für das kabellose Laden, was dagegen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Karte ohne Batterie",
+    "text": "**In deiner Bankomatkarte steckt ein Chip, aber keine Batterie. Woher nimmt er die Energie?**\n\n[[Bild po-rfid]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Das Lesegerät sendet ein wechselndes Magnet­feld (13,56 MHz). |\n| 2 | [[+]] In der Spule der Karte entsteht eine Spannung. Der Chip startet. |\n| 3 | [[+]] Der Chip antwortet: Er belastet das Feld im Takt seiner Nachricht. |\n\n[[Klick]]\n\n> **RFID** heißt „Erkennen mit Radiowellen“. **NFC** am Handy ist eine Variante davon mit wenigen Zentimetern Reichweite.\n\n| Anwendung | |\n| bezahlen | [[+]] Reichweite nur rund 4 cm, das ist Absicht |\n| Haustier-Chip | [[+]] Nummer unter der Haut, ohne Batterie |\n| Buch in der Bibliothek, Kleidung | [[+]] Diebstahlschutz und Inventur |\n| Schikarte | [[+]] Drehkreuz erkennt die Karte in der Tasche |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-feldalltag-wo-zuord",
+     "po-feldalltag-alu-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bequem oder bedenklich?",
+    "text": "**Ein Geschäft will RFID-Etiketten in alle Kleidungsstücke einnähen.** Sammelt Argumente.\n\n| | |\n| für das Geschäft | [[+]] schnelle Kassa, genaue Lagerliste, weniger Diebstahl |\n| für die Kundschaft | [[+]] kürzeres Anstellen, Umtausch ohne Rechnung |\n| dagegen | [[+]] Etikett könnte nach dem Kauf weiter auslesbar sein, Datenschutz, Elektronik im Müll |\n\n[[Klick]]\n\nFormuliere eine Regel, mit der du einverstanden wärst."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Induktion | sich änderndes Magnet­feld erzeugt Spannung |\n> | Induktions­herd | Wirbel­ströme heizen den Topfboden |\n> | kabelloses Laden | zwei Spulen, kleiner Abstand |\n> | RFID, NFC | Chip bekommt Energie aus dem Feld des Lesegeräts |\n> | allen gemeinsam | Energie geht durch ein Feld, ohne Draht |\n\n**Rückblick:** B ist richtig. Warum brennt das Papier unter dem Topf nicht?\n\n[[Klick]]\n\nIm Papier fließt kein Strom, und kochendes Wasser hält den Topfboden nahe bei 100 °C. Papier brennt erst ab rund 230 °C."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-feldalltag-st-mc",
+     "po-feldalltag-st-ein"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-spulekond",
+  "m": 5,
+  "v": 1,
+  "titel": "Kondensator und Spule",
+  "beschr": "Zwei Bauteile, die Energie speichern: langsam sammeln und schnell abgeben, und warum eine Spule den Strom bremst. Etwa 45 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Blitz aus dem Handy",
+    "text": "**Ein Fotoblitz braucht für einen Augenblick viel mehr Leistung, als eine kleine Batterie liefern kann. Wie geht das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die Batterie strengt sich kurz stärker an. |\n| B | Ein Bauteil sammelt die Energie langsam und gibt sie schnell ab. |\n| C | Der Blitz holt sich Energie aus dem Licht im Raum. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Platten speichern",
+    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| | |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleichstrom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
+   },
+   {
+    "typ": "text",
+    "titel": "Laden und entladen",
+    "text": "**Die Lampe hängt mit dem Kondensator in einer Schleife. Leuchtet sie dauernd?**\n\n[[Animation pokond]]\n\n[[Klick]]\n\n| | Strom am Anfang | Strom am Ende | Spannung am Konden­sator |\n| laden | [[+]] groß | [[+]] null | [[+]] steigt bis 9 V |\n| entladen | [[+]] groß, andere Richtung | [[+]] null | [[+]] sinkt auf 0 V |\n\n[[Klick]]\n\nWas macht ein größerer Kondensator?\n\n[[Klick]]\n\nEr braucht länger, und die Lampe leuchtet länger.\n\n[[Klick]]\n\n**Achtung:** Große Kondensatoren bleiben auch nach dem Ausstecken geladen. Netzteile darum nie öffnen!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-spulekond-kond-luecke",
+     "po-spulekond-blitz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die träge Spule",
+    "text": "**Zwei gleiche Lampen werden gleichzeitig eingeschaltet. Vor einer sitzt eine Spule. Was siehst du?**\n\n[[Animation pospule]]\n\n[[Klick]]\n\n| | Lampe ohne Spule | Lampe mit Spule |\n| einschalten | [[+]] sofort hell | [[+]] wird langsam hell |\n| länger warten | [[+]] hell | [[+]] gleich hell |\n\n[[Klick]]\n\nWarum?\n\n[[Klick]]\n\nDer wachsende Strom baut ein Magnetfeld auf. Dieses sich ändernde Feld erzeugt in der Spule selbst eine Spannung, die bremst.\n\n[[Klick]]\n\n> Eine **Spule** wehrt sich gegen **Änderungen** des Stroms. Ihre Energie steckt im **Magnetfeld**. Ein Eisenkern verstärkt die Wirkung."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo stecken sie?",
+    "text": "**In jedem Gerät arbeiten beide.** Was ist ihre Aufgabe?\n\n| Gerät | Bauteil | Aufgabe |\n| Fotoblitz, Defibrillator | Konden­sator | [[+]] langsam sammeln, schnell abgeben |\n| Netzteil | Konden­sator | [[+]] Spannung glätten |\n| Touch­screen | Konden­sator | [[+]] der Finger verändert die Kapazität |\n| Radio | Spule und Konden­sator | [[+]] einen Sender herausfiltern |\n| Induktions­herd, Ladeschale | Spule | [[+]] Magnet­feld erzeugen |\n| Elektro­motor, Relais | Spule | [[+]] Magnetkraft |\n\n[[Klick]]\n\n**Mini-Experiment:** Versuch das Handy mit einem Stift aus Kunststoff zu bedienen, dann mit dem Finger, dann mit einer Weintraube. Erkläre!\n\n[[Klick]]\n\nFinger und Weintraube leiten und verändern das elektrische Feld am Schirm, Kunststoff kaum."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-spulekond-wer-ein",
+     "po-spulekond-defi-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleichstrom | sperrt auf Dauer | lässt ihn durch |\n> | Einschalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | Farad (F) | Henry (H) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-spulekond-st-mc",
+     "po-spulekond-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-diode",
+  "m": 5,
+  "v": 1,
+  "titel": "Diode und LED",
+  "beschr": "Einbahnstraße für den Strom: Schwellspannung, p- und n-Schicht, Vorwiderstand, Gleichrichter, und ob LEDs wirklich Strom sparen. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Falsch herum eingelegt",
+    "text": "**Legt man die Batterie falsch ein, leuchtet eine Glühlampe trotzdem. Eine LED-Taschenlampe nicht. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die LED braucht mehr Strom. |\n| B | Die LED lässt den Strom nur in eine Richtung durch. |\n| C | Die LED ist dann sofort kaputt. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Einbahnstraße",
+    "text": "**Ab welcher Spannung leuchtet die LED?** Dreh die Spannung langsam auf, dann dreh die Batterie um.\n\n[[Animation podiode]]\n\n[[Klick]]\n\n| | fließt Strom? |\n| Batterie falsch herum | [[+]] nein |\n| richtig herum, 1 V | [[+]] nein |\n| richtig herum, 3 V (rote LED) | [[+]] ja, sie leuchtet |\n\n[[Klick]]\n\n> Eine **Diode** lässt Strom nur in **einer** Richtung durch, und erst ab einer **Schwellspannung**. Im Schaltzeichen zeigt das Dreieck die erlaubte Richtung.\n\n[[Klick]]\n\n| Bauteil | Schwellspannung |\n| Silizium-Diode | rund 0,7 V |\n| rote LED | rund 1,8 V |\n| blaue, weiße LED | rund 3 V |"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum nur in eine Richtung?",
+    "text": "**Eine Diode besteht aus zwei Schichten Silizium.** In jede hat man ein paar fremde Atome eingebaut.\n\n[[Bild po-pn]]\n\n[[Klick]]\n\n| Schicht | hat |\n| n | [[+]] einige bewegliche Elektronen zu viel |\n| p | [[+]] einige Plätze ohne Elektron („Löcher“) |\n\n[[Klick]]\n\n| Batterie | an der Grenze |\n| Plus an p | [[+]] Elektronen und Löcher treffen sich, Strom fließt |\n| Plus an n | [[+]] beide werden weggezogen, die Grenze ist leer, kein Strom |\n\n[[Klick]]\n\n> In einer **LED** fallen die Elektronen an der Grenze in die Löcher und geben dabei **Licht** ab. Eine Solarzelle macht es umgekehrt: Licht hinein, Strom heraus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-diode-kette-mc",
+     "po-diode-farbe-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Nie ohne Widerstand",
+    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Bild po-led]]\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus Wechsel mach Gleich",
+    "text": "**Aus der Steckdose kommt Wechselspannung. Das Handy braucht Gleichspannung.** Wie hilft eine Diode?\n\n[[Bild po-gleich]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Ein Trafo verkleinert die Spannung. |\n| 2 | [[+]] Dioden lassen nur eine Richtung durch. |\n| 3 | [[+]] Ein Konden­sator füllt die Lücken: Die Spannung wird glatt. |\n\n[[Klick]]\n\n> Diese Schaltung heißt **Gleichrichter**. Sie steckt in jedem Ladegerät."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-diode-vor-tab",
+     "po-diode-teile-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Licht mit Folgen",
+    "text": "**Eine LED braucht rund 8 W für so viel Licht wie eine Glühlampe mit 60 W.**\n\n| | Glüh­lampe | LED |\n| Leistung | 60 W | 8 W |\n| in 1000 h | 60 kWh | [[+]] 8 kWh |\n| kostet bei 30 Cent je kWh | 18 € | [[+]] 2,40 € |\n\n[[Klick]]\n\n**Stellung nehmen:** Seit es sparsame LEDs gibt, werden viel mehr Gärten, Fassaden und Plätze beleuchtet als früher. Ist die LED trotzdem ein Gewinn für die Umwelt? Denk auch an Insekten und den Sternenhimmel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Diode | Strom nur in eine Richtung |\n> | Schwellspannung | Silizium 0,7 V, rote LED rund 1,8 V, blaue rund 3 V |\n> | LED | Diode, die Licht abgibt |\n> | Vorwiderstand | begrenzt den Strom |\n> | Gleichrichter | macht aus Wechselspannung Gleichspannung |\n\n**Rückblick:** B ist richtig. Warum ist C bei einer Taschenlampe fast immer falsch?\n\n[[Klick]]\n\nKleine Spannungen in Sperrrichtung hält die LED aus. Erst bei hohen Spannungen wird sie zerstört."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-diode-st-mc",
+     "po-diode-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-transistor",
+  "m": 5,
+  "v": 1,
+  "titel": "Der Transistor",
+  "beschr": "Ein Schalter ohne bewegliche Teile: Kleiner Strom steuert großen, ein Feuchtigkeitsmelder, und wie Schalter rechnen. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "100 Milliarden in der Hosentasche",
+    "text": "**Auf dem Chip eines Handys sitzen mehr Transistoren, als es Menschen auf der Erde gibt. Was macht ein Transistor?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Er speichert Strom wie eine kleine Batterie. |\n| B | Er ist ein Schalter ohne bewegliche Teile. |\n| C | Er misst die Temperatur. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Hahn für Strom",
+    "text": "**Mit einer kleinen Drehung am Wasserhahn steuerst du einen großen Wasserstrahl.** Der Transistor kann das mit Strom.\n\n[[Bild po-hahn]]\n\n[[Klick]]\n\n| Anschluss | Vergleich |\n| Kollektor C | [[+]] Zufluss |\n| Basis B | [[+]] Griff am Hahn |\n| Emitter E | [[+]] Abfluss |\n\n[[Klick]]\n\n> Ein **Transistor** hat drei Anschlüsse. Ein **kleiner** Strom an der **Basis** steuert einen **großen** Strom vom **Kollektor** zum **Emitter**."
+   },
+   {
+    "typ": "text",
+    "titel": "Klein steuert groß",
+    "text": "**Wie viel Basisstrom braucht die Lampe?** Dreh langsam auf und lies ab.\n\n[[Animation potrans]]\n\n[[Klick]]\n\n| Basis­strom | Strom durch die Lampe |\n| 0 mA | [[+]] 0 mA, aus |\n| 0,1 mA | [[+]] 10 mA |\n| 0,2 mA | [[+]] 20 mA |\n| 0,5 mA | [[+]] 50 mA, ganz hell |\n| 0,8 mA | [[+]] 50 mA, mehr geht nicht |\n\n[[Klick]]\n\nDer Lampenstrom ist hier **hundertmal** so groß wie der Basisstrom.\n\n~ I_C = 100 · I_B\n\n[[Klick]]\n\n> Der Transistor kann **verstärken** (Musik, Hörgerät) oder **schalten** (Computer: aus = 0, ein = 1). Die Energie kommt dabei immer von der Batterie, nie vom Transistor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-transistor-verst-tab",
+     "po-transistor-energie-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Pflanze meldet sich",
+    "text": "**Eine LED soll leuchten, solange die Erde feucht ist.** So eine Schaltung kann man in der Schule bauen.\n\n[[Bild po-feucht]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Zwei Nägel stecken in der Erde. |\n| 2 | [[+]] Ist sie feucht, fließt ein winziger Strom zur Basis. |\n| 3 | [[+]] Der Transis­tor schaltet ein, die LED leuchtet. |\n| 4 | [[+]] Ist die Erde trocken, fließt nichts, und die LED ist aus. |\n\n[[Klick]]\n\nWarum hängt man die LED nicht direkt an die Nägel?\n\n[[Klick]]\n\nDurch feuchte Erde fließt viel zu wenig Strom für die LED.\n\n**Erfinde selbst:** Was kann statt der Nägel vor der Basis sitzen?\n\n[[Klick]]\n\nZum Beispiel ein Lichtsensor (Dämmerungslicht), ein Temperatursensor (Frostwarner), ein Mikrofon (Klatschschalter)."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Schaltern",
+    "text": "**Wie kann ein Haufen Schalter rechnen?**\n\n[[Klick]]\n\nZwei Transistoren in Serie: Die Lampe leuchtet nur, wenn **beide** eingeschaltet sind. Das heißt **UND**.\n\n| A | B | A UND B | A ODER B |\n| 0 | 0 | [[+]] 0 | [[+]] 0 |\n| 1 | 0 | [[+]] 0 | [[+]] 1 |\n| 0 | 1 | [[+]] 0 | [[+]] 1 |\n| 1 | 1 | [[+]] 1 | [[+]] 1 |\n\n[[Klick]]\n\nWie schaltet man für ODER?\n\n[[Klick]]\n\nZwei Transistoren parallel: Einer genügt.\n\n[[Klick]]\n\nAus UND, ODER und NICHT kann man alles bauen: addieren, vergleichen, speichern, Bilder anzeigen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-transistor-logik-ein",
+     "po-transistor-feucht-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Immer kleiner",
+    "text": "**Wie viele Transistoren passen auf einen Chip?**\n\n[[Bild po-moore]]\n\n| Jahr | Transistoren auf einem Chip |\n| 1971 | 2300 |\n| 1989 | [[+]] rund 1 Million |\n| 2006 | [[+]] rund 300 Millionen |\n| heute | [[+]] zig Milliarden, die größten über 100 Milliarden |\n\nDie Zahl hat sich rund 50 Jahre lang ungefähr **alle zwei Jahre verdoppelt** („Mooresches Gesetz“). Ist das ein Naturgesetz?\n\n[[Klick]]\n\nNein, eine Beobachtung und ein Ziel der Industrie. Kleiner als ein paar Atome geht es nicht.\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Handy enthält seltene Metalle und wird im Schnitt nur wenige Jahre benutzt. Sollen Hersteller verpflichtet werden, Geräte reparierbar zu bauen? Nenn zwei Argumente."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Transis­tor | kleiner Strom an der Basis steuert großen Strom |\n> | Anschlüsse | Basis, Kollektor, Emitter |\n> | verstärken | Mikrofon, Hörgerät, Radio |\n> | schalten | 0 und 1 im Computer |\n> | UND | zwei Transistoren in Serie |\n> | ODER | zwei Transistoren parallel |\n\n**Rückblick:** B ist richtig. Was ist der Vorteil gegenüber einem Schalter mit Kontakten?\n\n[[Klick]]\n\nMilliardenfach kleiner, Milliarden Schaltvorgänge in der Sekunde, kein Verschleiß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-transistor-st-luecke",
+     "po-transistor-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-mini",
+  "m": 5,
+  "v": 1,
+  "titel": "Sensoren und Mini-Computer",
+  "beschr": "Messen, entscheiden, handeln: ein Glashaus regeln, ein eigenes Gerät planen und überlegen, was automatisch gehen soll. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wer gießt die Tomaten?",
+    "text": "**In den Ferien ist niemand zu Hause. Wie könnte ein Gerät die Tomaten nur dann gießen, wenn sie es brauchen?** Was muss es können?\n\n| | |\n| A | Es muss nur pünktlich einschalten. |\n| B | Es muss etwas messen, entscheiden und handeln. |\n| C | Es muss ein Roboter mit Armen sein. |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Messen, entscheiden, handeln",
+    "text": "**Jedes automatische Gerät hat drei Teile.**\n\n[[Bild po-eva]]\n\n[[Klick]]\n\n| | heißt | bei den Tomaten |\n| Eingabe | Sensor | [[+]] Feuchtig­keits­sensor |\n| Verarbeitung | Mikro­controller | [[+]] vergleicht mit einem Grenzwert |\n| Ausgabe | Aktor | [[+]] kleine Pumpe |\n\n[[Klick]]\n\n> **EVA:** **E**ingabe, **V**erarbeitung, **A**usgabe. Ein **Mikrocontroller** ist ein winziger Computer auf einem Chip, zum Beispiel auf dem micro:bit oder am Arduino.\n\n[[Klick]]\n\nSo sieht das Programm in Worten aus:\n\n| Zeile | |\n| 1 | wiederhole immer: |\n| 2 | [[+]] miss die Feuchtigkeit |\n| 3 | [[+]] wenn sie kleiner als 30 % ist: Pumpe 5 Sekunden ein |\n| 4 | [[+]] warte 10 Minuten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Das nervöse Fenster",
+    "text": "**Ein Glashaus soll sein Fenster selbst öffnen, wenn es zu warm wird.** Stell die Regel ein und lass einen Tag laufen.\n\n[[Animation posens]]\n\n[[Klick]]\n\n| Abstand zwischen Ein und Aus | Der Motor schaltet … |\n| 0 °C | [[+]] ständig, er geht bald kaputt |\n| 3 °C | [[+]] viel seltener |\n| 6 °C | [[+]] noch seltener, aber die Temperatur schwankt stark |\n\n[[Klick]]\n\n> Gute Regelungen schalten bei **einem** Wert ein und bei einem **anderen** wieder aus. Den Abstand nennt man **Hysterese**. So arbeitet auch der Kühlschrank."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-mini-eva-ein",
+     "po-mini-regel-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Messwert zur Zahl",
+    "text": "**Der Sensor liefert eine Spannung zwischen 0 V und 3 V. Der Mikrocontroller kennt nur Zahlen von 0 bis 1000.** Was heißt 400?\n\n[[Klick]]\n\n~ U = [[400 | 1000]] · 3 V [[+]] = 1,2 V\n\n[[Klick]]\n\nWoher weiß das Programm, ob das trocken oder nass ist?\n\n[[Klick]]\n\nMan muss **kalibrieren**: in trockener und in nasser Erde messen und die Werte aufschreiben.\n\n| | Zahl |\n| ganz trocken | 200 |\n| ganz nass | 800 |\n| Grenze „gießen“ bei halb feucht | [[+]] 500 |\n\n[[Klick]]\n\nVereinfachung: Echte Mikrocontroller zählen meist bis 1023 oder 4095.\n\n[[Klick]]\n\nDas sind 2 hoch 10 und 2 hoch 12, jeweils minus 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Euer Funktionsmodell",
+    "text": "**Plant ein eigenes Gerät.** Ihr braucht kein fertiges Gerät, ein guter Plan genügt.\n\nIdeen: Lüftungs-Ampel für das Klassenzimmer (CO₂), Fahrrad-Alarm, Vogelfutter-Zähler, Trinkerinnerung, Dämmerungslicht.\n\n| Schritt | Frage |\n| 1 | Welches Problem löst das Gerät, und für wen? |\n| 2 | Welcher Sensor, welcher Aktor? |\n| 3 | Programm in Worten: „wenn …, dann …, sonst …“ |\n| 4 | Skizze der Schaltung |\n| 5 | Wie testet ihr, ob es funktioniert? |\n| 6 | Was kann schiefgehen? |\n\n[[Klick]]\n\n**Beispiel Lüftungs-Ampel:**\n\n| wenn CO₂ … | dann |\n| unter 1000 ppm | [[+]] grün |\n| 1000 bis 1400 ppm | [[+]] gelb |\n| über 1400 ppm | [[+]] rot, Fenster auf |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-mini-zahl-tab",
+     "po-mini-fehler-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Alles automatisch?",
+    "text": "**In vielen Jugendzimmern sitzen heute mehr Mikrocontroller als 1970 in ganz Österreich Computer standen.** Ist das gut?\n\n| | dafür | dagegen |\n| Auto bremst von selbst | [[+]] weniger Unfälle | [[+]] Fehlalarme, man verlässt sich darauf |\n| Kassa ohne Personal | [[+]] schnell | [[+]] Arbeitsplätze, Hilfe fehlt |\n| Uhr misst Puls und Schlaf | [[+]] früh Krankheiten erkennen | [[+]] Wer bekommt die Daten? |\n| Kühl­schrank mit Internet | [[+]] Einkaufsliste | [[+]] Strom, nach wenigen Jahren keine Updates |\n\n[[Klick]]\n\n**Debatte:** Wählt ein Beispiel. Eine Gruppe ist dafür, eine dagegen. Am Ende formuliert ihr gemeinsam eine Bedingung, unter der beide zustimmen können."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | EVA | Eingabe, Verarbeitung, Ausgabe |\n> | Sensor | macht aus Licht, Wärme, Feuchtigkeit eine Spannung |\n> | Aktor | Motor, Lampe, Lautsprecher, Pumpe |\n> | Mikro­controller | winziger Computer, führt wenn-dann-Regeln aus |\n> | Hysterese | Abstand zwischen Ein und Aus |\n> | kalibrieren | Messwerte mit bekannten Fällen vergleichen |\n\n**Rückblick:** B ist richtig. Ein Schalter mit Zeituhr (A) gießt auch, wenn es gerade geregnet hat."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-mini-st-zuord",
+     "po-mini-st-mc"
     ]
    }
   ]
@@ -18703,6 +19277,22 @@ const PK_VORLAGEN=/*PAKETE*/[
   ]
  },
  {
+  "id": "pk-po-kraftarbeit",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kraft und Arbeit",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Kraft und Arbeit“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-kraftarbeit-pk-kiste",
+   "po-kraftarbeit-pk-rampe-tab",
+   "po-kraftarbeit-pk-weg-ein",
+   "po-kraftarbeit-pk-flasche-mc",
+   "po-kraftarbeit-pk-stiege-tab",
+   "po-kraftarbeit-pk-joule-mc"
+  ]
+ },
+ {
   "id": "pk-po-kraftwerke",
   "m": 5,
   "v": 1,
@@ -18796,6 +19386,102 @@ const PK_VORLAGEN=/*PAKETE*/[
    "po-klimahandeln-pk-klein-mc",
    "po-klimahandeln-pk-frage-mc",
    "po-klimahandeln-pk-tricks-luecke"
+  ]
+ },
+ {
+  "id": "pk-po-haushalt",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Strom im Haushalt und Sicherheit",
+  "thema": "Strom im Alltag",
+  "beschr": "Passt zum Lernpfad „Strom im Haushalt und Sicherheit“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-haushalt-pk-strom",
+   "po-haushalt-pk-reihe-mc",
+   "po-haushalt-pk-fi-luecke",
+   "po-haushalt-pk-kwh-tab",
+   "po-haushalt-pk-gummi-mc",
+   "po-haushalt-pk-laden-mc"
+  ]
+ },
+ {
+  "id": "pk-po-feldalltag",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Induktionsherd, kabelloses Laden und RFID",
+  "thema": "Strom im Alltag",
+  "beschr": "Passt zum Lernpfad „Induktionsherd, kabelloses Laden und RFID“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-feldalltag-pk-magnet-mc",
+   "po-feldalltag-pk-kochen-tab",
+   "po-feldalltag-pk-dreh-mc",
+   "po-feldalltag-pk-rfid-luecke",
+   "po-feldalltag-pk-reich-mc",
+   "po-feldalltag-pk-auto-mc"
+  ]
+ },
+ {
+  "id": "pk-po-spulekond",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kondensator und Spule",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Kondensator und Spule“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-spulekond-pk-ladung",
+   "po-spulekond-pk-touch-mc",
+   "po-spulekond-pk-entladen-tab",
+   "po-spulekond-pk-netz-mc",
+   "po-spulekond-pk-funke-mc",
+   "po-spulekond-pk-vergleich-luecke"
+  ]
+ },
+ {
+  "id": "pk-po-diode",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Diode und LED",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Diode und LED“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-diode-pk-rest",
+   "po-diode-pk-kreis-tab",
+   "po-diode-pk-multimeter-mc",
+   "po-diode-pk-blau-mc",
+   "po-diode-pk-richtung-ein",
+   "po-diode-pk-warm-mc"
+  ]
+ },
+ {
+  "id": "pk-po-transistor",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Der Transistor",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Der Transistor“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-transistor-pk-basis",
+   "po-transistor-pk-und-tab",
+   "po-transistor-pk-hoer-mc",
+   "po-transistor-pk-daemm-mc",
+   "po-transistor-pk-sensor-zuord",
+   "po-transistor-pk-moore-mc"
+  ]
+ },
+ {
+  "id": "pk-po-mini",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Sensoren und Mini-Computer",
+  "thema": "Elektronik",
+  "beschr": "Passt zum Lernpfad „Sensoren und Mini-Computer“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-mini-pk-eva-ein",
+   "po-mini-pk-prog-luecke",
+   "po-mini-pk-kal-tab",
+   "po-mini-pk-oft-mc",
+   "po-mini-pk-wahl-mc",
+   "po-mini-pk-co2-tab"
   ]
  }
 ]/*PAKETE*/;
@@ -31832,6 +32518,7 @@ const poBalk=(y,t,p,c,o)=>puTx(146,y+15,t,{s:13.5,a:'end',b:0,c:'#222'})+phRe(15
 /* Achsenkreuz: Bereich x0..x1, y0 (unten) bis y1 (oben) */
 const poAch=(x0,x1,y0,y1,tx,ty)=>phPf(x0,y0,x1,y0,'#222',1.6)+phPf(x0,y0,x0,y1,'#222',1.6)+puTx(x1,y0+30,tx,{s:13.5,a:'end'})+puTx(x0+7,y1+8,ty,{s:13.5,a:'start'});
 const poLin=(P,c,w,d)=>P.length>1?puPa('M'+P.map(p=>f1(p[0])+' '+f1(p[1])).join(' L'),0,c,w||2.8,d?` stroke-dasharray="${d}"`:''):'';
+const PU_V='#8e44ad';
 ANIM.poball={unter:'Ein Ball (Lageenergie am Anfang 10 J) springt. Bei jedem Aufprall werden 30 % der Energie zu Wärme. Grün: Lageenergie, blau: Bewegungsenergie, rot: Wärme.',foto:{knopf:1,zeit:.45,neben:true,t:'Die drei Balken ergeben immer zusammen 10 J. Mit jedem Aufprall wächst der rote.'},init(box){
   const g=10,H=1.25;const Z=t=>{let E=10,T=Math.sqrt(2*H/g),n=0,a=t;if(a<T)return{h:H-g*a*a/2,E,n};a-=T;while(n<12){E*=.7;n++;const v=Math.sqrt(2*g*H*E/10),D=2*v/g;if(a<D)return{h:v*a-g*a*a/2,E,n};a-=D}return{h:0,E:0,n:99}};
   phSzene(box,{h:236,T:7,tempo:1,start:'▶ Loslassen',mal(t,fertig){let{h,E,n}=Z(t);if(fertig){h=0;E=0;n=99}const L=10*h/H,K=Math.max(0,E-L),W=10-E;let s=phRe(0,196,150,14,'#a1887f')+svgL(20,196-H*120,120,196-H*120,'#bbb',1.4,'5 5')+puKr(70,183-h*120,13,'#e67e22','#7e3f00',2);if(n>0)s+=phRe(50,198,40,8,puH('#a1887f','#e74c3c',W/10),' rx="4"');
@@ -31867,6 +32554,18 @@ BILDER['po-pumpspeicher']={alt:'Pumpspeicherkraftwerk: oberer See, unterer See, 
 BILDER['po-solarzelle']={alt:'Schnitt durch eine Solarzelle: Licht trifft auf Silizium, Elektronen wandern zur oberen Schicht und fließen durch den äußeren Stromkreis mit einer Lampe.',w:420,h:210,mw:460,svg(){let s=puSo(40,34,16);for(const x of[90,140,190])s+=phPf(x-34,30,x,76,'#f39c12',4);s+=phRe(50,80,200,44,'#9ec9ef',' stroke="#333" stroke-width="1.6"')+phRe(50,124,200,54,'#f6cba8',' stroke="#333" stroke-width="1.6"')+svgL(50,124,250,124,'#333',2.6,'7 5')+puTx(150,98,'Silizium, Schicht 1 (−)',{s:14})+puTx(150,168,'Silizium, Schicht 2 (+)',{s:14});for(const x of[84,150,216])s+=puKr(x,140,6,PU_I,'#fff',1.4)+phPf(x,132,x,106,PU_I,2.6);s+=puPa('M250 92 H352 V112 M352 156 V168 H250',0,'#444',3)+puGl(352,156,.8,.62)+phPf(286,92,314,92,PU_I,3)+puTx(300,82,'Elektronen',{s:13.5,c:PU_I})+puTx(300,190,'Gleichstrom',{s:13.5});return s}};
 BILDER['po-pvtag']={alt:'Leistung über den Tag: Süddach mit hohem Gipfel zu Mittag, Ostdach mit Gipfel am Vormittag, Westdach mit Gipfel am Nachmittag.',w:420,h:220,mw:460,svg(){const X=h=>44+(h-5)*24,Y=p=>184-p*140,K=(m,b,a,c)=>poLin(Array.from({length:57},(_,i)=>{const h=5+i/4;return[X(h),Y(a*Math.exp(-Math.pow((h-m)/b,2))*Math.min(1,Math.max(0,(h-5)/1.5),Math.max(0,(19-h)/1.5)))]}),c,3.2);return poAch(44,404,184,26,'Uhrzeit','Leistung')+[6,9,12,15,18].map(h=>puTx(X(h),200,h,{s:13.5,b:0})).join('')+K(12,3.6,.96,PU_Q)+K(9.8,3.1,.8,PU_U)+K(14.2,3.1,.8,PU_I)+puTx(X(12),36,'Süden',{s:14.5,c:PU_Q})+puTx(X(7.1),86,'Osten',{s:14.5,c:PU_U})+puTx(X(17),86,'Westen',{s:14.5,c:PU_I})}};
 BILDER['po-motoren']={alt:'Von 100 Joule kommen beim Benzinmotor 25 an die Räder und 75 werden Wärme, beim Elektromotor 80 an die Räder und 20 Wärme.',w:420,h:190,mw:460,svg(){const Z=(y,t,n,c)=>puTx(6,y-8,t,{s:15,a:'start'})+phRe(6,y,n*3.9,42,c)+phRe(6+n*3.9,y,(100-n)*3.9,42,'#f5b7b1')+puTx(6+n*1.95,y+27,n+' J Räder',{s:14.5,c:'#fff'})+puTx(6+n*3.9+(100-n)*1.95,y+27,(100-n)+' J'+(n<50?' Wärme':''),{s:14.5,c:'#7b241c'});return Z(30,'Benzinmotor: 100 J aus dem Tank',25,'#b9770e')+Z(124,'Elektromotor: 100 J aus der Steckdose',80,'#1e8449')}};
+ANIM.pokal={unter:'Ausgangspunkt sind 20 °C. Ohne Verluste gerechnet: 1 kcal erwärmt 1 Liter Wasser um 1 °C, 860 kcal sind 1 kWh.',foto:{k:['Müsliriegel','▶ Umwandeln'],zeit:1,neben:true,t:'Ein Riegel mit 120 kcal steckt voller Energie.'},init(box){
+  const N=[['Apfel',80],['Müsliriegel',120],['Schokolade',540]],Z=(x,y,a)=>a===0?puKr(x,y,20,'#c0392b','#7b241c',2)+svgL(x,y-20,x+4,y-30,'#6e2c00',3)+puEl(x+11,y-27,8,4,'#58a55c'):a===1?phRe(x-32,y-12,64,24,'#c8965a',' rx="5" stroke="#6e2c00" stroke-width="2"')+[0,1,2,3,4,5].map(i=>puKr(x-24+i*10,y-4+(i%2)*8,3,i%2?'#6e2c00':'#f4d03f')).join(''):phRe(x-34,y-24,68,48,'#6e2c00',' rx="3" stroke="#3e1800" stroke-width="2"')+[1,2,3].map(i=>svgL(x-34+i*17,y-24,x-34+i*17,y+24,'#3e1800',1.6)).join('')+svgL(x-34,y,x+34,y,'#3e1800',1.6);
+  puWerk(box,{h:238,S:{a:1,q:0},start:'▶ Umwandeln',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.q=0}]),akt:1,tick(S,dt){if(S.q>=1)return false;S.q=Math.min(1,S.q+dt*.5)},mal(S){const k=N[S.a][1],q=S.q,L=6,d=k*q/L;let s=puTx(56,44,N[S.a][0],{s:14.5})+Z(56,92,S.a)+puTx(56,146,k+' kcal',{s:17,c:PU_U})+puTx(56,166,abZ(k/860,2)+' kWh',{s:14,b:0})+phPf(104,82,136,62,'#8a94a0',3)+phPf(104,104,136,150,'#8a94a0',3);
+      s+=puTx(150,24,'6 Liter Wasser erwärmen',{s:14,a:'start'})+phRe(150,34,90,72,'#fff',' rx="6" stroke="#333" stroke-width="2.4"')+phRe(153,48,84,55,puH('#8ec6ea','#e57368',Math.min(1,d/80)))+puThm(262,32,76,(20+Math.min(d,80))/100,PU_Q)+puTx(284,66,Math.round(20+Math.min(d,80))+' °C',{s:16,a:'start',c:PU_Q})+(20+d>=100?puTx(284,86,'kocht!',{s:14,a:'start'}):puTx(284,86,'+'+Math.round(d)+' °C',{s:14,a:'start',b:0}));
+      const h=k/860*100*q;s+=puTx(150,138,'oder: LED-Lampe (10 W)',{s:14,a:'start'})+puGl(172,212,q>0?.9:0,.9)+puTx(204,178,abZ(h,h<10?1:0)+' Stunden',{s:17,a:'start',c:PU_G})+phRe(204,190,Math.max(1,h*2.2),12,'#58b368',' rx="3"');return[s,`${N[S.a][0]}: ${k} kcal erwärmen 6 Liter Wasser um ${Math.round(k/L)} Grad oder lassen eine LED ${Math.round(k/8.6)} Stunden leuchten.`]},
+    text(S){const k=N[S.a][1];return!S.q?['Wie lange leuchtet die Lampe damit?','Schätz zuerst, dann „Umwandeln“.']:S.q<1?['Die Energie wird umgewandelt …','']:[`${k} kcal reichen für ${Math.round(k/8.6)} Stunden Licht`,'In Wirklichkeit ginge bei der Umwandlung in Strom über die Hälfte als Wärme weg.']}})}};
+ANIM.porampe={unter:'Ein Hocker (30 kg, Gewichtskraft 300 N) kommt 1 m höher. Ohne Reibung. Die orange Fläche ist die Arbeit: Kraft mal Weg.',foto:{sl:[.5],zeit:1,knopf:1,neben:true,t:'Längerer Weg, kleinere Kraft. Die Fläche bleibt gleich groß.'},init(box){
+  puWerk(box,{h:262,S:{l:1,q:0},start:'▶ Hinauf',reg:[['l','Länge',1,5,.5,v=>String(v).replace('.',',')+' m']],tick(S,dt){if(S.q>=1){S.q=0}S.q=Math.min(1,S.q+dt*.45);if(S.q>=1)return false},mal(S){const l=S.l,F=300/l,k=50,b=Math.sqrt(Math.max(0,l*l-1))*k,x1=284,x0=x1-b,yb=124,a=Math.atan2(k,b||.001);let s=phRe(0,yb,360,8,'#a1887f')+phRe(x1,yb-k,76,k,'#c8965a',' stroke="#6e2c00" stroke-width="1.6"')+puTx(x1+38,yb-20,'Bühne',{s:14});if(l>1)s+=puPo([[x0,yb],[x1,yb],[x1,yb-k]],'#e8d3b5','#6e2c00',1.8);
+      const q=S.q,px=l>1?x0+b*q:x1-24,py=yb-k*q,g=l>1?-a*180/Math.PI:0;s+=`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(g)})">${phRe(-20,-24,40,8,'#922b21',' rx="3" stroke="#333" stroke-width="1.4"')+svgL(-14,-16,-14,0,'#333',3)+svgL(14,-16,14,0,'#333',3)+svgL(-14,-6,14,-6,'#333',1.6)}</g>`;const w=F*.2,ux=l>1?Math.cos(a):0,uy=l>1?-Math.sin(a):-1,nx=px+(l>1?-Math.sin(a)*20:0),ny=py-(l>1?Math.cos(a)*20:22);s+=phPf(nx,ny,nx+ux*w,ny+uy*w,PU_G,4.5);
+      const X=v=>46+v*56,Y=v=>232-v*.25;s+=poAch(46,352,232,150,'Weg in m','').replace('','')+puTx(54,158,'Kraft in N',{s:13,a:'start'})+phRe(46,Y(F),l*56*q,F*.25,'#f0b27a')+phRe(46,Y(F),l*56,F*.25,'none',' stroke="#c05a00" stroke-width="2"')+[1,2,3,4,5].map(v=>puTx(X(v),247,v,{s:12.5,b:0})).join('')+[100,200,300].map(v=>puTx(41,Y(v)+4,v,{s:12,a:'end',b:0})).join('');
+      s=phAnz(4,104,'F',Math.round(F),'N',PU_G)+phAnz(114,100,'s',String(l).replace('.',','),'m',PU_U)+phAnz(220,132,'F · s',300,'J',PU_K)+s;return[s,`Rampe ${l} m, Kraft ${Math.round(F)} N, Arbeit 300 J`]},
+    text(S){return S.l===1?['Senkrecht heben: 300 N, 1 m','Verlängere die Rampe. Was wird kleiner, was größer?']:[`${Math.round(300/S.l)} N auf ${String(S.l).replace('.',',')} m`,'Die orange Fläche bleibt immer gleich groß: 300 J.']}})}};
 
 /* ---------- AHS-Oberstufe: Klimaphysik ---------- */
 ANIM.pobilanz={unter:'Modell mit einer Gasschicht. Gelb: Sonnenlicht, orange: zurückgeworfen, rot: Infrarot. Zahlen in Watt je Quadratmeter.',foto:{sl:[.78,.3],knopf:1,zeit:1,neben:true,t:'Im Gleichgewicht geht gleich viel hinaus, wie bleibt.'},init(box){
@@ -31897,6 +32596,78 @@ BILDER['po-eiskreis']={alt:'Kreislauf: Es wird wärmer, helles Eis schmilzt, dun
 BILDER['po-gitter']={alt:'Erdkugel mit einem Gitter aus Kästchen, daneben ein einzelnes Kästchen mit Pfeilen für Luft, Strahlung und Wasserdampf.',w:420,h:210,mw:460,svg(){let s=puKr(108,104,84,'#4aa3df','#1f4e79',2)+puPa('M70 50 q30 -12 44 6 q-4 22 -30 24 q-22 -6 -14 -30 Z M104 96 q36 -8 44 20 q-10 40 -34 46 q-16 -28 -10 -66 Z','#7cb342');for(const k of[-.66,-.33,0,.33,.66])s+=puEl(108,104,84*Math.abs(Math.sin(k*1.5)),84,0,'#fff',1,' opacity=".8"')+svgL(108-84*Math.cos(k*1.35),104+84*Math.sin(k*1.35),108+84*Math.cos(k*1.35),104+84*Math.sin(k*1.35),'#fff',1);s+=phRe(130,74,20,18,'none',' stroke="#c0392b" stroke-width="2.6"')+svgL(150,74,262,40,'#c0392b',1.4,'5 4')+svgL(150,92,262,160,'#c0392b',1.4,'5 4');s+=puPo([[262,60],[362,60],[362,160],[262,160]],'#eaf5fc','#c0392b',2)+puPo([[262,60],[284,40],[384,40],[362,60]],'#dceefa','#c0392b',2)+puPo([[362,60],[384,40],[384,140],[362,160]],'#cfe6f6','#c0392b',2)+phPf(238,128,282,128,PU_I,4)+phPf(344,128,404,128,PU_I,4)+phPf(278,22,284,82,'#f39c12',4)+phPf(338,110,338,50,PU_Q,3.4)+puTx(312,148,'Luft',{s:13.5,c:PU_I})+puTx(270,30,'Licht',{s:13.5,a:'end',c:'#9a6a00'})+puTx(320,100,'Infrarot',{s:13,c:PU_Q,a:'end'})+puTx(312,190,'ein Kästchen von vielen',{s:14});return s}};
 BILDER['po-szenarien']={alt:'Temperaturkurven bis 2100: bisher plus 1,4 Grad, danach vier Szenarien mit rund 1,4 bis 1,8, 2,7, 3,6 und 4,4 Grad.',w:420,h:226,mw:460,svg(){const X=j=>40+(j-1960)*2.16,Y=v=>188-v*34,B=[[1960,.25],[1980,.45],[2000,.8],[2010,1.0],[2025,1.4]],Z=(e,m,c,t)=>poLin([[2025,1.4],[2050,m],[2075,(m+e)/2+(e>2?.12*(e-2):.04)],[2100,e]].map(p=>[X(p[0]),Y(p[1])]),c,3)+puTx(X(2100)+6,Y(e)+5,t,{s:14,c,a:'start'});return poAch(40,388,188,14,'Jahr','Erwärmung in °C').replace('','')+[1,2,3,4].map(v=>svgL(40,Y(v),344,Y(v),'#e3e8ee',1)+puTx(35,Y(v)+5,v,{s:13,a:'end',b:0})).join('')+[1960,2000,2050,2100].map(j=>puTx(X(j),204,j,{s:13,b:0})).join('')+poLin(B.map(p=>[X(p[0]),Y(p[1])]),'#222',3.4)+Z(4.4,2.4,'#7b241c','4,4')+Z(3.6,2.1,'#c0392b','3,6')+Z(2.7,2.0,'#d68910','2,7')+Z(1.6,1.65,'#1e8449','1,4–1,8')+puTx(X(1978),Y(1.0),'bisher',{s:13.5})}};
 BILDER['po-rosine']={alt:'Erfundene Temperaturwerte über viele Jahre steigen insgesamt. Ein paar rote Punkte herausgegriffen scheinen zu fallen.',w:420,h:200,mw:460,svg(){const P=[3,2,4,3.4,5,4.2,3.8,5.4,4.8,7.6,7,6.5,6.1,5.8,7.2,8,7.4,8.8,8.3,9.6],X=i=>54+i*17.4,Y=v=>162-v*13;return poAch(44,404,162,14,'Jahr','Temperatur')+svgL(X(0),Y(2.5),X(19),Y(9),'#8a94a0',2,'7 5')+poLin([9,10,11,12,13].map(i=>[X(i),Y(P[i])]),PU_Q,3)+P.map((v,i)=>puKr(X(i),Y(v),i>8&&i<14?6:4.6,i>8&&i<14?PU_Q:'#34495e','#fff',1.2)).join('')+puTx(X(8),Y(9.6),'„Es wird kälter!“',{s:14,c:PU_Q})+puTx(X(5),Y(.6),'alle Punkte: Es wird wärmer.',{s:13.5,c:'#34495e',a:'start'})}};
+
+/* ---------- AHS-Oberstufe: Strom im Alltag ---------- */
+ANIM.pokoerper={unter:'Nur am Bildschirm ausprobieren! Strom durch den Körper I = U : R. Die Skala wird von Strich zu Strich zehnmal so groß. Grenzen gerundet, bei längerer Einwirkung.',foto:{k:['230 V'],sl:[.1],neben:true,t:'230 V und nasse Hände: weit im roten Bereich.'},init(box){
+  const Z=[[.1,'#dfe6ec'],[.5,'#f7dc6f'],[10,'#f0a04b'],[30,'#e74c3c'],[1000,'']];
+  puWerk(box,{h:250,S:{r:5,U:4.5},reg:[['r','Widerstand',1,10,1,v=>v*1000+' Ω']],wahl:[['4,5 V',S=>{S.U=4.5}],['12 V',S=>{S.U=12}],['230 V',S=>{S.U=230}]],mal(S){const I=S.U/S.r,X=i=>24+Math.log10(Math.max(.1,Math.min(1000,i))/.1)*78,nass=S.r<=2;let s='';
+      s+=puPa('M106 96 C130 118 150 124 167 128',0,'#8d5a2b',3)+phTomS(180,160,1.15)+puPa('M68 120 V160',0,'#2e86c1',3)+(nass?[[128,70],[140,92],[226,74],[214,96],[152,60]].map(([x,y])=>puPa(`M${x} ${y} q-5 8 0 11 q5 -3 0 -11`,'#5dade2')).join(''):'')+phRe(30,58,76,62,'#fdfefe',' rx="8" stroke="#333" stroke-width="2"')+puTx(68,86,'Quelle',{s:14})+puTx(68,107,String(S.U).replace('.',',')+' V',{s:17,c:PU_U})+puTx(292,66,S.r<=2?'nass':S.r<=5?'feucht':'trocken',{s:15})+puTx(292,90,S.r*1000+' Ω',{s:17})+phRe(20,160,320,7,'#a1887f');
+      const c=I<.5?'#8a94a0':I<10?'#b7950b':I<30?'#ca6f1e':PU_Q;s=phAnz(200,150,'I',I<10?abZ(I,1):Math.round(I),'mA',c)+s;
+      for(let i=0;i<4;i++)s+=phRe(X(Z[i][0]),186,X(Z[i+1][0])-X(Z[i][0]),22,Z[i][1]);s+=[.1,1,10,100,1000].map(v=>svgL(X(v),208,X(v),214,'#333',1.4)+puTx(X(v),228,String(v).replace('.',',')+(v===1000?'':''),{s:13,b:0})).join('')+puTx(180,246,'Strom in mA',{s:13})+puPo([[X(I),186],[X(I)-9,172],[X(I)+9,172]],'#1b2631');S.I=I;return[s,`${S.U} Volt, ${S.r*1000} Ohm: ${abZ(I,1)} Milliampere.`]},
+    text(S){const I=S.I;return I<.5?['Nicht zu spüren','']:I<10?['Man spürt es: Kribbeln','Was ändert sich bei nassen Händen?']:I<30?['Muskeln verkrampfen, man kann nicht loslassen','Jetzt müsste jemand den Strom abschalten.']:['Lebensgefahr!','Der FI schaltet schon bei 30 mA ab.']}})}};
+BILDER['po-steckdose']={alt:'Steckdose von vorne mit zwei Löchern und zwei Schutzkontakten. Braun: Außenleiter 230 V, blau: Neutralleiter, grün-gelb: Schutzleiter zu den Bügeln.',w:420,h:210,mw:460,dneben:true,svg(){const D=(a,b,c)=>puPa(`M${a[0]} ${a[1]} ${b}`,0,c,6);return phRe(20,20,170,170,'#f8f9f9',' rx="14" stroke="#555" stroke-width="2.4"')+puKr(105,105,62,'#eceff1','#777',2)+puKr(82,105,8,'#333')+puKr(128,105,8,'#333')+phRe(97,40,16,20,'#c0c7cd',' rx="3" stroke="#555" stroke-width="1.6"')+phRe(97,150,16,20,'#c0c7cd',' rx="3" stroke="#555" stroke-width="1.6"')+D([128,105],'C170 84 190 62 226 58','#8d5a2b')+D([82,105],'C110 128 180 116 226 112','#2e86c1')+D([105,160],'C150 176 190 168 226 166','#27ae60')+puPa('M105 160 C150 176 190 168 226 166',0,'#f4d03f',6,' stroke-dasharray="8 10" stroke-linecap="butt"')+puTx(234,54,'L  Außenleiter',{s:15,a:'start',c:'#6e2c00'})+puTx(234,72,'230 V',{s:14,a:'start',b:0})+puTx(234,108,'N  Neutralleiter',{s:15,a:'start',c:'#1f618d'})+puTx(234,126,'Rückweg',{s:14,a:'start',b:0})+puTx(234,162,'PE  Schutzleiter',{s:15,a:'start',c:'#1e8449'})+puTx(234,180,'zu den Bügeln',{s:14,a:'start',b:0})}};
+const poFeld=(x,y,q,c,n,m)=>{let s='';const o=Math.min(1,Math.abs(q));if(o<.06)return'';for(let i=1;i<=n;i++){const a=m*i/n;for(const z of[-1,1])s+=puEl(x+z*60,y,a,a*.72,0,c,2,` opacity="${f1(o)}"`)}return s};
+ANIM.poherd={unter:'Schnitt durch Herd und Topf, das Hin und Her ist stark verlangsamt. Violett: Magnetfeld, rot: Wirbelströme im Topfboden.',foto:{k:['▶ Einschalten'],zeit:.5,neben:true,t:'Beim Eisentopf entstehen im Boden Wirbelströme. Dort wird es heiß.'},init(box){
+  const N=[['Eisen','#5d6d7e',7],['Glas','#d6eaf8',.0],['Aluminium','#cfd6dc',.5]];
+  puWerk(box,{h:248,S:{a:0,T:20,t:0},start:'▶ Einschalten',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.T=20;S.t=0}]),tick(S,dt){S.t+=dt;S.T=Math.min(100,S.T+N[S.a][2]*dt*2)},mal(S,l){const q=S.t?Math.sin(S.t*3):0,n=N[S.a],T=S.T;let s=phRe(0,146,360,10,'#2c3e50')+phRe(0,156,360,90,'#eef1f4')+puTx(8,142,'Glasplatte',{s:13,a:'start'});
+      s+=`<g>${poFeld(180,S.a===2?188:172,q,PU_V,3,S.a===2?52:58)}</g>`;s+=phRe(0,156,360,0,'#fff');for(let i=0;i<6;i++){const x=(i<3?96+i*24:216+i*24-72);s+=puKr(x,180,10,'#e59866','#6e2c00',2);if(Math.abs(q)>.08){const r=(i<3)===(q>0);s+=r?puKr(x,180,3.4,'#6e2c00'):svgL(x-5,175,x+5,185,'#6e2c00',2)+svgL(x-5,185,x+5,175,'#6e2c00',2)}}s+=puTx(180,239,'Spule mit Wechselstrom',{s:14});
+      s+=phRe(92,58,176,84,S.a===1?'#eaf4fb':'#fff',` stroke="${n[1]}" stroke-width="5"`)+phRe(95,84,170,50,puH('#aed6f1','#8ec6ea',.5))+phRe(90,132,180,12,T>24?puH(n[1],'#e74c3c',(T-20)/80):n[1],S.a===1?' stroke="#85c1e9" stroke-width="1"':'');if(S.a!==1&&Math.abs(q)>.08){const k=S.a===0?1:.55;for(const x of[126,180,234])s+=puEl(x,138,20,4,0,'#fff',4.5*k)+puEl(x,138,20,4,0,PU_Q,2.6*k)+phPf(x-(q>0?6:-6),134,x+(q>0?6:-6),134,PU_Q,2.2*k)}
+      if(T>92)for(let i=0;i<5;i++)s+=puKr(116+i*32,124-((S.t*40+i*13)%38),3.4,'#fff','#5dade2',1.2);if(T>75)s+=[130,180,230].map(x=>puPa(`M${x} 50 q-6 -8 0 -14 t0 -14`,0,'#aab7b8',2.6)).join('');s=phAnz(8,130,'Wasser',Math.round(T),'°C',PU_Q)+s;return[s,`${n[0]}topf, Wasser ${Math.round(T)} Grad.`]},
+    text(S){return!S.t?[N[S.a][0]+'topf auf dem Herd','Schalte ein. Wo wird es heiß?']:S.a===1?['Glas: kein Leiter, kein Wirbelstrom','Der Topf bleibt kalt.']:S.a===2?['Aluminium: fast keine Wärme','Es leitet sehr gut, und die Feldlinien werden abgedrängt.']:S.T>=100?['Das Wasser kocht','Die Wärme entsteht im Topfboden.']:['Eisen: starke Wirbelströme im Boden','Der Boden heizt das Wasser.']}})}};
+ANIM.poladen={unter:'Ladeschale und Handy von der Seite. Vereinfachtes Modell: Je mehr Feldlinien beide Spulen durchsetzen, desto mehr Energie kommt an.',foto:{sl:[.05,.05],neben:true,t:'Kleiner Abstand, genau in der Mitte: Es kommt am meisten an.'},init(box){
+  puWerk(box,{h:246,S:{d:3,v:0,t:0,w:20},start:'▶ Laden',reg:[['d','Abstand',3,30,1,v=>v+' mm'],['v','Versatz',0,30,2,v=>v+' mm']],tick(S,dt){S.t+=dt;S.w=Math.min(100,S.w+S.e*dt*.14)},mal(S){const e=82*Math.exp(-(S.d-3)/11)*Math.exp(-Math.pow(S.v/13,2));S.e=e;const y=172,o=S.d*2.3,x=180+S.v*2.6,q=S.t?Math.abs(Math.sin(S.t*3)):.7;let s='';
+      for(let i=1;i<=4;i++)for(const z of[-1,1])s+=puEl(180+z*(i*15+4),y+2,i*15,i*13+6,0,PU_V,1.8,` opacity="${f1(.25+.6*q)}"`);
+      s+=phRe(80,y,200,18,'#34495e',' rx="6"')+phRe(140,y+4,80,7,'#e59866',' rx="2"')+puTx(180,y+38,'Ladeschale mit Spule',{s:14,bg:'#fff'})+phRe(x-92,y-16-o,184,16,'#1b2631',' rx="5"')+phRe(x-40,y-10-o,80,6,'#e59866',' rx="2"')+puTx(x>200?Math.min(x,262):x,y-24-o,'Handy',{s:14,bg:'#fff'})+(S.d>5?phPf(64,y-o,64,y,PU_U,2.4)+phPf(64,y,64,y-o,PU_U,2.4)+puTx(56,y-o/2+5,S.d+' mm',{s:13,a:'end',c:PU_U}):'');
+      s+=phRe(296,40,40,66,'#fff',' rx="5" stroke="#333" stroke-width="2.4"')+phRe(308,34,16,6,'#333')+phRe(299,43+60*(1-S.w/100),34,60*S.w/100,'#58b368')+puTx(316,122,Math.round(S.w)+' %',{s:14});s=phAnz(8,160,'kommt an',Math.round(e),'%',e>55?PU_G:e>20?PU_U:PU_Q)+s;return[s,`Abstand ${S.d} mm, Versatz ${S.v} mm: ${Math.round(e)} Prozent kommen an.`]},
+    text(S){return S.e>65?['Gut getroffen: Viel Energie kommt an','Der Rest wird Wärme. Das Handy wird lauwarm.']:S.e>20?['Es lädt, aber langsam','Was hilft: näher oder genauer in die Mitte?']:['Fast nichts kommt an','Die Feldlinien gehen an der Spule im Handy vorbei.']}})}};
+BILDER['po-rfid']={alt:'Lesegerät sendet ein wechselndes Magnetfeld. In der Karte ist eine Spule am Rand und ein Chip. Die Karte antwortet dem Lesegerät.',w:420,h:210,mw:460,svg(){let s='';for(let i=1;i<=3;i++)s+=puPa(`M${112+i*20} ${104-i*17} Q${130+i*26} 104 ${112+i*20} ${104+i*17}`,0,PU_V,3.4);return phRe(14,46,92,116,'#34495e',' rx="10"')+phRe(26,58,68,40,'#d5f5e3',' rx="4"')+puTx(60,84,'12,40 €',{s:14})+[0,1,2].map(i=>[0,1,2].map(j=>phRe(30+j*22,108+i*15,14,9,'#85929e',' rx="2"')).join('')).join('')+puTx(60,182,'Lesegerät',{s:14.5})+s+phRe(228,46,178,112,'#fdf2e0',' rx="10" stroke="#8d5a2b" stroke-width="2"')+[0,1,2].map(i=>phRe(238+i*6,56+i*6,158-i*12,92-i*12,'none',' rx="6" stroke="#ca6f1e" stroke-width="2"')).join('')+phRe(296,90,34,26,'#1b2631',' rx="3"')+puTx(313,108,'Chip',{s:13,c:'#fff'})+svgL(330,103,384,103,'#ca6f1e',2)+puTx(317,182,'Karte mit Spule, ohne Batterie',{s:14.5})+phPf(116,26,218,26,PU_V,3.4)+puTx(167,18,'Energie',{s:14,c:PU_V})+phPf(218,196,116,196,PU_I,3.4)+puTx(167,188,'Antwort',{s:14,c:PU_I})}};
+
+/* ---------- AHS-Oberstufe: Elektronik ---------- */
+const poR=(x,y,w,h)=>phRe(x,y,w||40,h||16,'#fff',' stroke="#222" stroke-width="2.2"');
+const poL=(...a)=>puPa('M'+a.map(p=>p.join(' ')).join(' L'),0,'#222',2.4);
+/* Diode nach rechts (w=0) oder gedreht; f = Füllung */
+const poD=(x,y,w,f,h)=>`<g transform="translate(${x} ${y}) rotate(${w||0})">${h?puKr(0,0,15+12*h,f,0,0,' opacity=".35"'):''}${puPo([[-11,-11],[-11,11],[10,0]],f||'#fff','#222',2.2)}${svgL(11,-12,11,12,'#222',3)}</g>`;
+ANIM.pokond={unter:'Kondensator mit Lampe an 9 V. Rechts die Spannung am Kondensator im Lauf der Zeit. Blaue Pfeile: Richtung des Stroms.',foto:{k:['▶ Laden'],zeit:.5,neben:true,t:'Beim Laden steigt die Spannung, der Strom wird immer kleiner.'},init(box){
+  puWerk(box,{h:244,S:{c:2,u:0,m:0,t:0,P:[[0,0]]},start:'▶ Laden',reg:[['c','Kapazität',1,4,1,v=>['','klein','mittel','groß','sehr groß'][v]]],knopf:[['Entladen',S=>{S.m=-1}],['↺',S=>{S.u=0;S.m=0;S.t=0;S.P=[[0,0]]}]],klick(S){},tick(S,dt){if(S.m===0||S.neu)S.neu=0;if(S.m===0)S.m=1;if(S.t>=20){S.P=[[0,S.u]];S.t=0}S.t+=dt*1.6;const z=S.m>0?9:0;S.u+=(z-S.u)*Math.min(1,dt*1.6/(S.c*.9));if(Math.abs(z-S.u)<.04)S.u=z;S.P.push([S.t,S.u])},mal(S){const I=S.m>0?(9-S.u)/9:S.m<0?S.u/9:0,an=S.m>0;let s=poL([30,120],[30,66],[62,66])+poL([30,138],[30,206],[150,206],[150,150])+poL([150,134],[150,66],[134,66])+poL([108,66],[92,66]);
+      s+=svgL(16,120,44,120,'#222',2.6)+svgL(22,138,38,138,'#222',5)+puTx(48,134,'9 V',{s:13,a:'start'})+puKr(92,66,4,'#222')+puKr(62,66,4,'#222');s+=S.m>=0?(an?svgL(62,66,92,66,'#222',3):svgL(62,66,86,48,'#222',3)):svgL(92,66,74,92,'#222',3)+poL([74,94],[74,206]);
+      s+=puSzL(122,66,0).replace('#fff"',puH('#ffffff','#f7c600',I)+'"')+(I>.05?puKr(122,66,14+16*I,'#f7dc6f',0,0,' opacity=".5"'):'')+svgL(134,134,166,134,'#222',4)+svgL(134,150,166,150,'#222',4);const n=Math.round(S.u/9*3);for(let i=0;i<n;i++)s+=puTx(137+i*12,129,'+',{s:13,c:PU_Q})+puTx(137+i*12,162,'−',{s:14,c:PU_I});if(I>.05)s+=an?phPf(150,80,150,110,PU_I,1.6+3*I):phPf(150,110,150,80,PU_I,1.6+3*I);
+      const X=t=>206+t*7.1,Y=u=>200-u*15;s+=poAch(206,354,200,44,'Zeit','U in V')+[3,6,9].map(v=>svgL(206,Y(v),350,Y(v),'#e3e8ee',1)+puTx(201,Y(v)+4,v,{s:12.5,a:'end',b:0})).join('')+poLin(S.P.map(p=>[X(p[0]),Y(p[1])]),PU_U,3)+puKr(X(S.t),Y(S.u),4.5,PU_U);return[s,`Spannung ${abZ(S.u,1)} Volt`]},
+    text(S){const I=S.m>0?9-S.u:S.m<0?S.u:0;return!S.m?['Der Kondensator ist leer','Was macht die Lampe, wenn du lädst?']:I<.3?(S.m>0?['Voll: 9 V, es fließt kein Strom mehr','Jetzt entladen und die Lampe beobachten.']:['Leer: Die Lampe ist aus','']):S.m>0?['Laden: Der Strom wird immer kleiner','']:['Entladen: Der Strom fließt andersherum','']}})}};
+BILDER['po-kondbau']={alt:'Links zwei Platten, die obere positiv, die untere negativ, dazwischen Feldlinien. Rechts das Schaltzeichen und ein aufgerollter Kondensator.',w:420,h:190,mw:460,dneben:true,svg(){let s=phRe(30,50,150,12,'#b8c1ca',' stroke="#333" stroke-width="1.6"')+phRe(30,120,150,12,'#b8c1ca',' stroke="#333" stroke-width="1.6"');for(let i=0;i<6;i++)s+=puTx(44+i*24,46,'+',{s:16,c:PU_Q})+puTx(44+i*24,147,'−',{s:17,c:PU_I})+phPf(44+i*24,66,44+i*24,116,PU_Q,2);return s+puTx(105,176,'Feld zwischen zwei Platten',{s:14})+poL([236,90],[262,90])+poL([276,90],[302,90])+svgL(262,70,262,110,'#222',4)+svgL(276,70,276,110,'#222',4)+puTx(269,136,'Schaltzeichen',{s:14})+phRe(336,54,46,64,'#1f4e79',' rx="5" stroke="#111" stroke-width="2"')+phRe(372,54,10,64,'#d6eaf8')+svgL(350,118,350,146,'#777',2.6)+svgL(368,118,368,138,'#777',2.6)+puTx(359,168,'Folien, aufgerollt',{s:14})}};
+ANIM.pospule={unter:'Zwei gleiche Lampen an derselben Batterie. Vor der unteren sitzt eine Spule mit gleichem Widerstand wie der Widerstand oben. Stark verlangsamt.',foto:{k:['▶ Einschalten'],zeit:.16,neben:true,t:'Kurz nach dem Einschalten: Die Lampe mit der Spule ist noch dunkler.'},init(box){
+  puWerk(box,{h:244,S:{k:1,a:0,b:0,t:0,an:0,P:[[0,0,0]]},start:'▶ Einschalten',wahl:[['ohne Eisenkern',S=>{S.k=0;S.a=S.b=S.t=S.an=0;S.P=[[0,0,0]]}],['mit Eisenkern',S=>{S.k=1;S.a=S.b=S.t=S.an=0;S.P=[[0,0,0]]}]],akt:1,tick(S,dt){if(!S.an){S.an=1;S.t=0;S.P=[[0,0,0]]}S.t+=dt;if(S.t>8)return false;S.a=1;S.b+=(1-S.b)*Math.min(1,dt/(S.k?1.7:.35));S.P.push([S.t,S.a,S.b])},mal(S){let s=poL([26,118],[26,52],[60,52])+poL([26,136],[26,206],[178,206],[178,76])+poL([100,76],[60,76],[60,160],[72,160])+svgL(12,118,40,118,'#222',2.6)+svgL(18,136,34,136,'#222',5)+puSch(26,52,S.an).replace('','');s=s.replace(/$/,'')+poL([72,52],[88,52],[88,76]);
+      s+=poR(96,68,34,16)+poL([130,76],[178,76])+puPa('M72 160 '+Array.from({length:5},()=>'a6 7 0 0 1 12 0').join(' ')+' H178',0,'#222',2.4)+(S.k?phRe(72,142,60,5,'#7f8c8d'):'');[[S.a,76],[S.b,160]].forEach(([h,y])=>{s+=(h>.03?puKr(154,y,13+15*h,'#f7dc6f',0,0,' opacity=".6"'):'')+puKr(154,y,13,puH('#ffffff','#fff07a',h),'#222',2.2)+svgL(145,y-9,163,y+9,'#222',2)+svgL(145,y+9,163,y-9,'#222',2)});s+=puTx(112,102,'Widerstand',{s:12.5,b:0})+puTx(102,184,'Spule',{s:13,b:0});
+      const X=t=>210+t*17.4,Y=v=>200-v*120;s+=poAch(210,354,200,52,'Zeit','Strom')+poLin(S.P.map(p=>[X(p[0]),Y(p[1])]),'#8a94a0',3)+poLin(S.P.map(p=>[X(p[0]),Y(p[2])]),PU_I,3.4);s+=puTx(210,24,'grau: ohne Spule',{s:13,a:'start',c:'#5d6d7e'})+puTx(210,40,'blau: mit Spule',{s:13,a:'start',c:PU_I});return[s,`Strom mit Spule ${Math.round(S.b*100)} Prozent`]},
+    text(S){return!S.an?['Der Schalter ist offen','Welche Lampe leuchtet zuerst ganz hell?']:S.b<.9?['Die Spule bremst den Anstieg','Ihr Magnetfeld muss erst aufgebaut werden.']:['Beide Lampen sind gleich hell','Ändert sich der Strom nicht mehr, wirkt die Spule wie ein Draht.']}})}};
+ANIM.podiode={unter:'Stromkreis mit Vorwiderstand 200 Ω. Negative Spannung heißt: Batterie umgedreht. Jeder eingestellte Wert hinterlässt einen Messpunkt.',foto:{sl:[.8],neben:true,t:'Erst ab der Schwellspannung fließt Strom.'},init(box){
+  const N=[['rote LED',1.8,'#e74c3c'],['blaue LED',3,'#3498db'],['Diode',.7,'#aab2ba']],I=S=>S.u>N[S.a][1]?(S.u-N[S.a][1])/.2:0;
+  puWerk(box,{h:244,S:{u:0,a:0,P:[]},reg:[['u','Spannung',-6,6,.5,v=>String(v).replace('.',',').replace('-','−')+' V']],wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.P=[]}]),mal(S){const i=I(S),n=N[S.a];if(!S.P.some(p=>p[0]===S.u))S.P.push([S.u,i]);let s=poL([30,112],[30,60],[56,60])+poL([96,60],[150,60],[150,106])+poL([150,134],[150,200],[30,200],[30,134])+poR(56,52)+puTx(76,44,'200 Ω',{s:13,b:0});
+      const um=S.u<0;s+=um?svgL(22,112,38,112,'#222',5)+svgL(16,134,44,134,'#222',2.6):svgL(16,112,44,112,'#222',2.6)+svgL(22,134,38,134,'#222',5);s+=puTx(50,um?140:116,'+',{s:16,c:PU_Q,a:'start'})+puTx(50,um?116:140,'−',{s:17,c:PU_I,a:'start'});s+=poD(150,120,90,S.a<2?n[2]:'#dfe4e8',S.a<2&&i>0?Math.min(1,i/15):0);if(i>0)s+=phPf(90,200,64,200,PU_I,2+i/8)+phPf(112,60,138,60,PU_I,2+i/8);
+      if(S.a<2&&i>0)s+=[[-26,-14],[-30,0],[-26,14]].map(([a,b])=>svgL(150+a*.8,120+b*.8,150+a*1.5,120+b*1.5,n[2],3)).join('');
+      const X=u=>272+u*13,Y=v=>186-v*4.9;s+=phPf(190,186,356,186,'#222',1.6)+phPf(272,214,272,44,'#222',1.6)+puTx(354,222,'U in V',{s:13,a:'end'})+puTx(264,56,'I in mA',{s:13,a:'end'})+[-4,-2,2,4].map(v=>puTx(X(v),200,String(v).replace('-','−'),{s:12,b:0})).join('')+[10,20].map(v=>svgL(268,Y(v),272,Y(v),'#222',1.4)+puTx(265,Y(v)+4,v,{s:12,a:'end',b:0})).join('');
+      s+=S.P.map(p=>puKr(X(p[0]),Y(p[1]),4,'#f5b041','#a04000',1)).join('')+puKr(X(S.u),Y(i),5.5,PU_I,'#fff',1.4);s=phAnz(214,140,'I',Math.round(i),'mA',PU_I)+s;S.i=i;return[s,`${S.u} Volt: ${Math.round(i)} Milliampere`]},
+    text(S){const n=N[S.a];return S.u<0?['Batterie umgedreht: Die Diode sperrt','Es fließt kein Strom.']:S.i>0?[S.a<2?'Die LED leuchtet':'Die Diode leitet','Mehr Spannung, mehr Strom. Der Widerstand begrenzt ihn.']:S.u===0?['Keine Spannung, kein Strom','Dreh langsam nach rechts auf.']:['Noch zu wenig Spannung','Die Schwelle ist noch nicht erreicht.']}})}};
+BILDER['po-pn']={alt:'Oben: Plus an der p-Schicht, Elektronen und Löcher treffen sich an der Grenze, Strom fließt. Unten: Plus an der n-Schicht, beide werden weggezogen, kein Strom.',w:420,h:230,mw:460,svg(){const Z=(y,zu)=>{let s=phRe(90,y,120,58,'#f9d9c6',' stroke="#333" stroke-width="1.6"')+phRe(210,y,120,58,'#cfe2f7',' stroke="#333" stroke-width="1.6"')+puTx(102,y+17,'p',{s:15})+puTx(318,y+17,'n',{s:15})+poL([90,y+29],[52,y+29])+poL([330,y+29],[368,y+29])+puTx(40,y+35,zu?'+':'−',{s:20,c:zu?PU_Q:PU_I})+puTx(380,y+35,zu?'−':'+',{s:20,c:zu?PU_I:PU_Q});const d=zu?0:-28;for(let i=0;i<5;i++){const a=(zu?124:118)+i*(zu?17:10),b=(zu?296:302)-i*(zu?17:10),q=y+18+(i%2)*24;s+=puKr(a,q,5.5,'#fff',PU_Q,2)+puKr(b,q,5.5,PU_I,'#fff',1.2)}return s+(zu?phPf(150,y+50,196,y+50,PU_Q,2.6)+phPf(270,y+50,224,y+50,PU_I,2.6):phRe(168,y+1,84,56,'#fff',' opacity=".75"')+puTx(210,y+34,'leer',{s:14})+svgL(210,y,210,y+58,'#333',1.6))};return puTx(210,18,'Plus an p: Strom fließt',{s:15,c:PU_G})+Z(26,1)+puTx(210,122,'Plus an n: kein Strom',{s:15,c:PU_Q})+Z(130,0)+puKr(112,212,5.5,'#fff',PU_Q,2)+puTx(124,217,'Loch',{s:13.5,a:'start',b:0})+puKr(226,212,5.5,PU_I)+puTx(238,217,'Elektron',{s:13.5,a:'start',b:0})}};
+BILDER['po-led']={alt:'Stromkreis: 5 Volt Batterie, Vorwiderstand R, rote LED mit 2 Volt.',w:420,h:180,mw:440,dneben:true,svg(){return poL([60,82],[60,40],[140,40])+poL([200,40],[330,40],[330,76])+poL([330,104],[330,146],[60,146],[60,102])+svgL(40,82,80,82,'#222',2.6)+svgL(48,102,72,102,'#222',6)+puTx(90,98,'5 V',{s:16,a:'start',c:PU_U})+poR(140,30,60,20)+puTx(170,45,'R',{s:15})+puTx(170,76,'U_R = ?',{s:15,c:PU_U})+poD(330,90,90,'#e74c3c',.7)+puTx(300,95,'2 V',{s:16,a:'end',c:PU_U})+phPf(236,40,270,40,PU_I,3)+puTx(252,30,'20 mA',{s:14,c:PU_I})}};
+BILDER['po-gleich']={alt:'Drei Kurven: Wechselspannung schwingt auf und ab, nach der Diode bleiben nur die oberen Bögen, mit Kondensator bleibt die Spannung fast gleich.',w:420,h:200,mw:470,svg(){const K=(x,t,f,c)=>{let s=phPf(x,104,x+124,104,'#222',1.5)+phPf(x,164,x,40,'#222',1.5)+puTx(x+62,190,t,{s:14});return s+poLin(Array.from({length:81},(_,i)=>{const a=i/80*4*Math.PI;return[x+2+i*1.42,104-f(a)*48]}),c,3)};const gl=a=>{const n=Math.floor((a-Math.PI/2)/(2*Math.PI));if(a<Math.PI/2)return Math.sin(a);const d=a-(Math.PI/2+n*2*Math.PI),e=1-.045*d;return Math.max(Math.sin(a),e)};return K(12,'Wechselspannung',a=>Math.sin(a),PU_Q)+K(150,'nach der Diode',a=>Math.max(0,Math.sin(a)),PU_U)+K(288,'mit Kondensator',gl,PU_G)+puTx(16,32,'U',{s:14,a:'start'})}};
+BILDER['po-hahn']={alt:'Links ein Wasserhahn: Kleine Drehung am Griff steuert einen großen Strahl. Rechts das Schaltzeichen des Transistors mit Basis, Kollektor und Emitter.',w:420,h:210,mw:460,svg(){return phRe(14,82,120,26,'#95a5a6',' rx="6" stroke="#333" stroke-width="2"')+puPa('M112 82 H138 Q156 84 156 106 V122 H130 V108 H112 Z','#95a5a6','#333',2)+phRe(76,62,12,22,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+phRe(56,50,52,14,'#c0392b',' rx="6" stroke="#333" stroke-width="1.8"')+phRe(134,122,18,70,'#5dade2')+phPf(143,130,143,184,'#1f618d',4)+puPa('M58 40 Q82 22 106 40',0,PU_Q,3)+phPf(100,34,109,43,PU_Q,3)+puTx(82,18,'kleine Drehung',{s:14,c:PU_Q})+puTx(64,136,'großer Strahl',{s:14,c:'#1f618d'})+svgL(200,16,200,196,'#d5dbe2',1.5)
+  +poTr(310,106)+poL([240,106],[296,106])+poL([330,72],[330,30])+poL([330,140],[330,184])+puTx(224,98,'Basis B',{s:14,a:'start',c:PU_Q})+phPf(244,118,280,118,PU_Q,2.4)+puTx(244,138,'klein',{s:13.5,a:'start',c:PU_Q})+puTx(342,44,'Kollektor C',{s:14,a:'start'}).replace('x="342.0"','x="338.0"')+puTx(338,180,'Emitter E',{s:14,a:'start'})+phPf(354,82,354,136,PU_I,6)+puTx(364,112,'groß',{s:13.5,a:'start',c:PU_I})}};
+/* npn-Transistor um (x,y): Basis links, Kollektor oben rechts, Emitter unten rechts */
+const poTr=(x,y)=>puKr(x+8,y,30,'#fff','#222',2)+svgL(x-14,y,x-4,y,'#222',2.4)+svgL(x-4,y-18,x-4,y+18,'#222',5)+svgL(x-4,y-8,x+20,y-24,'#222',2.4)+svgL(x+20,y-24,x+20,y-34,'#222',2.4)+phPf(x-4,y+8,x+20,y+24,'#222',2.4)+svgL(x+20,y+24,x+20,y+34,'#222',2.4);
+ANIM.potrans={unter:'Rot: kleiner Basisstrom. Blau: Strom durch die Lampe. Verstärkung in diesem Beispiel 100-fach, die Lampe lässt höchstens 50 mA durch.',foto:{sl:[.3],neben:true,t:'Ein Basisstrom von 0,3 mA steuert 30 mA durch die Lampe.'},init(box){
+  puWerk(box,{h:244,S:{b:0,t:0},reg:[['b','Basisstrom',0,1,.1,v=>String(v).replace('.',',')+' mA']],start:'▶ Strom zeigen',tick(S,dt){S.t+=dt},mal(S){const c=Math.min(50,S.b*100),h=c/50;S.c=c;let s=poL([330,130],[330,56],[190,56],[190,68])+poL([190,96],[190,120])+poL([190,188],[190,216],[330,216],[330,150])+svgL(312,130,348,130,'#222',2.6)+svgL(320,150,340,150,'#222',6)+puTx(306,145,'6 V',{s:14,a:'end'})+poTr(170,154)+poL([156,154],[120,154])+poL([190,56],[60,56],[60,154],[80,154])+poR(80,146);
+      s+=(h>0?puKr(190,82,14+18*h,'#f7dc6f',0,0,` opacity=".6"`):'')+puKr(190,82,14,puH('#ffffff','#fff07a',h),'#222',2.2)+svgL(180,72,200,92,'#222',2)+svgL(180,92,200,72,'#222',2);const P=(W,n,f,cl,r)=>{let L=0,o='';const D=[];for(let i=1;i<W.length;i++){const d=Math.hypot(W[i][0]-W[i-1][0],W[i][1]-W[i-1][1]);D.push(d);L+=d}for(let k=0;k<n;k++){let a=((k/n+S.t*f)%1)*L,i=0;while(i<D.length-1&&a>D[i]){a-=D[i];i++}const q=a/D[i];o+=puKr(W[i][0]+(W[i+1][0]-W[i][0])*q,W[i][1]+(W[i+1][1]-W[i][1])*q,r,cl)}return o};
+      if(c>0)s+=P([[330,130],[330,56],[190,56],[190,120],[172,148],[172,162],[190,180],[190,216],[330,216],[330,150]],26,.05+.14*h,PU_I,4);if(S.b>0)s+=P([[190,56],[60,56],[60,154],[160,154]],8,.05+.1*S.b,PU_Q,3);
+      s+=puTx(14,112,'I_B',{s:15,a:'start',c:PU_Q})+puTx(208,112,'I_C',{s:15,a:'start',c:PU_I})+puTx(100,180,'Widerstand',{s:12.5,b:0});s=phAnz(8,140,'I_B',abZ(S.b,1),'mA',PU_Q)+phAnz(204,140,'I_C',Math.round(c),'mA',PU_I)+s;return[s,`Basisstrom ${abZ(S.b,1)} mA, Lampenstrom ${Math.round(c)} mA`]},
+    text(S){return S.b===0?['Kein Basisstrom: Der Transistor sperrt','Die Lampe ist aus.']:S.b<.5?['Der Transistor verstärkt',`${abZ(S.b,1)} mA steuern ${Math.round(S.c)} mA.`]:S.b<.55?['Die Lampe ist ganz hell','']:['Voll eingeschaltet: Mehr Basisstrom bringt nichts mehr','So arbeitet der Transistor als Schalter.']}})}};
+BILDER['po-feucht']={alt:'Schaltung: zwei Nägel in der Erde führen über einen Widerstand zur Basis, der Transistor schaltet eine LED an 5 Volt.',w:420,h:230,mw:460,svg(){return puPa('M30 122 H130 L118 200 H42 Z','#c8743a','#6e2c00',2)+phRe(36,126,88,16,'#6e4a2a')+puPa('M80 124 Q70 90 78 62 M78 84 Q56 80 52 64 Q74 62 78 84 M78 76 Q98 70 104 54 Q82 52 78 76',0,'#2e7d32',3)+svgL(54,106,54,164,'#7f8c8d',5)+svgL(106,106,106,164,'#7f8c8d',5)+poL([54,106],[54,24],[380,24],[380,92])+poL([106,106],[150,106],[150,150],[166,150])+poR(166,142)+poL([206,150],[246,150])+poTr(262,150)+poL([282,116],[282,98])+poD(282,86,90,'#e74c3c',.8)+poL([282,74],[282,24])+poL([282,184],[282,212],[380,212],[380,112])+svgL(360,92,400,92,'#222',2.6)+svgL(368,112,392,112,'#222',6)+puTx(354,108,'5 V',{s:14,a:'end'})+puTx(186,178,'Widerstand',{s:13,b:0})+puTx(314,91,'LED',{s:14,a:'start',c:PU_Q})+phPf(118,106,140,106,PU_Q,3)+puTx(128,96,'klein',{s:13,c:PU_Q})+phPf(282,34,282,62,PU_I,5)+puTx(292,54,'groß',{s:13,a:'start',c:PU_I})+puTx(80,222,'feuchte Erde',{s:14})}};
+BILDER['po-moore']={alt:'Diagramm: Anzahl der Transistoren je Chip von 1971 bis heute, jede Stufe der Skala ist tausendmal so viel. Die Punkte liegen fast auf einer Geraden.',w:420,h:200,mw:460,dneben:true,svg(){const X=j=>92+(j-1970)*5.5,Y=p=>166-(p-3)*15;return poAch(92,410,166,14,'Jahr','Transistoren je Chip')+[[3,'tausend'],[6,'Million'],[9,'Milliarde']].map(([p,t])=>svgL(92,Y(p),404,Y(p),'#e3e8ee',1)+puTx(87,Y(p)+(p>3?5:1),t,{s:13,a:'end',b:0})).join('')+[1970,1990,2010].map(j=>puTx(X(j),182,j,{s:13,b:0})).join('')+[[1971,2300],[1978,29000],[1985,275000],[1989,1.2e6],[1993,3.1e6],[1999,9.5e6],[2006,2.91e8],[2012,1.4e9],[2017,1.0e10],[2022,1.14e11],[2025,1.5e11]].map(([j,n])=>puKr(X(j),Y(Math.log10(n)),5,PU_I,'#fff',1.2)).join('')}};
+BILDER['po-eva']={alt:'Drei Kästen mit Pfeilen: Eingabe Sensor, Verarbeitung Mikrocontroller, Ausgabe Pumpe.',w:420,h:170,mw:470,svg(){const K=(x,c,t,u)=>phRe(x,30,112,96,'#fff',` rx="10" stroke="${c}" stroke-width="2.6"`)+puTx(x+56,20,t,{s:14.5,c})+puTx(x+56,150,u,{s:14});return K(8,PU_U,'Eingabe','Sensor')+K(154,PU_I,'Verarbeitung','Mikrocontroller')+K(300,PU_G,'Ausgabe','Aktor')+phPf(122,78,152,78,'#444',4)+phPf(268,78,298,78,'#444',4)+phRe(44,92,40,22,'#6e4a2a')+svgL(56,52,56,108,'#7f8c8d',5)+svgL(72,52,72,108,'#7f8c8d',5)+phRe(50,44,28,14,'#2e7d32',' rx="2"')+phRe(182,52,56,52,'#1b2631',' rx="4"')+[0,1,2,3].map(i=>svgL(174,60+i*12,182,60+i*12,'#8a94a0',3)+svgL(238,60+i*12,246,60+i*12,'#8a94a0',3)).join('')+puTx(210,82,'wenn …',{s:11.5,c:'#fff'})+puKr(344,82,20,'#aab7b8','#333',2)+phRe(358,70,26,10,'#aab7b8',' stroke="#333" stroke-width="1.6"')+[0,1,2].map(i=>puPa(`M${388+i*0} ${84+i*12} q-4 7 0 9 q4 -2 0 -9`,'#5dade2')).join('')}};
+ANIM.posens={unter:'Ein Sonnentag im Glashaus. Rot: Temperatur drinnen, grau: draußen. Blaue Balken: Fenster offen. Der Mikrocontroller misst alle 5 Minuten.',foto:{sl:[.5,0],neben:true,t:'Ohne Abstand zwischen Ein und Aus schaltet der Motor ständig.'},init(box){
+  const R=S=>{const o=[];let T=14,z=0,n=0;for(let i=0;i<=288;i++){const h=i/12,A=12+9*Math.exp(-Math.pow((h-15)/4.6,2)),so=Math.max(0,Math.sin((h-6)/13*Math.PI));if(T>=S.g&&!z){z=1;n++}else if(z&&T<=S.g-S.h-(S.h?0:.001)){z=0;n++}const Z=z?A+so*2.5:A+2+so*24;T+=(Z-T)*(z?.13:.055)+(phRn(i)-.5)*.5;o.push([h,T,A,z])}o.n=n;return o};
+  puWerk(box,{h:250,S:{g:25,h:0},reg:[['g','Fenster auf ab',20,32,1,v=>v+' °C'],['h','Abstand bis zu',0,6,1,v=>v+' °C']],mal(S){const o=R(S),X=h=>40+h*12.9,Y=t=>206-(t-8)*5.2;let s='';for(const q of o)if(q[3])s+=phRe(X(q[0]),40,1.2,166,'#d4e8fa');s+=poAch(40,356,206,38,'Uhrzeit','°C')+[10,20,30].map(t=>svgL(40,Y(t),350,Y(t),'#dfe5ea',1)+puTx(34,Y(t)+5,t,{s:13,a:'end',b:0})).join('')+[0,6,12,18,24].map(h=>puTx(X(h)-(h===24?4:0),222,h,{s:13,b:0})).join('')+svgL(40,Y(S.g),350,Y(S.g),PU_U,1.8,'6 4')+(S.h?svgL(40,Y(S.g-S.h),350,Y(S.g-S.h),PU_I,1.8,'6 4'):'')+puTx(44,Y(S.g)-5,'auf',{s:13,a:'start',c:PU_U})+(S.h?puTx(44,Y(S.g-S.h)+14,'zu',{s:13,a:'start',c:PU_I}):'');
+      s+=poLin(o.map(q=>[X(q[0]),Y(q[2])]),'#8a94a0',2.2)+poLin(o.map(q=>[X(q[0]),Y(q[1])]),PU_Q,2.4);const M=Math.max(...o.map(q=>q[1]));S.n=o.n;S.M=M;s=phAnz(84,142,'höchstens',Math.round(M),'°C',PU_Q)+phAnz(232,124,'Motor',o.n+'-','mal',o.n>20?PU_Q:PU_G).replace('- mal','-mal')+s;return[s,`Motor schaltet ${o.n}-mal, höchstens ${Math.round(M)} Grad.`]},
+    text(S){return S.h===0?['Der Motor schaltet fast dauernd','Gib ihm einen Abstand zwischen Auf und Zu.']:S.n>14?['Schon besser, aber noch oft','']:S.M>31?['Der Motor hat Ruhe, aber es wird sehr heiß','Tomaten mögen es bis rund 28 °C.']:['Gut geregelt','Wenig Schalten und nie zu heiß.']}})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};
@@ -33839,7 +34610,7 @@ document.addEventListener('change', async e => { if (e.target.id !== 'infDr') re
    Lernpfad v-<Name> und Aufgabenpaket pk-<Name> stehen gemeinsam als <Name>. */
 const AHS_PLAN = (() => {
   const P = {
-    '5': { n: 'ph1-grundlagen po-energie ph1-leistung po-kraftwerke po-pv po-mobil po-treibhaus po-klima po-klimahandeln ph1-strom ph1-schaltung po-haushalt po-feldalltag po-spulekond po-diode po-transistor po-mini', x: '' },
+    '5': { n: 'ph1-grundlagen po-energie ph1-leistung po-kraftwerke po-pv po-mobil po-treibhaus po-klima po-klimahandeln ph1-strom ph1-schaltung po-haushalt po-feldalltag po-spulekond po-diode po-transistor po-mini', x: 'po-kraftarbeit ph1-energie' },
     '6g': { n: 'po-groessen ph1-grundlagen ph1-bewegung ph1-fall ph1-newton ph1-kraefte ph1-impuls ph1-rotation ph1-energie ph1-leistung po-waerme po-entropie ph1-schwingung ph1-resonanz ph1-wellen ph1-schall ph1-strom ph1-schaltung',
       x: 'po-drehmoment po-brechung po-batterie ph1-kepler ph1-gravitation' },
     '6r': { n: 'ph1-impuls ph1-rotation po-drehmoment ph1-schwingung ph1-resonanz ph1-wellen ph1-schall po-brechung ph1-strom ph1-schaltung po-batterie po-pv ph2-ladung ph2-feld ph2-magnet',

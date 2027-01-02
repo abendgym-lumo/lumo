@@ -9294,7 +9294,7 @@
   "m": 5,
   "v": 1,
   "titel": "Energie im Alltag und in der Physik",
-  "beschr": "Energieformen, Erhaltung und Entwertung, die Kilowattstunde und woher Österreichs Energie kommt. Etwa 50 Minuten.",
+  "beschr": "Energieformen, Kalorien und Kilowattstunden, Erhaltung und Entwertung, und woher Österreichs Energie kommt. Etwa 55 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
@@ -9309,6 +9309,11 @@
    },
    {
     "typ": "text",
+    "titel": "Kalorien und Kilowattstunden",
+    "text": "**Auf dem Müsliriegel stehen Kalorien, auf der Stromrechnung Kilowattstunden. Kann man beides vergleichen?** Was schafft ein Riegel, wenn man ihn verheizt oder in Strom verwandelt?\n\n[[Animation pokal]]\n\n[[Klick]]\n\n| Einheit | So kann man sie sich vorstellen |\n| 1 kcal (Kilokalorie) | [[+]] erwärmt 1 Liter Wasser um 1 °C |\n| 1 kWh (Kilowattstunde) | [[+]] erwärmt 10 Liter Wasser von 10 °C bis fast zum Kochen |\n| 1 J (Joule) | [[+]] sehr klein: 1 kcal sind rund 4200 J |\n\n[[Klick]]\n\nDu brauchst am Tag ungefähr 2400 kcal. Wie viele Kilowattstunden sind das? Eine kWh hat rund 860 kcal.\n\n~ E = [[2400 | 860]] kWh [[+]] ≈ 2,8 kWh\n\nAls Strom würde das nicht einmal 1 € kosten.\n\n[[Klick]]\n\n> **Joule, Kilokalorie und Kilowattstunde messen dasselbe:** Energie. So wie man einen Weg in Metern, Kilometern oder Meilen angeben kann."
+   },
+   {
+    "typ": "text",
     "titel": "Ein Ball verliert nichts",
     "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lageenergie ganz oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
    },
@@ -9316,6 +9321,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
+     "po-energie-kcal-tab",
      "po-energie-kette-zuord",
      "po-energie-schaukel-tab"
     ]
@@ -9351,7 +9357,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheit | 1 kWh = 3,6 Millionen J |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
+    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
    },
    {
     "typ": "aufgaben",
@@ -9359,6 +9365,75 @@
     "aufgaben": [
      "po-energie-st-mc",
      "po-energie-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-kraftarbeit",
+  "m": 5,
+  "v": 1,
+  "titel": "Kraft und Arbeit",
+  "beschr": "Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet. Etwa 50 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Schwer gearbeitet?",
+    "text": "**Mia drückt eine Minute lang mit aller Kraft gegen eine Hauswand. Tom schiebt ein Regal 2 m weit. Wer hat gearbeitet?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | beide, denn beide kommen ins Schwitzen |\n| B | im Sinn der Physik nur Tom |\n| C | im Sinn der Physik nur Mia, weil sie fester drückt |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zur Erinnerung: Was ist eine Kraft?",
+    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | N |\n> | m | Masse | kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | N/kg |"
+   },
+   {
+    "typ": "text",
+    "titel": "Über die Rampe",
+    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit | 1 N · 1 m = 1 J |\n> | F | Kraft in Richtung des Weges | N |\n> | s | Weg | m |\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-kraftarbeit-arbeit-tab",
+     "po-kraftarbeit-serpentine-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gespeicherte Arbeit",
+    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lageenergie | J |\n> | m · g | Gewichts­kraft | N |\n> | h | Höhe | m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Riegel für den Pöstlingberg",
+    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.\n\n~ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-kraftarbeit-hoch-tab",
+     "po-kraftarbeit-halten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Wege zur Energie",
+    "text": "**Energie kann man auf zwei Arten einführen.** Was passt besser zu welchem Beispiel?\n\n| über Kalorien und Kilowattstunden | über Kraft und Arbeit |\n| [[+]] Wie viel Wasser kann man damit erwärmen? | [[+]] Welche Kraft wirkt auf welchem Weg? |\n| [[+]] gut für Heizung, Strom, Nahrung | [[+]] gut für Heben, Schieben, Klettern |\n| [[+]] misst man mit Thermometer oder Stromzähler | [[+]] misst man mit Kraft­messer und Maßband |\n\n[[Klick]]\n\nDass beides dieselbe Größe ist, zeigte James Joule um 1845: Er ließ ein Gewicht sinken, das im Wasser ein Rührrad drehte.\n\n[[Klick]]\n\nDas Wasser wurde wärmer, und zwar immer gleich viel für gleich viel Arbeit.\n\n[[Klick]]\n\n**Deine Meinung:** Welcher Weg hilft dir mehr, dir Energie vorzustellen? Begründe mit einem eigenen Beispiel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lageenergie | E = m · g · h |\n> | Einheit | 1 N · 1 m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-kraftarbeit-st-luecke",
+     "po-kraftarbeit-st-tab"
     ]
    }
   ]
@@ -9800,6 +9875,420 @@
     "aufgaben": [
      "po-klimahandeln-st-mc",
      "po-klimahandeln-st-rosine-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-haushalt",
+  "m": 5,
+  "v": 1,
+  "titel": "Strom im Haushalt und Sicherheit",
+  "beschr": "Was in der Steckdose steckt, wie viel Strom für Menschen gefährlich ist, und wie Schutzleiter, FI und Sicherung schützen. Etwa 50 Minuten.",
+  "thema": "Strom im Alltag",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was macht der dritte Kontakt?",
+    "text": "**Eine Lampe braucht nur zwei Drähte. Warum hat die Steckdose dann noch zwei Metallbügel?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Sie halten den Stecker fest, sonst nichts. |\n| B | Sie bringen zusätzlichen Strom für starke Geräte. |\n| C | Sie schützen mich, wenn das Gerät kaputt ist. |\n\nBegründe in einem Satz. Am Ende kommen wir darauf zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Leiter in der Wand",
+    "text": "**Welcher Draht ist der gefährliche?**\n\n[[Bild po-steckdose]]\n\n[[Klick]]\n\n| Leiter | Farbe | Aufgabe |\n| Außenleiter L („Phase“) | braun, schwarz oder grau | [[+]] hat 230 V gegen die Erde |\n| Neutralleiter N | blau | [[+]] führt den Strom zurück |\n| Schutz­leiter PE | grün-gelb | [[+]] mit dem Gehäuse und der Erde verbunden, normal ohne Strom |\n\n[[Klick]]\n\nDie Spannung wechselt 50-mal in der Sekunde hin und her: **Wechselspannung**, 230 V, 50 Hz.\n\n[[Klick]]\n\n> **Im Haushalt sind alle Steckdosen parallel geschaltet.** Jedes Gerät bekommt 230 V, und jedes kann man einzeln ausschalten."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Strom verträgt der Mensch?",
+    "text": "**Warum spürt man eine Flachbatterie nicht, während eine Steckdose tötet?** Probiere es hier, und **nur** hier.\n\n[[Animation pokoerper]]\n\n[[Klick]]\n\nEin Mensch mit feuchten Händen hat rund 1000 Ω. Er berührt 230 V.\n\n~ R = 1000 Ω\n~ U = 230 V\n~ I = [[U | R]] [[+]] = [[230 V | 1000 Ω]] [[+]] = 0,23 A = 230 mA\n\n[[Klick]]\n\n| Strom durch den Körper | Wirkung |\n| ab 0,5 mA | [[+]] man spürt ein Kribbeln |\n| ab 10 mA | [[+]] Muskeln verkrampfen, man kann nicht loslassen |\n| ab rund 30 mA | [[+]] Lebensgefahr, das Herz kann flimmern |\n\n[[Klick]]\n\n> Gefährlich ist der **Strom** durch den Körper. Er ist umso größer, je höher die **Spannung** und je kleiner der **Widerstand** ist. Nässe macht den Widerstand klein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-haushalt-koerper-tab",
+     "po-haushalt-badezimmer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Schutzengel",
+    "text": "**Was passiert, wenn in der Waschmaschine ein Draht das Gehäuse berührt?**\n\n[[Animation pufi]]\n\n[[Klick]]\n\n| Schutz | reagiert auf | schützt |\n| Schutz­leiter | [[+]] Draht berührt das Gehäuse | [[+]] Strom fließt durch den Draht, nicht durch dich |\n| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet in Sekundenbruchteilen ab |\n| Leitungs­schutz­schalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Überhitzen |\n\n[[Klick]]\n\n> Der **Leitungsschutzschalter** schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI."
+   },
+   {
+    "typ": "text",
+    "titel": "Zu viel auf einmal",
+    "text": "**Wasserkocher, Heizstrahler und Föhn an einem Verteiler. Was passiert?**\n\n[[Animation pusicher]]\n\n[[Klick]]\n\nAus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 W | 230 V]] [[+]] = 10 A\n\n[[Klick]]\n\nWie viele solche Geräte verträgt eine Leitung mit 16 A?\n\n[[Klick]]\n\nNur eines. Zwei würden 20 A brauchen, und der Schalter löst aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Was kostet das?",
+    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | kWh |\n> | P | Leistung | kW |\n> | t | Zeit | h |\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-haushalt-wer-ein",
+     "po-haushalt-kosten-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sicherheits-Check",
+    "text": "**Findest du alle sechs Gefahren?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\n**Was tun, wenn jemand am Strom hängt?**\n\n| | |\n| 1 | [[+]] Nicht anfassen! Zuerst Strom abschalten (Sicherung, Stecker). |\n| 2 | [[+]] Rettung rufen: 144. |\n| 3 | [[+]] Atmung prüfen, wenn nötig Herzdruckmassage und Defibrillator. |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Freund will den kaputten Toaster selbst aufschrauben, um Müll zu vermeiden. Reparieren ist gut für die Umwelt. Was rätst du ihm? Nenn ein Argument für das Reparieren und eine Bedingung."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Steckdose | 230 V Wechselspannung, 50 Hz |\n> | L, N, PE | Außenleiter, Neutralleiter, Schutz­leiter |\n> | gefährlich | ab rund 30 mA durch den Körper |\n> | FI | vergleicht hin und zurück, schützt Menschen |\n> | Leitungs­schutz­schalter | schützt Leitungen vor zu viel Strom |\n> | Energie | E = P · t, in kWh |\n\n**Rückblick:** C ist richtig. Die Bügel sind der Schutzleiter. Manche Geräte haben keinen dritten Kontakt. Wie sind sie geschützt?\n\n[[Klick]]\n\nSie haben ein Gehäuse aus Kunststoff, das doppelt isoliert (Zeichen: zwei Quadrate ineinander)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-haushalt-st-zuord",
+     "po-haushalt-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-feldalltag",
+  "m": 5,
+  "v": 1,
+  "titel": "Induktionsherd, kabelloses Laden und RFID",
+  "beschr": "Wie Energie ohne Draht durch ein Magnetfeld geht: im Topfboden, im Handy und in der Bankomatkarte. Etwa 50 Minuten.",
+  "thema": "Strom im Alltag",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Heiß, aber nicht die Platte",
+    "text": "**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Wo entsteht die Wärme?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | in der Glasplatte |\n| B | direkt im Boden des Topfs |\n| C | im Wasser, wie in der Mikrowelle |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Berührung",
+    "text": "**Zur Erinnerung: Bewegt man einen Magneten in eine Spule, entsteht eine Spannung.** Das nennt man Induktion. Geht es auch ohne Bewegung?\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Strom in einer Spule macht ein Magnet­feld. |\n| 2 | [[+]] Wechsel­strom macht ein Magnet­feld, das sich dauernd **ändert**. |\n| 3 | [[+]] Ein sich änderndes Magnet­feld erzeugt in einem Leiter daneben eine Spannung. |\n\n[[Klick]]\n\n> **Induktion:** Ändert sich das Magnetfeld in einer Leiterschleife, entsteht dort eine Spannung. Je **schneller** die Änderung, desto größer die Spannung."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Induktionsherd",
+    "text": "**Warum funktioniert nicht jeder Topf?** Probiere drei Töpfe.\n\n[[Animation poherd]]\n\n[[Klick]]\n\n| Topf | wird heiß? | Warum? |\n| Eisen, Stahl (magnetisch) | [[+]] ja | [[+]] starkes Feld, Wirbel­ströme im Boden |\n| Glas | [[+]] nein | [[+]] kein Leiter, kein Strom |\n| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, also wenig Wärme |\n\n[[Klick]]\n\n> **Wirbelströme** sind im Kreis fließende Ströme, die ein wechselndes Magnetfeld in einem Stück Metall erzeugt. Sie machen den Topfboden heiß.\n\n[[Klick]]\n\nWie findest du heraus, ob dein Topf geeignet ist?\n\n[[Klick]]\n\nMit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-feldalltag-herd-luecke",
+     "po-feldalltag-platte-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Laden ohne Kabel",
+    "text": "**Handy auf die Ladeschale, und es lädt. Worauf muss man achten?** Verändere Abstand und Lage.\n\n[[Animation poladen]]\n\n[[Klick]]\n\n| | kommt im Handy an |\n| genau in der Mitte, dünne Hülle | [[+]] rund 80 % |\n| dicke Hülle | [[+]] deutlich weniger |\n| 2 cm daneben | [[+]] fast nichts |\n\n[[Klick]]\n\nZwei Spulen, eine in der Schale, eine im Handy: So funktioniert auch ein **Transformator**, nur mit Eisenkern dazwischen.\n\n[[Klick]]\n\n**Stellung nehmen:** Mit Kabel kommen rund 90 % an, ohne Kabel rund 70 bis 80 %. Was spricht für das kabellose Laden, was dagegen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Karte ohne Batterie",
+    "text": "**In deiner Bankomatkarte steckt ein Chip, aber keine Batterie. Woher nimmt er die Energie?**\n\n[[Bild po-rfid]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Das Lesegerät sendet ein wechselndes Magnet­feld (13,56 MHz). |\n| 2 | [[+]] In der Spule der Karte entsteht eine Spannung. Der Chip startet. |\n| 3 | [[+]] Der Chip antwortet: Er belastet das Feld im Takt seiner Nachricht. |\n\n[[Klick]]\n\n> **RFID** heißt „Erkennen mit Radiowellen“. **NFC** am Handy ist eine Variante davon mit wenigen Zentimetern Reichweite.\n\n| Anwendung | |\n| bezahlen | [[+]] Reichweite nur rund 4 cm, das ist Absicht |\n| Haustier-Chip | [[+]] Nummer unter der Haut, ohne Batterie |\n| Buch in der Bibliothek, Kleidung | [[+]] Diebstahlschutz und Inventur |\n| Schikarte | [[+]] Drehkreuz erkennt die Karte in der Tasche |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-feldalltag-wo-zuord",
+     "po-feldalltag-alu-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bequem oder bedenklich?",
+    "text": "**Ein Geschäft will RFID-Etiketten in alle Kleidungsstücke einnähen.** Sammelt Argumente.\n\n| | |\n| für das Geschäft | [[+]] schnelle Kassa, genaue Lagerliste, weniger Diebstahl |\n| für die Kundschaft | [[+]] kürzeres Anstellen, Umtausch ohne Rechnung |\n| dagegen | [[+]] Etikett könnte nach dem Kauf weiter auslesbar sein, Datenschutz, Elektronik im Müll |\n\n[[Klick]]\n\nFormuliere eine Regel, mit der du einverstanden wärst."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Induktion | sich änderndes Magnet­feld erzeugt Spannung |\n> | Induktions­herd | Wirbel­ströme heizen den Topfboden |\n> | kabelloses Laden | zwei Spulen, kleiner Abstand |\n> | RFID, NFC | Chip bekommt Energie aus dem Feld des Lesegeräts |\n> | allen gemeinsam | Energie geht durch ein Feld, ohne Draht |\n\n**Rückblick:** B ist richtig. Warum brennt das Papier unter dem Topf nicht?\n\n[[Klick]]\n\nIm Papier fließt kein Strom, und kochendes Wasser hält den Topfboden nahe bei 100 °C. Papier brennt erst ab rund 230 °C."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-feldalltag-st-mc",
+     "po-feldalltag-st-ein"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-spulekond",
+  "m": 5,
+  "v": 1,
+  "titel": "Kondensator und Spule",
+  "beschr": "Zwei Bauteile, die Energie speichern: langsam sammeln und schnell abgeben, und warum eine Spule den Strom bremst. Etwa 45 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Blitz aus dem Handy",
+    "text": "**Ein Fotoblitz braucht für einen Augenblick viel mehr Leistung, als eine kleine Batterie liefern kann. Wie geht das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die Batterie strengt sich kurz stärker an. |\n| B | Ein Bauteil sammelt die Energie langsam und gibt sie schnell ab. |\n| C | Der Blitz holt sich Energie aus dem Licht im Raum. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Platten speichern",
+    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| | |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleichstrom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
+   },
+   {
+    "typ": "text",
+    "titel": "Laden und entladen",
+    "text": "**Die Lampe hängt mit dem Kondensator in einer Schleife. Leuchtet sie dauernd?**\n\n[[Animation pokond]]\n\n[[Klick]]\n\n| | Strom am Anfang | Strom am Ende | Spannung am Konden­sator |\n| laden | [[+]] groß | [[+]] null | [[+]] steigt bis 9 V |\n| entladen | [[+]] groß, andere Richtung | [[+]] null | [[+]] sinkt auf 0 V |\n\n[[Klick]]\n\nWas macht ein größerer Kondensator?\n\n[[Klick]]\n\nEr braucht länger, und die Lampe leuchtet länger.\n\n[[Klick]]\n\n**Achtung:** Große Kondensatoren bleiben auch nach dem Ausstecken geladen. Netzteile darum nie öffnen!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-spulekond-kond-luecke",
+     "po-spulekond-blitz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die träge Spule",
+    "text": "**Zwei gleiche Lampen werden gleichzeitig eingeschaltet. Vor einer sitzt eine Spule. Was siehst du?**\n\n[[Animation pospule]]\n\n[[Klick]]\n\n| | Lampe ohne Spule | Lampe mit Spule |\n| einschalten | [[+]] sofort hell | [[+]] wird langsam hell |\n| länger warten | [[+]] hell | [[+]] gleich hell |\n\n[[Klick]]\n\nWarum?\n\n[[Klick]]\n\nDer wachsende Strom baut ein Magnetfeld auf. Dieses sich ändernde Feld erzeugt in der Spule selbst eine Spannung, die bremst.\n\n[[Klick]]\n\n> Eine **Spule** wehrt sich gegen **Änderungen** des Stroms. Ihre Energie steckt im **Magnetfeld**. Ein Eisenkern verstärkt die Wirkung."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo stecken sie?",
+    "text": "**In jedem Gerät arbeiten beide.** Was ist ihre Aufgabe?\n\n| Gerät | Bauteil | Aufgabe |\n| Fotoblitz, Defibrillator | Konden­sator | [[+]] langsam sammeln, schnell abgeben |\n| Netzteil | Konden­sator | [[+]] Spannung glätten |\n| Touch­screen | Konden­sator | [[+]] der Finger verändert die Kapazität |\n| Radio | Spule und Konden­sator | [[+]] einen Sender herausfiltern |\n| Induktions­herd, Ladeschale | Spule | [[+]] Magnet­feld erzeugen |\n| Elektro­motor, Relais | Spule | [[+]] Magnetkraft |\n\n[[Klick]]\n\n**Mini-Experiment:** Versuch das Handy mit einem Stift aus Kunststoff zu bedienen, dann mit dem Finger, dann mit einer Weintraube. Erkläre!\n\n[[Klick]]\n\nFinger und Weintraube leiten und verändern das elektrische Feld am Schirm, Kunststoff kaum."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-spulekond-wer-ein",
+     "po-spulekond-defi-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleichstrom | sperrt auf Dauer | lässt ihn durch |\n> | Einschalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | Farad (F) | Henry (H) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-spulekond-st-mc",
+     "po-spulekond-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-diode",
+  "m": 5,
+  "v": 1,
+  "titel": "Diode und LED",
+  "beschr": "Einbahnstraße für den Strom: Schwellspannung, p- und n-Schicht, Vorwiderstand, Gleichrichter, und ob LEDs wirklich Strom sparen. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Falsch herum eingelegt",
+    "text": "**Legt man die Batterie falsch ein, leuchtet eine Glühlampe trotzdem. Eine LED-Taschenlampe nicht. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die LED braucht mehr Strom. |\n| B | Die LED lässt den Strom nur in eine Richtung durch. |\n| C | Die LED ist dann sofort kaputt. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Einbahnstraße",
+    "text": "**Ab welcher Spannung leuchtet die LED?** Dreh die Spannung langsam auf, dann dreh die Batterie um.\n\n[[Animation podiode]]\n\n[[Klick]]\n\n| | fließt Strom? |\n| Batterie falsch herum | [[+]] nein |\n| richtig herum, 1 V | [[+]] nein |\n| richtig herum, 3 V (rote LED) | [[+]] ja, sie leuchtet |\n\n[[Klick]]\n\n> Eine **Diode** lässt Strom nur in **einer** Richtung durch, und erst ab einer **Schwellspannung**. Im Schaltzeichen zeigt das Dreieck die erlaubte Richtung.\n\n[[Klick]]\n\n| Bauteil | Schwellspannung |\n| Silizium-Diode | rund 0,7 V |\n| rote LED | rund 1,8 V |\n| blaue, weiße LED | rund 3 V |"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum nur in eine Richtung?",
+    "text": "**Eine Diode besteht aus zwei Schichten Silizium.** In jede hat man ein paar fremde Atome eingebaut.\n\n[[Bild po-pn]]\n\n[[Klick]]\n\n| Schicht | hat |\n| n | [[+]] einige bewegliche Elektronen zu viel |\n| p | [[+]] einige Plätze ohne Elektron („Löcher“) |\n\n[[Klick]]\n\n| Batterie | an der Grenze |\n| Plus an p | [[+]] Elektronen und Löcher treffen sich, Strom fließt |\n| Plus an n | [[+]] beide werden weggezogen, die Grenze ist leer, kein Strom |\n\n[[Klick]]\n\n> In einer **LED** fallen die Elektronen an der Grenze in die Löcher und geben dabei **Licht** ab. Eine Solarzelle macht es umgekehrt: Licht hinein, Strom heraus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-diode-kette-mc",
+     "po-diode-farbe-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Nie ohne Widerstand",
+    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Bild po-led]]\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus Wechsel mach Gleich",
+    "text": "**Aus der Steckdose kommt Wechselspannung. Das Handy braucht Gleichspannung.** Wie hilft eine Diode?\n\n[[Bild po-gleich]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Ein Trafo verkleinert die Spannung. |\n| 2 | [[+]] Dioden lassen nur eine Richtung durch. |\n| 3 | [[+]] Ein Konden­sator füllt die Lücken: Die Spannung wird glatt. |\n\n[[Klick]]\n\n> Diese Schaltung heißt **Gleichrichter**. Sie steckt in jedem Ladegerät."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-diode-vor-tab",
+     "po-diode-teile-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Licht mit Folgen",
+    "text": "**Eine LED braucht rund 8 W für so viel Licht wie eine Glühlampe mit 60 W.**\n\n| | Glüh­lampe | LED |\n| Leistung | 60 W | 8 W |\n| in 1000 h | 60 kWh | [[+]] 8 kWh |\n| kostet bei 30 Cent je kWh | 18 € | [[+]] 2,40 € |\n\n[[Klick]]\n\n**Stellung nehmen:** Seit es sparsame LEDs gibt, werden viel mehr Gärten, Fassaden und Plätze beleuchtet als früher. Ist die LED trotzdem ein Gewinn für die Umwelt? Denk auch an Insekten und den Sternenhimmel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Diode | Strom nur in eine Richtung |\n> | Schwellspannung | Silizium 0,7 V, rote LED rund 1,8 V, blaue rund 3 V |\n> | LED | Diode, die Licht abgibt |\n> | Vorwiderstand | begrenzt den Strom |\n> | Gleichrichter | macht aus Wechselspannung Gleichspannung |\n\n**Rückblick:** B ist richtig. Warum ist C bei einer Taschenlampe fast immer falsch?\n\n[[Klick]]\n\nKleine Spannungen in Sperrrichtung hält die LED aus. Erst bei hohen Spannungen wird sie zerstört."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-diode-st-mc",
+     "po-diode-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-transistor",
+  "m": 5,
+  "v": 1,
+  "titel": "Der Transistor",
+  "beschr": "Ein Schalter ohne bewegliche Teile: Kleiner Strom steuert großen, ein Feuchtigkeitsmelder, und wie Schalter rechnen. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "100 Milliarden in der Hosentasche",
+    "text": "**Auf dem Chip eines Handys sitzen mehr Transistoren, als es Menschen auf der Erde gibt. Was macht ein Transistor?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Er speichert Strom wie eine kleine Batterie. |\n| B | Er ist ein Schalter ohne bewegliche Teile. |\n| C | Er misst die Temperatur. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Hahn für Strom",
+    "text": "**Mit einer kleinen Drehung am Wasserhahn steuerst du einen großen Wasserstrahl.** Der Transistor kann das mit Strom.\n\n[[Bild po-hahn]]\n\n[[Klick]]\n\n| Anschluss | Vergleich |\n| Kollektor C | [[+]] Zufluss |\n| Basis B | [[+]] Griff am Hahn |\n| Emitter E | [[+]] Abfluss |\n\n[[Klick]]\n\n> Ein **Transistor** hat drei Anschlüsse. Ein **kleiner** Strom an der **Basis** steuert einen **großen** Strom vom **Kollektor** zum **Emitter**."
+   },
+   {
+    "typ": "text",
+    "titel": "Klein steuert groß",
+    "text": "**Wie viel Basisstrom braucht die Lampe?** Dreh langsam auf und lies ab.\n\n[[Animation potrans]]\n\n[[Klick]]\n\n| Basis­strom | Strom durch die Lampe |\n| 0 mA | [[+]] 0 mA, aus |\n| 0,1 mA | [[+]] 10 mA |\n| 0,2 mA | [[+]] 20 mA |\n| 0,5 mA | [[+]] 50 mA, ganz hell |\n| 0,8 mA | [[+]] 50 mA, mehr geht nicht |\n\n[[Klick]]\n\nDer Lampenstrom ist hier **hundertmal** so groß wie der Basisstrom.\n\n~ I_C = 100 · I_B\n\n[[Klick]]\n\n> Der Transistor kann **verstärken** (Musik, Hörgerät) oder **schalten** (Computer: aus = 0, ein = 1). Die Energie kommt dabei immer von der Batterie, nie vom Transistor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-transistor-verst-tab",
+     "po-transistor-energie-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Pflanze meldet sich",
+    "text": "**Eine LED soll leuchten, solange die Erde feucht ist.** So eine Schaltung kann man in der Schule bauen.\n\n[[Bild po-feucht]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Zwei Nägel stecken in der Erde. |\n| 2 | [[+]] Ist sie feucht, fließt ein winziger Strom zur Basis. |\n| 3 | [[+]] Der Transis­tor schaltet ein, die LED leuchtet. |\n| 4 | [[+]] Ist die Erde trocken, fließt nichts, und die LED ist aus. |\n\n[[Klick]]\n\nWarum hängt man die LED nicht direkt an die Nägel?\n\n[[Klick]]\n\nDurch feuchte Erde fließt viel zu wenig Strom für die LED.\n\n**Erfinde selbst:** Was kann statt der Nägel vor der Basis sitzen?\n\n[[Klick]]\n\nZum Beispiel ein Lichtsensor (Dämmerungslicht), ein Temperatursensor (Frostwarner), ein Mikrofon (Klatschschalter)."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Schaltern",
+    "text": "**Wie kann ein Haufen Schalter rechnen?**\n\n[[Klick]]\n\nZwei Transistoren in Serie: Die Lampe leuchtet nur, wenn **beide** eingeschaltet sind. Das heißt **UND**.\n\n| A | B | A UND B | A ODER B |\n| 0 | 0 | [[+]] 0 | [[+]] 0 |\n| 1 | 0 | [[+]] 0 | [[+]] 1 |\n| 0 | 1 | [[+]] 0 | [[+]] 1 |\n| 1 | 1 | [[+]] 1 | [[+]] 1 |\n\n[[Klick]]\n\nWie schaltet man für ODER?\n\n[[Klick]]\n\nZwei Transistoren parallel: Einer genügt.\n\n[[Klick]]\n\nAus UND, ODER und NICHT kann man alles bauen: addieren, vergleichen, speichern, Bilder anzeigen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-transistor-logik-ein",
+     "po-transistor-feucht-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Immer kleiner",
+    "text": "**Wie viele Transistoren passen auf einen Chip?**\n\n[[Bild po-moore]]\n\n| Jahr | Transistoren auf einem Chip |\n| 1971 | 2300 |\n| 1989 | [[+]] rund 1 Million |\n| 2006 | [[+]] rund 300 Millionen |\n| heute | [[+]] zig Milliarden, die größten über 100 Milliarden |\n\nDie Zahl hat sich rund 50 Jahre lang ungefähr **alle zwei Jahre verdoppelt** („Mooresches Gesetz“). Ist das ein Naturgesetz?\n\n[[Klick]]\n\nNein, eine Beobachtung und ein Ziel der Industrie. Kleiner als ein paar Atome geht es nicht.\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Handy enthält seltene Metalle und wird im Schnitt nur wenige Jahre benutzt. Sollen Hersteller verpflichtet werden, Geräte reparierbar zu bauen? Nenn zwei Argumente."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Transis­tor | kleiner Strom an der Basis steuert großen Strom |\n> | Anschlüsse | Basis, Kollektor, Emitter |\n> | verstärken | Mikrofon, Hörgerät, Radio |\n> | schalten | 0 und 1 im Computer |\n> | UND | zwei Transistoren in Serie |\n> | ODER | zwei Transistoren parallel |\n\n**Rückblick:** B ist richtig. Was ist der Vorteil gegenüber einem Schalter mit Kontakten?\n\n[[Klick]]\n\nMilliardenfach kleiner, Milliarden Schaltvorgänge in der Sekunde, kein Verschleiß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-transistor-st-luecke",
+     "po-transistor-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-mini",
+  "m": 5,
+  "v": 1,
+  "titel": "Sensoren und Mini-Computer",
+  "beschr": "Messen, entscheiden, handeln: ein Glashaus regeln, ein eigenes Gerät planen und überlegen, was automatisch gehen soll. Etwa 50 Minuten.",
+  "thema": "Elektronik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wer gießt die Tomaten?",
+    "text": "**In den Ferien ist niemand zu Hause. Wie könnte ein Gerät die Tomaten nur dann gießen, wenn sie es brauchen?** Was muss es können?\n\n| | |\n| A | Es muss nur pünktlich einschalten. |\n| B | Es muss etwas messen, entscheiden und handeln. |\n| C | Es muss ein Roboter mit Armen sein. |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Messen, entscheiden, handeln",
+    "text": "**Jedes automatische Gerät hat drei Teile.**\n\n[[Bild po-eva]]\n\n[[Klick]]\n\n| | heißt | bei den Tomaten |\n| Eingabe | Sensor | [[+]] Feuchtig­keits­sensor |\n| Verarbeitung | Mikro­controller | [[+]] vergleicht mit einem Grenzwert |\n| Ausgabe | Aktor | [[+]] kleine Pumpe |\n\n[[Klick]]\n\n> **EVA:** **E**ingabe, **V**erarbeitung, **A**usgabe. Ein **Mikrocontroller** ist ein winziger Computer auf einem Chip, zum Beispiel auf dem micro:bit oder am Arduino.\n\n[[Klick]]\n\nSo sieht das Programm in Worten aus:\n\n| Zeile | |\n| 1 | wiederhole immer: |\n| 2 | [[+]] miss die Feuchtigkeit |\n| 3 | [[+]] wenn sie kleiner als 30 % ist: Pumpe 5 Sekunden ein |\n| 4 | [[+]] warte 10 Minuten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Das nervöse Fenster",
+    "text": "**Ein Glashaus soll sein Fenster selbst öffnen, wenn es zu warm wird.** Stell die Regel ein und lass einen Tag laufen.\n\n[[Animation posens]]\n\n[[Klick]]\n\n| Abstand zwischen Ein und Aus | Der Motor schaltet … |\n| 0 °C | [[+]] ständig, er geht bald kaputt |\n| 3 °C | [[+]] viel seltener |\n| 6 °C | [[+]] noch seltener, aber die Temperatur schwankt stark |\n\n[[Klick]]\n\n> Gute Regelungen schalten bei **einem** Wert ein und bei einem **anderen** wieder aus. Den Abstand nennt man **Hysterese**. So arbeitet auch der Kühlschrank."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-mini-eva-ein",
+     "po-mini-regel-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Messwert zur Zahl",
+    "text": "**Der Sensor liefert eine Spannung zwischen 0 V und 3 V. Der Mikrocontroller kennt nur Zahlen von 0 bis 1000.** Was heißt 400?\n\n[[Klick]]\n\n~ U = [[400 | 1000]] · 3 V [[+]] = 1,2 V\n\n[[Klick]]\n\nWoher weiß das Programm, ob das trocken oder nass ist?\n\n[[Klick]]\n\nMan muss **kalibrieren**: in trockener und in nasser Erde messen und die Werte aufschreiben.\n\n| | Zahl |\n| ganz trocken | 200 |\n| ganz nass | 800 |\n| Grenze „gießen“ bei halb feucht | [[+]] 500 |\n\n[[Klick]]\n\nVereinfachung: Echte Mikrocontroller zählen meist bis 1023 oder 4095.\n\n[[Klick]]\n\nDas sind 2 hoch 10 und 2 hoch 12, jeweils minus 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Euer Funktionsmodell",
+    "text": "**Plant ein eigenes Gerät.** Ihr braucht kein fertiges Gerät, ein guter Plan genügt.\n\nIdeen: Lüftungs-Ampel für das Klassenzimmer (CO₂), Fahrrad-Alarm, Vogelfutter-Zähler, Trinkerinnerung, Dämmerungslicht.\n\n| Schritt | Frage |\n| 1 | Welches Problem löst das Gerät, und für wen? |\n| 2 | Welcher Sensor, welcher Aktor? |\n| 3 | Programm in Worten: „wenn …, dann …, sonst …“ |\n| 4 | Skizze der Schaltung |\n| 5 | Wie testet ihr, ob es funktioniert? |\n| 6 | Was kann schiefgehen? |\n\n[[Klick]]\n\n**Beispiel Lüftungs-Ampel:**\n\n| wenn CO₂ … | dann |\n| unter 1000 ppm | [[+]] grün |\n| 1000 bis 1400 ppm | [[+]] gelb |\n| über 1400 ppm | [[+]] rot, Fenster auf |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-mini-zahl-tab",
+     "po-mini-fehler-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Alles automatisch?",
+    "text": "**In vielen Jugendzimmern sitzen heute mehr Mikrocontroller als 1970 in ganz Österreich Computer standen.** Ist das gut?\n\n| | dafür | dagegen |\n| Auto bremst von selbst | [[+]] weniger Unfälle | [[+]] Fehlalarme, man verlässt sich darauf |\n| Kassa ohne Personal | [[+]] schnell | [[+]] Arbeitsplätze, Hilfe fehlt |\n| Uhr misst Puls und Schlaf | [[+]] früh Krankheiten erkennen | [[+]] Wer bekommt die Daten? |\n| Kühl­schrank mit Internet | [[+]] Einkaufsliste | [[+]] Strom, nach wenigen Jahren keine Updates |\n\n[[Klick]]\n\n**Debatte:** Wählt ein Beispiel. Eine Gruppe ist dafür, eine dagegen. Am Ende formuliert ihr gemeinsam eine Bedingung, unter der beide zustimmen können."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | EVA | Eingabe, Verarbeitung, Ausgabe |\n> | Sensor | macht aus Licht, Wärme, Feuchtigkeit eine Spannung |\n> | Aktor | Motor, Lampe, Lautsprecher, Pumpe |\n> | Mikro­controller | winziger Computer, führt wenn-dann-Regeln aus |\n> | Hysterese | Abstand zwischen Ein und Aus |\n> | kalibrieren | Messwerte mit bekannten Fällen vergleichen |\n\n**Rückblick:** B ist richtig. Ein Schalter mit Zeituhr (A) gießt auch, wenn es gerade geregnet hat."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-mini-st-zuord",
+     "po-mini-st-mc"
     ]
    }
   ]
