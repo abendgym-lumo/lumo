@@ -235,7 +235,7 @@ T('Vom Fotoeffekt zur Solarzelle', """**Was macht das Balkonkraftwerk mit den Ph
 
 ~ λ_max = [[1240 | 1,1]] [[+]] = 1100 nm
 
-Längeres Infrarot geht ungenutzt durch. Bei kürzeren Wellen wird der Überschuss zu Wärme. Darum schafft eine Solarzelle nur rund 20 %.
+Längeres Infrarot geht ungenutzt durch. Bei kürzeren Wellen erwärmt der Überschuss nur die Zelle. Darum schafft eine Solarzelle nur rund 20 %.
 
 [[Klick]]
 

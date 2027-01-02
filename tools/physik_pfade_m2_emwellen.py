@@ -116,7 +116,7 @@ T('Was Strahlung im Körper macht', """**Drei Stufen der Wirkung.** Wo auf der S
 [[Klick]]
 
 | Wirkung | was passiert | Strahlung |
-| Wärme | Moleküle wackeln stärker | [[+]] Radio, Mikrowellen, Infrarot |
+| Erwärmung | Moleküle wackeln stärker | [[+]] Radio, Mikrowellen, Infrarot |
 | photochemisch | Moleküle verändern sich: Sehen, Photosynthese, Sonnenbrand | [[+]] Licht, UV-A, UV-B |
 | ionisierend | Elektronen fliegen heraus, Krebsrisiko | [[+]] hartes UV, Röntgen, Gamma |
 
@@ -172,7 +172,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph2-ew-st-quecksilber-tab', 'ph2-ew-st-luecke', 'ph2-ew-st-stellung-mc'])
 
 PF('spektrum', 'Elektromagnetische Wellen und das Spektrum',
-   'Licht braucht kein Medium: Maxwell in Worten, c = λ·f, eine Reise durch das Spektrum über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G.',
+   'Licht braucht kein Medium: Maxwell in Worten, c = λ·f, eine Reise durch das Spektrum über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Erwärmung, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G.',
    'Elektromagnetische Wellen')
 PK('spektrum', 'Elektromagnetische Wellen und das Spektrum', ['ph2-ew-wellen-tab', 'em-radio', 'em-spektrum', 'ph2-pk-ew-frequenz', 'ph2-ew-photon', 'ph2-pk-ew-photon-tab', 'em-uv', 'ph2-pk-ew-zuord', 'ph2-ew-helium-mc', 'ph2-pk-ew-luecke', 'ph2-pk-ew-stellung-mc'], 'Elektromagnetische Wellen')
 
@@ -346,7 +346,7 @@ So viel wie eine alte Glühbirne. Darum friert man ohne Kleidung schon bei 20 °
 
 | Körper | λ_max | sichtbar? |
 | Tisch, 300 K | [[+]] rund 10 µm | [[+]] nein, nur Infrarot |
-| Glühfaden, 2800 K | [[+]] rund 1000 nm | [[+]] wenig, fast alles Wärme |
+| Glühfaden, 2800 K | [[+]] rund 1000 nm | [[+]] wenig, fast alles Infrarot |
 | Sonne, 5800 K | [[+]] 500 nm | [[+]] ja, Maximum im Sichtbaren |
 | Rigel, 12 000 K | [[+]] 240 nm | [[+]] ja, bläulich, viel UV |""")
 

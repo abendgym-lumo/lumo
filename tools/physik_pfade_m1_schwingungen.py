@@ -301,7 +301,7 @@ T('Dämpfung', """**Niemand schubst mehr. Was passiert mit der Schaukel?**
 | | mit der Zeit |
 | Amplitude | [[+]] wird kleiner |
 | Schwingungsdauer | [[+]] bleibt gleich |
-| Energie | [[+]] wird durch Reibung zu Wärme |
+| Energie | [[+]] wird durch Reibung zu innerer Energie |
 
 [[Klick]]
 

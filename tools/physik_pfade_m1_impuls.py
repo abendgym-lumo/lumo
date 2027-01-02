@@ -103,7 +103,7 @@ Bewegungsenergie (mehr dazu im Lernpfad über die Energie):
 | prallen ab | [[+]] [[200 · 1² | 2]] = 100 J | [[+]] [[100 · 4² | 2]] = 800 J | [[+]] **900 J** |
 | verhaken sich | [[+]] [[200 · 2² | 2]] = 400 J | [[+]] [[100 · 2² | 2]] = 200 J | [[+]] **600 J** |
 
-Beim Verhaken fehlen 300 J. Sie sind **Wärme** geworden und haben die Stoßstangen verformt.
+Beim Verhaken fehlen 300 J. Sie sind **innere Energie** geworden: Die Stoßstangen bleiben verbogen und sind ein wenig wärmer.
 
 [[Klick]]
 
@@ -187,7 +187,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Impulserhaltung | Gesamtimpuls vorher = nachher (ohne Kraft von außen) |
 > | Rückstoß | aus der Ruhe: gleich große Impulse in Gegenrichtung |
 > | elastischer Stoß | Bewegungsenergie bleibt gleich; gleich schwere Körper tauschen die Geschwindigkeit |
-> | unelastischer Stoß | ein Teil der Bewegungsenergie wird Wärme; bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |
+> | unelastischer Stoß | ein Teil der Bewegungsenergie wird innere Energie (bleibende Verformung, Erwärmung); bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |
 > | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautschzone) |
 
 **Rückblick:** Auf wen hast du beim Bodycheck getippt? Erkläre in einem Satz, warum die Masse allein nicht reicht.

@@ -476,7 +476,7 @@ T('Warum 380 000 Volt?', """**Vom Kraftwerk in die Steckdose:** Wozu hat die Fre
 
 [[Klick]]
 
-Die Leitung hat einen Widerstand und wird warm. Diese Wärme ist verloren:
+Die Leitung hat einen Widerstand und wird warm. Diese Leistung ist verloren:
 
 ~ P_V = R · I²
 

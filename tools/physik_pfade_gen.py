@@ -318,7 +318,7 @@ Aus der **Kernspaltung**. Entdeckt wurde sie 1938 in Berlin: Otto Hahn und Fritz
 > **Kernspaltung:** n + U-235 → Ba-141 + Kr-92 + 3 n + Energie
 > Es entstehen zwei mittelschwere Bruchstücke und 2 bis 3 neue Neutronen.
 > Nukleonen und Protonen bleiben erhalten: 1 + 235 = 141 + 92 + 3 und 92 = 56 + 36.
-> Pro Spaltung werden rund **200 MeV** frei, vor allem als Bewegungsenergie der Bruchstücke, also als **Wärme**.""")
+> Pro Spaltung werden rund **200 MeV** frei, vor allem als Bewegungsenergie der Bruchstücke. Sie werden im Brennstoff abgebremst, er wird dadurch **heiß**.""")
 
 T('Die Kettenreaktion', """[[Animation kette]]
 
@@ -360,7 +360,7 @@ T('Wie funktioniert ein Kernkraftwerk?', """[[Animation reaktor]]
 
 [[Klick]]
 
-Die Kernspaltung erzeugt Wärme. Mit der Wärme macht man Dampf, der Dampf treibt eine Turbine, und die Turbine dreht einen Generator. Nur die Wärmequelle ist anders als in einem Kohlekraftwerk.
+Die Kernspaltung macht den Brennstoff heiß. Mit der Wärme macht man Dampf, der Dampf treibt eine Turbine, und die Turbine dreht einen Generator. Nur die Wärmequelle ist anders als in einem Kohlekraftwerk.
 
 **Probier es aus:** Fahr die Steuerstäbe weiter ein und wieder aus. Drück dann auf „Notabschaltung“.
 
@@ -726,7 +726,7 @@ v = [
  {'id': 'v-ph2-bindung', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',
   'schritte': bindung},
- {'id': 'v-ph2-spaltung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',
+ {'id': 'v-ph2-spaltung', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Wärme und Energie genauer formuliert. Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',
   'beschr': 'Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.',
   'schritte': spaltung},
  {'id': 'v-ph2-fusion', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernfusion',
