@@ -262,29 +262,36 @@ Sie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder
 > | h | Höhe | [h] = 1 m |
 
 **Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten.""")
-T('Ein Riegel für den Pöstlingberg', """**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!
+T('Mit dem E-Bike auf den Pöstlingberg', """**Lea fährt mit dem E-Bike vom Linzer Hauptplatz auf den Pöstlingberg, rund 270 m hinauf. Wie viel vom vollen Akku (500 Wh) kostet das, wenn nur der Motor arbeitet?** Schätz zuerst!
 
 [[Klick]]
 
-~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J
-~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal
+~ m = 80 kg (Lea und Rad)
+~ h = 270 m
+~ E = m · g · h [[+]] ≈ 80 · 10 · 270 J [[+]] = 216 000 J
 
 [[Klick]]
 
-Muskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird innere Energie. Dir wird heiß, du schwitzt.
+1 Wh sind 3600 J.
 
-~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal
-
-[[Klick]]
-
-Das ist gut **ein Riegel**. [[+]] Dazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.
+~ E = [[216 000 | 3600]] Wh [[+]] = 60 Wh
 
 [[Klick]]
 
-Als Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig.""")
+Motor und Akku werden dabei warm. Nur rund drei Viertel der Energie aus dem Akku heben Lea und das Rad.
+
+~ E = [[60 Wh | 0,75]] [[+]] = 80 Wh
+
+[[Klick]]
+
+Das ist rund **ein Sechstel** des Akkus. [[+]] Dazu kommt noch ein wenig für das Rollen und die Luft.
+
+[[Klick]]
+
+Was kostet der Strom dafür? 80 Wh sind 0,08 kWh. [[+]] Bei 30 Cent je Kilowattstunde sind das nicht einmal 3 Cent.""")
 A('Übung 2', [
  tab('hoch', 'Wie viel Lageenergie?', 'Rechne mit g ≈ 10 N/kg.', [['', 'm in kg', 'h in m', 'E in J'], ['Buch ins Regal', '1', '2', '?20'], ['Wasserkiste in den 2. Stock', '15', '6', '?900'], ['Tom auf den 3-m-Turm', '70', '3', '?2100']], 'E = m · g · h', '1 · 10 · 2 = 20 J; 15 · 10 · 6 = 900 J; 70 · 10 · 3 = 2100 J.'),
- mc('halten', 'Nur halten', 'Jonas hält eine volle Einkaufstasche fünf Minuten lang ruhig in der Hand. Was stimmt?', ['An der Tasche verrichtet er keine Arbeit, seine Muskeln brauchen trotzdem Energie.', 'Er verrichtet viel Arbeit an der Tasche.', 'Seine Muskeln brauchen keine Energie.', 'Die Tasche bekommt immer mehr Lageenergie.'], ['Ohne Weg keine Arbeit.', 'Er wird müde und warm: Die Muskelfasern ziehen sich dauernd neu zusammen.', 'Sie bleibt gleich hoch.'], 'W = F · s. Wie groß ist s?', 'Ein Haken an der Wand könnte die Tasche ohne jede Energie halten. Der Muskel nicht, er wandelt chemische Energie in Wärme um.'),
+ mc('halten', 'Nur halten', 'Jonas hält eine volle Einkaufstasche fünf Minuten lang ruhig in der Hand. Was stimmt?', ['An der Tasche verrichtet er keine Arbeit, seine Muskeln brauchen trotzdem Energie.', 'Er verrichtet viel Arbeit an der Tasche.', 'Seine Muskeln brauchen keine Energie.', 'Die Tasche bekommt immer mehr Lageenergie.'], ['Ohne Weg keine Arbeit.', 'Er wird müde und warm: Die Muskelfasern ziehen sich dauernd neu zusammen.', 'Sie bleibt gleich hoch.'], 'W = F · s. Wie groß ist s?', 'Ein Haken an der Wand könnte die Tasche ohne jede Energie halten. Der Muskel nicht, er wandelt chemische Energie in innere Energie um.'),
 ])
 T('Zwei Wege zur Energie', """**Energie kann man auf zwei Arten einführen.** Was passt besser zu welchem Beispiel?
 
@@ -315,13 +322,13 @@ A('Selbsttest', [
  lue('st', 'Arbeit', 'Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Schall|Strom}} im Körper.', 'Reibung weglassen.', 'Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.'),
  tab('st', 'Kran', 'Ein Kran hebt 500 kg Ziegel 20 m hoch.', [['', 'Ergebnis'], ['Gewichtskraft in N', '?5000'], ['Arbeit in J', '?100000']], 'F_G = m · g, dann W = F · s.', '500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.'),
 ])
-PF('Kraft und Arbeit', 'Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet.')
+PF('Kraft und Arbeit', 'Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viel vom Akku der Pöstlingberg kostet.')
 PK([
  re('pk-kiste', 'Kiste schieben', 'Um eine Kiste zu schieben, braucht man {f} N. Wie viel Arbeit ist das auf 4 m?', {'f': [50, 100, 200]}, 'f*4', 'J', 'W = F · s', '{f} N · 4 m = {=ERG} J.', [['f/4', 'Kraft mal Weg, nicht durch Weg.']]),
  tab('pk-rampe', 'Immer 600 J', 'Ein Fass soll auf einen Anhänger, dafür sind 600 J nötig (ohne Reibung).', [['Rampe in m', 'Kraft in N'], ['1', '600'], ['2', '?300'], ['3', '?200'], ['?6', '100']], 'Kraft mal Weg ist immer 600.', '600 : 2 = 300 N; 600 : 3 = 200 N; 600 : 100 = 6 m.'),
  ein('pk-weg', 'Arbeit oder keine Arbeit?', 'Wird physikalische Arbeit verrichtet?', ['Arbeit', 'keine Arbeit'], [['Koffer in das Gepäcksnetz heben', 'Arbeit'], ['Hantel ruhig über dem Kopf halten', 'keine Arbeit'], ['Schlitten einen Hang hinaufziehen', 'Arbeit'], ['an einem festgewachsenen Baum ziehen', 'keine Arbeit'], ['Bogen spannen', 'Arbeit']], 'Gibt es einen Weg in Richtung der Kraft?', 'Ohne Weg keine Arbeit: Hantel halten, am Baum ziehen.'),
  mc('pk-flasche', 'Der Flaschenzug', 'Mit einem Flaschenzug braucht man nur ein Viertel der Kraft. Was ist der Preis dafür?', ['Man muss viermal so viel Seil ziehen.', 'Die Last wird viermal so schwer.', 'Man braucht viermal so viel Energie.', 'Es gibt keinen Preis.'], ['Die Last ändert sich nicht.', 'Ohne Reibung bleibt die Arbeit gleich.', 'Energie bekommt man nie geschenkt.'], 'Kraft mal Weg bleibt gleich.', 'Ein Viertel der Kraft, vierfacher Weg: gleiche Arbeit.'),
- tab('pk-stiege', 'Stiegen statt Lift', 'Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.', [['', 'Ergebnis'], ['Lageenergie je Tag in J', '?10000'], ['in 42 Tagen in J', '?420000'], ['das sind in kcal (1 kcal = 4200 J)', '?100']], 'm · g · h, dann mal 42.', '50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.'),
+ tab('pk-turm', 'Der Wasserturm', 'Eine Pumpe hebt 1000 Liter Wasser (1000 kg) 36 m hoch in einen Wasserturm. Rechne mit g ≈ 10 N/kg.', [['', 'Ergebnis'], ['Gewichtskraft in N', '?10000'], ['Lageenergie in J', '?360000'], ['Lageenergie in kWh (1 kWh = 3 600 000 J)', '?0,1']], 'F_G = m · g, dann mal 36 m.', '1000 · 10 = 10 000 N; 10 000 · 36 = 360 000 J; das ist ein Zehntel von 3 600 000 J, also 0,1 kWh.', gen=[1, 1, .001]),
  mc('pk-joule', 'Joules Rührrad', 'Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?', ['Die Lageenergie des Gewichts wird durch Reibung zu innerer Energie des Wassers.', 'Das Gewicht ist heiß.', 'Die Luft im Raum heizt.', 'Wasser erwärmt sich von selbst.'], ['Es hat Zimmertemperatur.', 'Joule hat das Gefäß gut isoliert.', 'Ohne Energie wird nichts wärmer.'], 'Energieerhaltung.', 'Joule zeigte: Arbeit erwärmt das Wasser genauso wie eine Flamme. Darum trägt die Einheit der Energie seinen Namen.'),
 ])
 

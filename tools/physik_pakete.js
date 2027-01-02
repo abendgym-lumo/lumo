@@ -2016,7 +2016,7 @@
    "po-kraftarbeit-pk-rampe-tab",
    "po-kraftarbeit-pk-weg-ein",
    "po-kraftarbeit-pk-flasche-mc",
-   "po-kraftarbeit-pk-stiege-tab",
+   "po-kraftarbeit-pk-turm-tab",
    "po-kraftarbeit-pk-joule-mc"
   ]
  },

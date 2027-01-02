@@ -9390,7 +9390,7 @@
   "m": 5,
   "v": 1,
   "titel": "Kraft und Arbeit",
-  "beschr": "Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet. Etwa 50 Minuten.",
+  "beschr": "Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viel vom Akku der Pöstlingberg kostet. Etwa 50 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
@@ -9423,8 +9423,8 @@
    },
    {
     "typ": "text",
-    "titel": "Ein Riegel für den Pöstlingberg",
-    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird innere Energie. Dir wird heiß, du schwitzt.\n\n~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
+    "titel": "Mit dem E-Bike auf den Pöstlingberg",
+    "text": "**Lea fährt mit dem E-Bike vom Linzer Hauptplatz auf den Pöstlingberg, rund 270 m hinauf. Wie viel vom vollen Akku (500 Wh) kostet das, wenn nur der Motor arbeitet?** Schätz zuerst!\n\n[[Klick]]\n\n~ m = 80 kg (Lea und Rad)\n~ h = 270 m\n~ E = m · g · h [[+]] ≈ 80 · 10 · 270 J [[+]] = 216 000 J\n\n[[Klick]]\n\n1 Wh sind 3600 J.\n\n~ E = [[216 000 | 3600]] Wh [[+]] = 60 Wh\n\n[[Klick]]\n\nMotor und Akku werden dabei warm. Nur rund drei Viertel der Energie aus dem Akku heben Lea und das Rad.\n\n~ E = [[60 Wh | 0,75]] [[+]] = 80 Wh\n\n[[Klick]]\n\nDas ist rund **ein Sechstel** des Akkus.\n\n[[Klick]]\n\nDazu kommt noch ein wenig für das Rollen und die Luft.\n\n[[Klick]]\n\nWas kostet der Strom dafür? 80 Wh sind 0,08 kWh.\n\n[[Klick]]\n\nBei 30 Cent je Kilowattstunde sind das nicht einmal 3 Cent."
    },
    {
     "typ": "aufgaben",
