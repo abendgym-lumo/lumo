@@ -87,6 +87,15 @@ Aus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:
 
 [[Klick]]
 
+> ~ I = [[P | U]]
+> | Zeichen | Bedeutung | Einheit |
+> | I | Stromstärke | [I] = 1 A |
+> | P | Leistung | [P] = 1 W |
+> | U | Spannung | [U] = 1 V |
+> **In Worten:** Bei gleicher Spannung gilt: Je größer die Leistung, desto größer der Strom.
+
+[[Klick]]
+
 Wie viele solche Geräte verträgt eine Leitung mit 16 A? [[+]] Nur eines. Zwei würden 20 A brauchen, und der Schalter löst aus.""")
 T('Was kostet das?', """**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**
 
@@ -105,6 +114,7 @@ Bei 30 Cent je kWh sind das 30 Cent.
 > | E | elektrische Energie | [E] = 1 kWh |
 > | P | Leistung | [P] = 1 kW |
 > | t | Zeit | [t] = 1 h |
+> **In Worten:** Ein Gerät braucht umso mehr Energie, je größer seine Leistung ist und je länger es läuft.
 
 [[Klick]]
 
@@ -135,7 +145,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | gefährlich | ab rund 30 mA durch den Körper |
 > | FI | vergleicht hin und zurück, schützt Menschen |
 > | Leitungsschutzschalter | schützt Leitungen vor zu viel Strom |
-> | Energie | E = P · t, in kWh |
+> | Energie | E = P · t: Leistung mal Zeit, in kWh |
 
 **Rückblick:** C ist richtig. Die Bügel sind der Schutzleiter. Manche Geräte haben keinen dritten Kontakt. Wie sind sie geschützt? [[+]] Sie haben ein Gehäuse aus Kunststoff, das doppelt isoliert (Zeichen: zwei Quadrate ineinander).""")
 A('Selbsttest', [
@@ -146,7 +156,7 @@ PF('Strom im Haushalt und Sicherheit', 'Was in der Steckdose steckt, wie viel St
 PK([
  re('pk-strom', 'Strom eines Geräts', 'Ein Gerät mit {p} W hängt an 230 V. Wie groß ist der Strom?', {'p': [460, 1150, 2300]}, 'p/230', 'A', 'I = P : U.', '{p} W : 230 V = {=ERG} A.', [['p*230', 'Dividieren, nicht multiplizieren.'], ['230/p', 'Leistung durch Spannung, nicht umgekehrt.']]),
  mc('pk-reihe', 'Alles in Serie?', 'Was wäre, wenn im Haus alle Geräte in Serie geschaltet wären?', ['Schaltet man ein Gerät aus, gehen alle aus.', 'Jedes Gerät hätte 230 V.', 'Man bräuchte keine Sicherung.', 'Der Strom wäre gratis.'], ['In Serie teilt sich die Spannung auf.', 'Ein Kurzschluss wäre weiterhin möglich.', 'Bezahlt wird die Energie.'], 'Denk an eine alte Lichterkette.', 'In Serie gibt es nur einen Weg. Ist er unterbrochen, fließt nirgends mehr Strom.'),
- lue('pk-fi', 'So arbeitet der FI', 'Der FI vergleicht den Strom im Außenleiter mit dem im {{Neutralleiter|Schutzleiter|Gartenschlauch}}. Sind beide {{gleich groß|verschieden|null}}, ist alles in Ordnung. Fehlen mehr als 30 {{mA|A|V}}, schaltet er ab.', 'Hin und zurück.', 'Neutralleiter; gleich groß; mA.'),
+ lue('pk-fi', 'So arbeitet der FI', 'Der FI vergleicht den Strom im Außenleiter mit dem im {{Neutralleiter|Schutzleiter|Gartenschlauch}}. Sind beide {{gleich groß|verschieden}}, ist alles in Ordnung. Fehlen mehr als 30 {{mA|A|V}}, schaltet er ab.', 'Hin und zurück.', 'Neutralleiter; gleich groß; mA.'),
  tab('pk-kwh', 'Ein Abend zu Hause', 'Ergänze die Energie.', [['Gerät', 'Leistung', 'Zeit', 'Energie in kWh'], ['Backofen', '2 kW', '1 h', '?2'], ['Fernseher', '100 W', '3 h', '?0,3'], ['Ladegerät', '20 W', '2 h', '?0,04']], 'Zuerst in kW umrechnen.', '2 · 1 = 2 kWh; 0,1 · 3 = 0,3 kWh; 0,02 · 2 = 0,04 kWh. Heizen kostet am meisten.', gen=[.01, .005, .001]),
  mc('pk-gummi', 'Gummistiefel', 'Eine Elektrikerin trägt Schuhe mit dicker Gummisohle. Warum?', ['Der Widerstand zur Erde wird sehr groß, der Strom durch den Körper winzig.', 'Gummi erhöht die Spannung.', 'Damit der Strom schneller abfließt.', 'Damit sie sich elektrisch auflädt.'], ['Die Spannung im Netz bleibt 230 V.', 'Er soll gerade nicht durch den Körper fließen.', 'Aufladung ist hier eher unerwünscht.'], 'I = U : R.', 'Großes R, kleines I. Trotzdem gilt: zuerst abschalten, prüfen, dann arbeiten.'),
  mc('pk-laden', 'Warum 5 V?', 'Handys werden über USB mit 5 V bis rund 20 V geladen. Warum ist das sicherer als 230 V?', ['Bei kleiner Spannung fließt durch den Körper nur ein winziger Strom.', 'Weil USB keinen Strom führt.', 'Weil 5 V keine Spannung ist.', 'Weil das Kabel dünn ist.'], ['Zum Laden fließen sogar mehrere Ampere, aber nicht durch dich.', 'Doch, aber eine kleine.', 'Dünne Kabel sind nicht von selbst sicher.'], 'Rechne 5 V : 5000 Ω.', '5 V : 5000 Ω = 1 mA. Das Netzteil trennt das Handy vom 230-V-Netz. Billige Netzteile ohne Prüfzeichen können hier versagen.'),
@@ -193,7 +203,7 @@ T('Der Induktionsherd', """**Warum funktioniert nicht jeder Topf?** Probiere dre
 
 Wie findest du heraus, ob dein Topf geeignet ist? [[+]] Mit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf.""")
 A('Übung 1', [
- lue('herd', 'Vom Strom zum heißen Topf', 'In der Spule fließt {{Wechselstrom|Gleichstrom|kein Strom}}. Er erzeugt ein {{sich änderndes|gleichbleibendes|elektrisches}} Magnetfeld. Im Topfboden entstehen dadurch {{Wirbelströme|Funken|Schallwellen}}, und der Boden wird {{heiß|kalt|durchsichtig}}.', 'Nur ein sich änderndes Feld erzeugt Spannung.', 'Wechselstrom, sich änderndes Magnetfeld, Wirbelströme, heiß.'),
+ lue('herd', 'Vom Strom zum heißen Topf', 'In der Spule fließt {{Wechselstrom|Gleichstrom|kein Strom}}. Er erzeugt ein {{sich änderndes|gleichbleibendes|elektrisches}} Magnetfeld. Im Topfboden entstehen dadurch {{Wirbelströme|Lichtblitze|Röntgenstrahlen}}, und der Boden wird {{heiß|kalt|durchsichtig}}.', 'Nur ein sich änderndes Feld erzeugt Spannung.', 'Wechselstrom, sich änderndes Magnetfeld, Wirbelströme, heiß.'),
  mc('platte', 'Trotzdem warm', 'Nach dem Kochen ist die Glasplatte des Induktionsherds doch heiß. Warum?', ['Der heiße Topf hat sie erwärmt.', 'Im Glas fließen Wirbelströme.', 'Die Spule glüht.', 'Das Glas speichert das Magnetfeld.'], ['Glas ist ein Isolator.', 'Die Spule wird gekühlt und glüht nicht.', 'Nach dem Ausschalten ist das Feld sofort weg.'], 'In welche Richtung fließt Wärme?', 'Wärme geht vom heißen Topf ins Glas. Darum gibt es auch hier eine Restwärme-Anzeige.'),
 ])
 T('Laden ohne Kabel', """**Handy auf die Ladeschale, und es lädt. Worauf muss man achten?** Verändere Abstand und Lage.
@@ -265,7 +275,7 @@ PK([
  mc('pk-magnet', 'Test im Geschäft', 'Wie prüfst du im Geschäft am schnellsten, ob ein Topf für Induktion geeignet ist?', ['Ich halte einen kleinen Magneten an den Boden.', 'Ich schaue, ob er glänzt.', 'Ich klopfe darauf.', 'Ich wiege ihn.'], ['Auch Aluminium glänzt.', 'Der Klang verrät das nicht zuverlässig.', 'Das Gewicht sagt nichts über Magnetismus.'], 'Eisen ist magnetisch.', 'Hält der Magnet, ist genug Eisen im Boden.'),
  tab('pk-kochen', 'Ein Liter Wasser', 'Zum Kochen braucht 1 Liter Wasser rund 0,1 kWh im Wasser. Ergänze, was der Herd aufnimmt.', [['Herd', 'Wirkungsgrad', 'braucht in kWh'], ['Gasherd', '40 %', '?0,25'], ['Induktionsherd', '80 %', '?0,125']], '0,1 : 0,4 und 0,1 : 0,8.', '0,25 kWh und 0,125 kWh. Induktion braucht hier nur halb so viel.', gen=[.005, .003]),
  mc('pk-dreh', 'Schneller wechseln', 'Ein Induktionsherd arbeitet mit rund 20 000 bis 50 000 Hz statt mit 50 Hz. Welchen Vorteil hat das?', ['Das Feld ändert sich viel schneller, die induzierte Spannung im Topf wird größer.', 'Man spart die Spule.', 'Der Topf wird leichter.', 'Man hört dann Musik.'], ['Ohne Spule kein Feld.', 'Die Masse ändert sich nicht.', 'Über 20 000 Hz hört man nichts, das ist ein weiterer Vorteil.'], 'Je schneller die Änderung …', 'Schnellere Änderung, größere Spannung, stärkere Wirbelströme. Außerdem hört man das Brummen nicht.'),
- lue('pk-rfid', 'Die Karte an der Kassa', 'Das Lesegerät erzeugt ein {{wechselndes Magnetfeld|Licht|Geräusch}}. In der Spule der Karte entsteht eine {{Spannung|Batterie|Bremskraft}}. Damit arbeitet der {{Chip|Magnetstreifen|Kassazettel}}. Eine Batterie braucht die Karte {{nicht|dringend|nur im Winter}}.', 'Induktion.', 'Magnetfeld, Spannung, Chip, keine Batterie.'),
+ lue('pk-rfid', 'Die Karte an der Kassa', 'Das Lesegerät erzeugt ein {{wechselndes Magnetfeld|gleichbleibendes Magnetfeld}}. In der Spule der Karte entsteht eine {{Spannung|Batterie|Bremskraft}}. Damit arbeitet der {{Chip|Magnetstreifen|Kassazettel}}. Eine Batterie braucht die Karte {{nicht|dringend|nur im Winter}}.', 'Induktion.', 'Magnetfeld, Spannung, Chip, keine Batterie.'),
  mc('pk-reich', 'Absichtlich kurz', 'Warum ist es gut, dass NFC nur wenige Zentimeter weit reicht?', ['So kann kaum jemand unbemerkt aus der Ferne meine Karte auslesen.', 'Weil das Feld sonst giftig wäre.', 'Weil die Karte sonst schmilzt.', 'Weil Funk weiter als 4 cm unmöglich ist.'], ['Die Felder sind sehr schwach.', 'Dafür ist die Energie viel zu klein.', 'WLAN reicht viel weiter.'], 'Denk an Sicherheit beim Bezahlen.', 'Die kurze Reichweite ist ein einfacher Schutz. Zusätzlich sind die Daten verschlüsselt.'),
  mc('pk-auto', 'Laden während der Fahrt', 'Forschende testen Straßen mit eingebauten Spulen, die E-Autos beim Fahren laden. Welche Frage ist für eine faire Bewertung am wichtigsten?', ['Wie viel Energie geht durch den Abstand verloren, und was kostet der Bau je Kilometer?', 'Welche Farbe haben die Autos?', 'Wie heißt die Firma?', 'Ist die Idee neu?'], ['Das ändert nichts an Nutzen und Kosten.', 'Der Name ist kein Argument.', 'Neu heißt nicht automatisch gut.'], 'Was passiert bei größerem Abstand der Spulen?', 'Wirkungsgrad, Kosten, Rohstoffe und Nutzen (kleinere Akkus) muss man abwägen.'),
 ])

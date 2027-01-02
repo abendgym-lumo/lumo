@@ -35,7 +35,8 @@ Das Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.
 > | Zeichen | Bedeutung | Einheit |
 > | n | Brechzahl | ohne Einheit |
 > | c | Lichtgeschwindigkeit im Vakuum | [c] = 1 km/s |
-> | c_Stoff | Lichtgeschwindigkeit im Stoff | [c] = 1 km/s |""")
+> | c_Stoff | Lichtgeschwindigkeit im Stoff | [c] = 1 km/s |
+> **In Worten:** Die Brechzahl sagt, wievielmal so schnell Licht im Vakuum ist. Je langsamer das Licht im Stoff, desto größer ist n.""")
 T('Messstation: Winkel ablesen', """**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.
 
 [[Animation pobrech]]
@@ -52,7 +53,7 @@ T('Messstation: Winkel ablesen', """**Wie stark wird Licht gebrochen?** Gemessen
 
 > **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.
 
-Genau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β.""")
+Genau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β. [[+]] In Worten: Im Stoff mit der größeren Brechzahl ist der Winkel zum Lot kleiner.""")
 A('Übung 1', [
  lue('lot', 'Zum Lot oder vom Lot?', 'Licht geht von Luft in Glas: Es wird {{langsamer|schneller}} und {{zum Lot hin|vom Lot weg}} gebrochen. Beim Austritt wird es wieder {{schneller|langsamer}} und {{vom Lot weg|zum Lot hin}} gebrochen. Trifft es senkrecht auf, wird es {{gar nicht|besonders stark}} gebrochen.', 'Auto und Schlamm.', 'Langsamer, zum Lot; schneller, vom Lot; senkrecht gar nicht.'),
  tab('n', 'Brechzahl', 'Rechne mit c = 300 000 km/s.', [['Stoff', 'Lichtgeschwindigkeit in km/s', 'n'], ['Glas', '200 000', '?1,5'], ['Kunststoff', '187 500', '?1,6'], ['Kristall', '?150000', '2']], '300 000 durch die Geschwindigkeit.', '300 : 200 = 1,5; 300 : 187,5 = 1,6; 300 000 : 2 = 150 000 km/s.', gen=[.02, .02, 1000]),
@@ -113,7 +114,7 @@ A('Übung 2', [
 ])
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Brechung | Richtungsänderung, weil die Geschwindigkeit anders ist |
-> | Brechzahl | n = c : c_Stoff; Wasser 1,33; Glas 1,5 |
+> | Brechzahl | n = c : c_Stoff: je langsamer das Licht, desto größer; Glas 1,5 |
 > | langsamer | zum Lot hin |
 > | Totalreflexion | nur von n groß nach n klein, ab dem Grenzwinkel |
 > | Dispersion | Blau wird stärker gebrochen als Rot |
@@ -188,6 +189,7 @@ Wie viel Energie ist das?
 > | E | gespeicherte Energie | [E] = 1 Wh |
 > | U | Spannung | [U] = 1 V |
 > | Q | Ladung („Kapazität“) | [Q] = 1 Ah |
+> **In Worten:** Ein Akku speichert umso mehr Energie, je größer seine Spannung und je größer seine Ladung ist.
 
 [[Klick]]
 
@@ -247,13 +249,13 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Batterie | chemische Energie wird elektrische |
 > | Spannung | hängt von den Stoffen ab |
 > | Ladung in Ah | hängt von der Größe ab |
-> | Energie | E = U · Q |
+> | Energie | E = U · Q: Spannung mal Ladung |
 > | Serie | Spannungen addieren |
 > | parallel | Ladungen addieren |
 
 **Rückblick:** B ist richtig. Woran merkt man es? [[+]] Der Zinknagel wird mit der Zeit dünner. Die Zitrone dient nur als Lösung, in der Ionen wandern.""")
 A('Selbsttest', [
- lue('st', 'In der Batterie', 'Das unedle Metall gibt {{Elektronen|Protonen|Wärme}} ab und ist der {{Minuspol|Pluspol}}. Außen fließen die Elektronen durch den {{Draht|Becher}}, innen wandern {{Ionen|Elektronen|Neutronen}}. Ist das Zink verbraucht, ist die Batterie {{leer|voll}}.', 'Zink und Kupfer.', 'Elektronen, Minuspol, Draht, Ionen, leer.'),
+ lue('st', 'In der Batterie', 'Das unedle Metall gibt {{Elektronen|Protonen|Neutronen}} ab und ist der {{Minuspol|Pluspol}}. Außen fließen die Elektronen durch den {{Draht|Becher}}, innen wandern {{Ionen|Elektronen|Neutronen}}. Ist das Zink verbraucht, ist die Batterie {{leer|voll}}.', 'Zink und Kupfer.', 'Elektronen, Minuspol, Draht, Ionen, leer.'),
  mc('st', 'Länger spielen', 'Dein Controller braucht 2 Zellen in Serie (3 V). Wie spielst du doppelt so lange, ohne ihn zu beschädigen?', ['mit Zellen, die doppelt so viele Amperestunden haben', 'mit 4 Zellen in Serie', 'mit einer Zelle', 'mit umgedrehten Zellen'], ['6 V wären zu viel für das Gerät.', '1,5 V sind zu wenig.', 'Dann läuft er gar nicht.'], 'Die Spannung muss gleich bleiben.', 'Gleiche Spannung, mehr Ladung.'),
 ])
 PF('Energie aus Batterien', 'Warum zwei Metalle eine Spannung ergeben, was 4 Ah bedeuten, Serie und parallel, und was Akkus der Umwelt kosten.')
@@ -294,6 +296,7 @@ Sie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:
 > | M | Drehmoment | [M] = 1 N · m |
 > | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |
 > | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |
+> **In Worten:** Eine Kraft dreht umso stärker, je größer sie ist und je weiter weg von der Achse sie angreift.
 
 [[Klick]]
 
@@ -313,6 +316,10 @@ T('Der Kran darf nicht kippen', """**Warum kann ein Kran außen weniger heben al
 
 > **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.
 > ~ F₁ · r₁ = F₂ · r₂
+> | Zeichen | Bedeutung | Einheit |
+> | F₁, F₂ | Kraft links, Kraft rechts | [F] = 1 N |
+> | r₁, r₂ | Hebelarm links, rechts | [r] = 1 m |
+> **In Worten:** Wer doppelt so weit außen zieht, braucht nur die halbe Kraft.
 
 Darum hängt am Kran ein Schild: außen 2 t, innen 8 t. Ein breiter Fuß und die Gewichte am Boden gleichen einen Unterschied aus, aber nur bis zu einer Grenze.""")
 A('Übung 1', [
@@ -356,8 +363,8 @@ Warum trägt eine Seiltänzerin eine lange Stange? [[+]] Die Masse weit außen m
 
 Mehr dazu: [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
-> | Drehmoment | M = F · r, Einheit N·m |
-> | Hebelgesetz | F₁ · r₁ = F₂ · r₂ |
+> | Drehmoment | M = F · r: Kraft mal Hebelarm, in N·m |
+> | Hebelgesetz | F₁ · r₁ = F₂ · r₂: doppelter Hebelarm, halbe Kraft |
 > | langer Hebel | weniger Kraft, mehr Weg |
 > | Schwerpunkt | dort denkt man sich die ganze Masse |
 > | steht sicher | Linie durch den Schwerpunkt trifft die Standfläche |

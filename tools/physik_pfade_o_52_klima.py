@@ -25,12 +25,12 @@ Jeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** u
 [[Klick]]
 
 | | Temperatur | strahlt vor allem |
-| Sonne | rund 5500 °C | [[+]] sichtbares Licht |
-| Erde | rund 15 °C | [[+]] Infrarot (Wärmestrahlung) |
+| Sonne | rund 5500 °C | [[+]] Licht und kurzwelliges Infrarot |
+| Erde | rund 15 °C | [[+]] langwelliges Infrarot (Wärmestrahlung) |
 
 [[Klick]]
 
-> Die Energie kommt als **sichtbares Licht** zur Erde und verlässt sie als **Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt.""")
+> Die Strahlung der Sonne ist **kurzwellig**, am stärksten ist sie im sichtbaren Licht. Die Strahlung der Erde ist **langwelliges Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt.""")
 T('Gleich viel herein wie hinaus', """**Die Sonne heizt die Erde seit Milliarden Jahren. Warum wird es nicht immer heißer?** Nimm zuerst alle Treibhausgase weg.
 
 [[Animation pobilanz]]
@@ -104,7 +104,7 @@ T('Woher weiß man, dass es der Mensch ist?', """**Könnte nicht die Sonne schul
 
 > **So arbeitet Naturwissenschaft:** Aus jeder Erklärung folgen Vorhersagen. Man misst nach und verwirft, was nicht passt.""")
 A('Übung 2', [
- lue('effekt', 'Schritt für Schritt', 'Die Sonne schickt vor allem {{sichtbares Licht|Infrarot|Schall}}. Der Boden nimmt es auf und gibt {{Infrarot|ultraviolettes Licht|Radioaktivität}} ab. Treibhausgase {{nehmen einen Teil davon auf|lassen alles durch|erzeugen neue Energie}} und strahlen {{in alle Richtungen|nur ins Weltall|nur nach Osten}} weiter.', 'Herein kommt Licht, hinaus geht Wärmestrahlung.', 'Sichtbares Licht herein, Infrarot hinaus, Treibhausgase nehmen einen Teil auf und strahlen in alle Richtungen.'),
+ lue('effekt', 'Schritt für Schritt', '{{Sichtbares Licht|Röntgenstrahlung|Das Infrarot der Erde}} geht fast ungehindert durch klare Luft. Der Boden nimmt es auf und gibt {{Infrarot|ultraviolettes Licht|Radioaktivität}} ab. Treibhausgase {{nehmen einen Teil davon auf|lassen alles durch|erzeugen neue Energie}} und strahlen {{in alle Richtungen|nur ins Weltall|nur nach Osten}} weiter.', 'Herein kommt Licht, hinaus geht Wärmestrahlung.', 'Sichtbares Licht herein, Infrarot hinaus, Treibhausgase nehmen einen Teil auf und strahlen in alle Richtungen.'),
  mc('ozon', 'Zwei verschiedene Probleme', '„Der Klimawandel kommt vom Ozonloch.“ Was antwortest du?', ['Das sind zwei verschiedene Dinge: Ozon schützt vor UV-Strahlung, der Klimawandel kommt vor allem von CO₂ und Methan.', 'Stimmt, durch das Loch kommt Hitze herein.', 'Stimmt, das CO₂ hat das Loch gemacht.', 'Ozon gibt es gar nicht.'], ['Durch weniger Ozon kommt mehr UV, das erwärmt die Erde kaum.', 'Das Ozonloch haben FCKW verursacht.', 'In rund 20 km Höhe gibt es eine Ozonschicht.'], 'Welche Strahlung hält Ozon ab?', 'Ozonloch: mehr UV-Strahlung, verursacht durch FCKW. Klimawandel: mehr Treibhausgase, weniger Infrarot entkommt.'),
  mc('nacht', 'Klare Nacht', 'Warum kühlt es in klaren Nächten stärker ab als in bewölkten?', ['Wolken nehmen Infrarot auf und strahlen einen Teil zum Boden zurück.', 'Bei klarem Himmel ist der Mond kalt.', 'Wolken erzeugen Wärme durch Reibung.', 'In klaren Nächten weht immer Wind.'], ['Der Mond hat damit nichts zu tun.', 'Nein, sie halten Strahlung zurück.', 'Oft ist es gerade windstill.'], 'Wolken wirken ähnlich wie Treibhausgase.', 'Ohne Wolken entkommt mehr Wärmestrahlung ins Weltall.'),
 ])
@@ -119,8 +119,8 @@ T('Modellkritik', """**Der Name „Treibhaus“ kommt vom Glashaus. Passt der Ve
 
 **Deine Meinung:** Soll man den Namen trotzdem verwenden? Nenn einen Vorteil und einen Nachteil des Bildes.""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
-> | herein | sichtbares Licht der Sonne |
-> | hinaus | Infrarot der Erde |
+> | herein | Sonnenlicht, kurzwellig |
+> | hinaus | Infrarot der Erde, langwellig |
 > | Gleichgewicht | herein = hinaus, dann bleibt die Temperatur gleich |
 > | Treibhausgase | Wasserdampf, CO₂, Methan; nehmen Infrarot auf |
 > | natürlich | rund +33 °C |
@@ -128,12 +128,12 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 
 **Rückblick:** B ist richtig. Warum nicht A? [[+]] Aus dem Erdinneren kommen nur rund 0,1 W je m², von der Sonne bleiben 238 W je m².""")
 A('Selbsttest', [
- mc('st', 'Der Schlüssel', 'Warum halten Treibhausgase das Sonnenlicht nicht genauso auf wie die Strahlung der Erde?', ['Sonnenlicht ist vor allem sichtbares Licht, und dafür sind sie durchsichtig. Die Erde strahlt Infrarot.', 'Das Sonnenlicht ist schneller.', 'Sie lassen nur Strahlung von oben nach unten durch.', 'Sonnenlicht enthält keine Energie.'], ['Licht und Infrarot sind gleich schnell.', 'Die Richtung spielt keine Rolle, nur die Wellenlänge.', 'Doch, es ist die Energiequelle der Erde.'], 'Was ist der Unterschied zwischen den beiden Strahlungen?', 'Es kommt auf die Wellenlänge an: sichtbares Licht geht durch, Infrarot wird teilweise aufgenommen.'),
+ mc('st', 'Der Schlüssel', 'Warum halten Treibhausgase das Sonnenlicht nicht genauso auf wie die Strahlung der Erde?', ['Sonnenlicht ist kurzwellig, dafür sind sie fast durchsichtig. Die Erde strahlt langwelliges Infrarot.', 'Das Sonnenlicht ist schneller.', 'Sie lassen nur Strahlung von oben nach unten durch.', 'Sonnenlicht enthält keine Energie.'], ['Licht und Infrarot sind gleich schnell.', 'Die Richtung spielt keine Rolle, nur die Wellenlänge.', 'Doch, es ist die Energiequelle der Erde.'], 'Was ist der Unterschied zwischen den beiden Strahlungen?', 'Es kommt auf die Wellenlänge an: Sichtbares Licht geht durch, langwelliges Infrarot wird teilweise aufgenommen.'),
  zu('st', 'Planeten', 'Ordne zu.', [['Venus, 96 % CO₂, sehr dicke Luft', 'rund 460 °C'], ['Erde', 'rund 15 °C'], ['Mars, sehr dünne Luft', 'rund −60 °C'], ['Erde ohne Treibhausgase', 'rund −18 °C']], 'Viel Treibhausgas: heiß.', 'Venus 460 °C, Erde 15 °C, ohne Treibhausgase −18 °C, Mars −60 °C.'),
 ])
 PF('Strahlungshaushalt und Treibhauseffekt', 'Warum die Erde 15 °C hat, was Treibhausgase mit Infrarot machen und woran man den Einfluss des Menschen erkennt.')
 PK([
- ein('pk-strahlung', 'Sichtbar oder Infrarot?', 'Welche Strahlung ist hier gemeint?', ['vor allem sichtbares Licht', 'vor allem Infrarot'], [['Licht der Sonne', 'vor allem sichtbares Licht'], ['Strahlung einer Hauswand', 'vor allem Infrarot'], ['Strahlung deiner Hand', 'vor allem Infrarot'], ['Lichtbogen beim Schweißen', 'vor allem sichtbares Licht'], ['Strahlung des Erdbodens', 'vor allem Infrarot']], 'Sehr heiß: sichtbar.', 'Sonne und Lichtbogen sind Tausende Grad heiß: sichtbar. Wand, Hand und Boden: Infrarot.'),
+ ein('pk-strahlung', 'Sichtbar oder Infrarot?', 'Wo strahlt der Körper am stärksten?', ['im sichtbaren Licht', 'im Infrarot'], [['Sonne (5500 °C)', 'im sichtbaren Licht'], ['Hauswand', 'im Infrarot'], ['deine Hand', 'im Infrarot'], ['ein Stern mit 6000 °C', 'im sichtbaren Licht'], ['Erdboden', 'im Infrarot']], 'Je heißer, desto kurzwelliger.', 'Sonne und Stern sind Tausende Grad heiß, ihr Maximum liegt im Sichtbaren. Wand, Hand und Boden: Infrarot.'),
  tab('pk-albedo', 'Weniger Eis', 'Zustrahlung 340 W je m². Wie viel bleibt?', [['zurückgeworfen', 'bleibt in W je m²'], ['30 %', '?238'], ['29 %', '?241,4'], ['40 %', '?204']], 'Bleibt: 70 %, 71 %, 60 % von 340.', '238 W; 241,4 W; 204 W. Schon 1 % weniger Rückstrahlung bringt 3,4 W je m² mehr, das ist viel.', gen=[1, .5, 1]),
  mc('pk-ausgleich', 'Nie wieder Ruhe?', 'Der CO₂-Gehalt wird erhöht und bleibt dann gleich. Was macht die Temperatur?', ['Sie steigt und nähert sich einem neuen, höheren Wert.', 'Sie steigt ohne Ende.', 'Sie springt sofort auf den neuen Wert.', 'Sie sinkt, weil mehr abgestrahlt wird.'], ['Eine wärmere Erde strahlt mehr ab, es stellt sich ein Gleichgewicht ein.', 'Die Meere brauchen Jahrzehnte, um warm zu werden.', 'Mehr abgestrahlt wird erst, weil es wärmer ist.'], 'Denk an den Topf.', 'Neues Gleichgewicht auf höherem Niveau, verzögert durch die Meere.'),
  mc('pk-kamera', 'Blick durch CO₂', 'Im Labor steht eine Kerze hinter einem Rohr. Eine Wärmebildkamera sieht sie. Dann füllt man CO₂ ins Rohr, und das Bild der Kerze wird dunkel. Mit dem Auge sieht man die Kerze weiterhin. Was zeigt der Versuch?', ['CO₂ ist für sichtbares Licht durchsichtig, nimmt aber Infrarot auf.', 'CO₂ hat die Kerze gelöscht.', 'CO₂ ist schwarz.', 'Die Kamera ist kaputt.'], ['Mit dem Auge sieht man sie ja noch brennen.', 'Dann würde auch das Auge nichts sehen.', 'Ohne CO₂ funktioniert sie wieder.'], 'Vergleiche, was Auge und Kamera sehen.', 'Genau diese Eigenschaft macht CO₂ zum Treibhausgas.'),

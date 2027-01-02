@@ -121,7 +121,8 @@ Die meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren
 > | Zeichen | Bedeutung | Einheit |
 > | E | Energie | [E] = 1 J oder 1 kWh |
 > | P | Leistung | [P] = 1 W oder 1 kW |
-> | t | Zeit | [t] = 1 s oder 1 h |""")
+> | t | Zeit | [t] = 1 s oder 1 h |
+> **In Worten:** Je größer die Leistung und je länger die Zeit, desto mehr Energie wird umgewandelt.""")
 T('Wofür braucht Österreich Energie?', """**Kommt der größte Teil unserer Energie aus der Steckdose?** Was glaubst du?
 
 [[Klick]]
@@ -212,7 +213,8 @@ Die Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund
 > | Zeichen | Bedeutung | Einheit |
 > | F_G | Gewichtskraft | [F_G] = 1 N |
 > | m | Masse | [m] = 1 kg |
-> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |""")
+> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |
+> **In Worten:** Doppelte Masse, doppelte Gewichtskraft. Am Mond ist g kleiner, dort ist alles leichter.""")
 T('Über die Rampe', """**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.
 
 [[Animation porampe]]
@@ -235,6 +237,7 @@ Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produ
 > | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |
 > | F | Kraft in Richtung des Weges | [F] = 1 N |
 > | s | Weg | [s] = 1 m |
+> **In Worten:** Die Arbeit ist umso größer, je größer die Kraft und je länger der Weg ist.
 
 **Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit.""")
 A('Übung 1', [
@@ -260,6 +263,7 @@ Sie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder
 > | E | Lageenergie | [E] = 1 J |
 > | m · g | Gewichtskraft | [F_G] = 1 N |
 > | h | Höhe | [h] = 1 m |
+> **In Worten:** Je schwerer ein Körper ist und je höher er liegt, desto mehr Lageenergie hat er.
 
 **Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten.""")
 T('Mit dem E-Bike auf den Pöstlingberg', """**Lea fährt mit dem E-Bike vom Linzer Hauptplatz auf den Pöstlingberg, rund 270 m hinauf. Wie viel vom vollen Akku (500 Wh) kostet das, wenn nur der Motor arbeitet?** Schätz zuerst!
@@ -309,10 +313,10 @@ Dass beides dieselbe Größe ist, zeigte James Joule um 1845: Er ließ ein Gewic
 **Deine Meinung:** Welcher Weg hilft dir mehr, dir Energie vorzustellen? Begründe mit einem eigenen Beispiel.""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Kraft | ändert Bewegung oder Form, Einheit N |
-> | Gewichtskraft | F_G = m · g, 1 kg rund 10 N |
-> | Arbeit | W = F · s, ohne Weg keine Arbeit |
+> | Gewichtskraft | F_G = m · g: doppelte Masse, doppelte Kraft; 1 kg rund 10 N |
+> | Arbeit | W = F · s: Kraft mal Weg, ohne Weg keine Arbeit |
 > | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |
-> | Lageenergie | E = m · g · h |
+> | Lageenergie | E = m · g · h: je schwerer und je höher, desto mehr |
 > | Einheit | [W] = 1 N · m = 1 J |
 
 **Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem? [[+]] Ihre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.
@@ -390,6 +394,7 @@ T('Wie gut ist ein Kraftwerk?', """**Ein Gaskraftwerk bekommt 100 J aus dem Gas.
 > | η | Wirkungsgrad (Eta) | ohne Einheit, oft in % |
 > | E_nutz | genutzte Energie | [E] = 1 J |
 > | E_zu | zugeführte Energie | [E] = 1 J |
+> **In Worten:** Der Wirkungsgrad sagt, welcher Teil der zugeführten Energie genutzt wird.
 
 [[Klick]]
 

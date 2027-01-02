@@ -138,7 +138,7 @@ PK([
  tab('pk-tc', 'Technetium', 'Technetium-99m hat eine Halbwertszeit von 6 Stunden. Am Morgen sind es 800 MBq.', [['nach', 'noch da in MBq'], ['6 h', '?400'], ['12 h', '?200'], ['24 h', '?50']], 'Alle 6 Stunden halbieren.', '400, 200, 100 (18 h), 50 MBq.'),
  mc('pk-kontrast', 'Der weiße Brei', 'Vor dem Röntgen des Magens trinkt man einen Brei mit Barium. Wozu?', ['Barium schwächt Röntgenstrahlung stark, so wird der Magen sichtbar.', 'Er schmeckt gut.', 'Er schützt vor Strahlung im ganzen Körper.', 'Er macht den Magen radioaktiv.'], ['Meistens nicht.', 'Nur der Schatten des Magens wird dichter.', 'Barium ist hier kein Strahler.'], 'Muskel und Magen schwächen fast gleich.', 'Ohne Kontrastmittel sieht man zwischen Magen und Umgebung kaum einen Unterschied.'),
  tab('pk-dosis', 'Dosis vergleichen', 'Ein Lungenröntgen hat 0,02 mSv.', [['', 'so viele Lungenröntgen'], ['Flug nach New York, 0,05 mSv', '?2,5'], ['ein Jahr natürliche Strahlung, 4,3 mSv', '?215'], ['Bauch-CT, 10 mSv', '?500']], 'Durch 0,02 heißt mal 50.', '0,05 · 50 = 2,5; 4,3 · 50 = 215; 10 · 50 = 500.'),
- lue('pk-pet', 'PET der Reihe nach', 'Der Tumor nimmt viel {{Zucker|Eisen|Luft}} auf. Das Fluor-18 sendet ein {{Positron|Proton|Neutron}} aus. Es trifft ein {{Elektron|Neutrino|Atom}}, und beide werden zu zwei {{Gammaquanten|Alphateilchen|Radiowellen}}, die {{entgegengesetzt|parallel|im Kreis}} fliegen.', 'Materie und Antimaterie.', 'Zucker, Positron, Elektron, Gammaquanten, entgegengesetzt.'),
+ lue('pk-pet', 'PET der Reihe nach', 'Der Tumor nimmt viel {{Zucker|Eisen|Luft}} auf. Das Fluor-18 sendet ein {{Positron|Proton|Neutron}} aus. Es trifft ein {{Elektron|Neutrino|Proton}}, und beide werden zu zwei {{Gammaquanten|Alphateilchen|Radiowellen}}, die {{entgegengesetzt|parallel|im Kreis}} fliegen.', 'Materie und Antimaterie.', 'Zucker, Positron, Elektron, Gammaquanten, entgegengesetzt.'),
  mc('pk-mrt', 'Schlüssel vor der Tür', 'Warum muss man vor dem MRT Schlüssel und Uhr ablegen?', ['Das Magnetfeld ist so stark, dass Eisen wie ein Geschoß hineingezogen wird.', 'Metall wird radioaktiv.', 'Das Gerät stiehlt Uhren.', 'Schlüssel stören den Schall.'], ['MRT arbeitet ohne Radioaktivität.', 'Sie würde stehen bleiben.', 'Es geht um das Magnetfeld.'], 'Es hat bis zu 3 Tesla.', '3 Tesla sind rund 60 000-mal so stark wie das Magnetfeld der Erde.'),
  mc('pk-portion', 'Warum 30-mal?', 'Eine Strahlentherapie wird oft auf 30 Tage verteilt statt auf einmal gegeben. Warum?', ['Gesunde Zellen reparieren Schäden zwischen den Terminen besser als Tumorzellen.', 'Damit das Gerät abkühlt.', 'Weil die Strahlung sonst ausgeht.', 'Weil Tumore nur tagsüber wachsen.'], ['Das Gerät behandelt dazwischen viele andere.', 'Sie wird jedes Mal neu erzeugt.', 'Sie wachsen Tag und Nacht.'], 'Was unterscheidet gesunde Zellen vom Tumor?', 'So trifft die Therapie den Tumor stärker als das gesunde Gewebe.'),
 ])
@@ -208,7 +208,17 @@ Treffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wi
 1 g Antimaterie und 1 g Materie:
 
 ~ m = 0,002 kg
+~ c = 3 · 10⁸ m/s
 ~ E = m · c² [[+]] = 0,002 · 9 · 10¹⁶ J [[+]] = 1,8 · 10¹⁴ J
+
+[[Klick]]
+
+> ~ E = m · c²
+> | Zeichen | Bedeutung | Einheit |
+> | E | Energie | [E] = 1 J |
+> | m | Masse | [m] = 1 kg |
+> | c | Lichtgeschwindigkeit | [c] = 1 m/s |
+> **In Worten:** In jeder Masse steckt Energie. Schon wenig Masse entspricht sehr viel Energie, weil c² so groß ist.
 
 Das entspricht rund 50 Millionen kWh. Gefährlich? [[+]] Alle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm.""")
 T('Das größte Mikroskop der Welt', """**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?
@@ -246,7 +256,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Proton, Neutron | uud, udd |
 > | starke Kraft | hält Quarks zusammen, lässt beim Ziehen nicht nach |
 > | Antiteilchen | gleiche Masse, entgegengesetzte Ladung |
-> | Zerstrahlung | Masse wird Energie, E = m · c² |
+> | Zerstrahlung | E = m · c²: aus wenig Masse wird sehr viel Energie |
 > | Beschleuniger | Energie wird zu neuen Teilchen |
 
 **Rückblick:** Nach heutigem Wissen ist B richtig. Ob Quarks selbst aus etwas bestehen? [[+]] Man hat bisher nichts gefunden. Ausschließen kann man es nicht.""")
@@ -328,7 +338,7 @@ T('Energie wird zu Masse', """**Zwei Elektronen stoßen zusammen, heraus kommt e
 
 [[Klick]]
 
-> Aus Bewegungsenergie kann Masse werden: E = m · c². Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.
+> Aus Bewegungsenergie kann Masse werden: E = m · c². **In Worten:** Je schwerer ein Teilchen, desto mehr Energie braucht man dafür. Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.
 
 [[Klick]]
 
@@ -421,12 +431,13 @@ T('Messstation: Galaxien', """**Woran erkennt man, wie schnell eine Galaxie davo
 
 [[Klick]]
 
-> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.
+> **Hubble-Lemaître-Gesetz:**
 > ~ v = H · d
 > | Zeichen | Bedeutung | Einheit |
 > | v | Fluchtgeschwindigkeit | [v] = 1 km/s |
-> | H | Hubble-Konstante, rund 21 | km/s je Mio. Lichtjahre |
+> | H | Hubble-Zahl, rund 21 | km/s je Mio. Lichtjahre |
 > | d | Entfernung | [d] = 1 Mio. Lichtjahre |
+> **In Worten:** Je weiter eine Galaxie entfernt ist, desto schneller entfernt sie sich. Doppelte Entfernung, doppelte Geschwindigkeit.
 
 [[Klick]]
 
@@ -496,7 +507,7 @@ T('Was wir nicht wissen', """**95 % des Weltalls sind unbekannt.**
 **Diskutiert:** Kann jemand an einen Schöpfer glauben und den Urknall für richtig halten? Georges Lemaître, der die Idee hatte, war katholischer Priester und Physiker.""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Ausdehnung | Der Raum dehnt sich, es gibt keine Mitte. |
-> | Hubble-Lemaître | v = H · d |
+> | Hubble-Lemaître | v = H · d: doppelt so weit, doppelt so schnell |
 > | Alter | 13,8 Milliarden Jahre |
 > | Belege | Galaxienflucht, Hintergrundstrahlung (2,7 K), 75 % H und 25 % He |
 > | Inhalt | 5 % normale Materie, 27 % dunkle Materie, 68 % dunkle Energie |

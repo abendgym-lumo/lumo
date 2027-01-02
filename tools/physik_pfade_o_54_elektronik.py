@@ -178,7 +178,13 @@ Eine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?
 
 [[Klick]]
 
-> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom.""")
+> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom.
+> ~ R = [[U_R | I]]
+> | Zeichen | Bedeutung | Einheit |
+> | R | Vorwiderstand | [R] = 1 Ω |
+> | U_R | Spannung am Vorwiderstand | [U] = 1 V |
+> | I | Strom durch die LED | [I] = 1 A |
+> **In Worten:** Je mehr Spannung übrig bleibt und je kleiner der Strom sein soll, desto größer muss der Widerstand sein.""")
 T('Aus Wechsel mach Gleich', """**Aus der Steckdose kommt Wechselspannung. Das Handy braucht Gleichspannung.** Wie hilft eine Diode?
 
 [[Bild po-gleich]]

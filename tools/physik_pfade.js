@@ -4,7 +4,7 @@
   "id": "v-ph2-atomkern",
   "m": 2,
   "v": 5,
-  "neu": "Fassung 5: Neuer Schritt „Die vier Grundkräfte“ (bisher in Modul 1). Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "neu": "Fassung 5: Neuer Schritt „Die vier Grundkräfte“ (bisher in „Kräfte im Alltag“). Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Der Atomkern",
   "beschr": "Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft, die vier Grundkräfte und welche Kerne stabil sind. Mit drei Animationen. Etwa 40 Minuten.",
   "schritte": [
@@ -1428,7 +1428,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Grundlagen: Größen, Einheiten und Vektoren",
-  "beschr": "Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.",
+  "beschr": "Vorspann: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.",
   "thema": "Bewegungen",
   "schritte": [
    {
@@ -1439,7 +1439,7 @@
    {
     "typ": "text",
     "titel": "Temperatur: Grad Celsius und Kelvin",
-    "text": "**Heißer geht immer. Geht es auch immer kälter?** Was glaubst du?\n\n[[Klick]]\n\nNein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.\n\n[[Klick]]\n\n[[Bild ph-temperatur]]\n\n**Grad Celsius** ist mit Wasser festgelegt: Bei 0 °C schmilzt Eis, bei 100 °C siedet Wasser. Dazwischen liegen 100 gleiche Teile.\n\n**Kelvin** beginnt beim absoluten Nullpunkt. Die Schritte sind gleich groß wie bei Grad Celsius.\n\n| | in °C | in K |\n| absoluter Nullpunkt | −273 | [[+]] 0 |\n| Eis schmilzt | 0 | [[+]] 273 |\n| Wasser siedet | 100 | [[+]] 373 |\n\n[[Klick]]\n\n**Im Klassenzimmer hat es 20 °C. Wie viel Kelvin sind das?**\n\n~ T = 20 + 273 [[+]] = 293 K\n\n**Und wenn es um 5 °C wärmer wird?** Dann sind es auch 5 K mehr:\n\n~ T = 293 + 5 [[+]] = 298 K\n\n[[Klick]]\n\n> **Absoluter Nullpunkt:** die tiefste mögliche Temperatur, 0 K = −273 °C (genau −273,15 °C).\n> **Umrechnen:** von °C auf K plus 273, von K auf °C minus 273."
+    "text": "**Heißer geht immer. Geht es auch immer kälter?** Was glaubst du?\n\n[[Klick]]\n\nNein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.\n\n**Stehen sie dann ganz still?** Fast. Laut Quantenphysik bleibt auch am kältesten Punkt eine winzige Restbewegung. Mehr dazu später in der Quantenphysik.\n\n[[Klick]]\n\n[[Bild ph-temperatur]]\n\n**Grad Celsius** ist mit Wasser festgelegt: Bei 0 °C schmilzt Eis, bei 100 °C siedet Wasser. Dazwischen liegen 100 gleiche Teile.\n\n**Kelvin** beginnt beim absoluten Nullpunkt. Die Schritte sind gleich groß wie bei Grad Celsius.\n\n| | in °C | in K |\n| absoluter Nullpunkt | −273 | [[+]] 0 |\n| Eis schmilzt | 0 | [[+]] 273 |\n| Wasser siedet | 100 | [[+]] 373 |\n\n[[Klick]]\n\n**Im Klassenzimmer hat es 20 °C. Wie viel Kelvin sind das?**\n\n~ T = 20 + 273 [[+]] = 293 K\n\n**Und wenn es um 5 °C wärmer wird?** Dann sind es auch 5 K mehr:\n\n~ T = 293 + 5 [[+]] = 298 K\n\n[[Klick]]\n\n> **Absoluter Nullpunkt:** die tiefste mögliche Temperatur, 0 K = −273 °C (genau −273,15 °C).\n> **Umrechnen:** von °C auf K plus 273, von K auf °C minus 273."
    },
    {
     "typ": "text",
@@ -2052,23 +2052,23 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Impuls und Stöße",
-  "beschr": "Bodycheck und Autodrom: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag. Etwa 50 Minuten.",
+  "beschr": "Bodycheck und Airhockey: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag. Etwa 50 Minuten.",
   "thema": "Impuls und Drehbewegungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wer trifft härter?",
-    "text": "**Bodycheck beim Eishockey: Wer trifft härter, der schwere oder der schnelle Spieler?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-bodycheck]]\n\n| | Spieler A | Spieler B |\n| Masse m | [[+]] 100 kg | [[+]] 70 kg |\n| v in km/h | [[+]] 18 km/h | [[+]] 36 km/h |\n| v in m/s | [[+]] 5 m/s | [[+]] 10 m/s |\n\n[[Klick]]\n\n**Beides zählt. Wir multiplizieren Masse und Geschwindigkeit:**\n\n~ A: 100 · 5 = 500 kg·m/s\n~ B: 70 · 10 = 700 kg·m/s\n\nDer leichtere, schnellere Spieler trifft härter.\n\n[[Klick]]\n\n> **Impuls = Masse mal Geschwindigkeit:**\n> ~ p = m · v\n> | Zeichen | Bedeutung | Einheit |\n> | p | Impuls | [p] = 1 kg·m/s |\n> | m | Masse | [m] = 1 kg |\n> | v | Geschwin­digkeit | [v] = 1 m/s |\n> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus."
+    "text": "**Bodycheck beim Eishockey: Wer trifft härter, der schwere oder der schnelle Spieler?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-bodycheck]]\n\n| | Spieler A | Spieler B |\n| Masse m | [[+]] 100 kg | [[+]] 70 kg |\n| v in km/h | [[+]] 18 km/h | [[+]] 36 km/h |\n| v in m/s | [[+]] 5 m/s | [[+]] 10 m/s |\n\n[[Klick]]\n\n**Beides zählt. Wir multiplizieren Masse und Geschwindigkeit:**\n\n~ A: 100 · 5 = 500 kg·m/s\n~ B: 70 · 10 = 700 kg·m/s\n\nDer leichtere, schnellere Spieler trifft härter.\n\n[[Klick]]\n\n> **Impuls = Masse mal Geschwindigkeit:**\n> [[Skizze ph-mb-impuls]]\n> ~ p = m · v\n> | Zeichen | Bedeutung | Einheit |\n> | p | Impuls | [p] = 1 kg·m/s |\n> | m | Masse | [m] = 1 kg |\n> | v | Geschwin­digkeit | [v] = 1 m/s |\n> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus."
    },
    {
     "typ": "text",
-    "titel": "Im Autodrom",
-    "text": "**Tom (mit Wagen 200 kg) fährt mit 3 m/s auf Mias stehenden Wagen (100 kg) auf. Die Wagen verhaken sich. Wie schnell sind beide danach?** Was glaubst du?\n\n[[Animation autodrom]]\n\n[[Klick]]\n\n**Impuls von Tom plus Impuls von Mia:**\n\n~ vorher: 200 · 3 + 100 · 0 = 600\n~ verhakt: 200 · 2 + 100 · 2 = 600\n~ abgeprallt: 200 · 1 + 100 · 4 = 600\n\nDer Impuls wandert von Tom zu Mia. Die **Summe** bleibt gleich.\n\n[[Klick]]\n\n> **Impulserhaltungssatz:** Wirkt keine Kraft von außen, dann bleibt der Gesamtimpuls gleich:\n> ~ vorher = nachher\n> ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′\n> Der Strich ′ bedeutet „nach dem Stoß“.\n\n[[Klick]]\n\n**Warum ist das so?** Beide Wagen spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Tom an Impuls verliert, bekommt Mia dazu."
+    "titel": "Stoß am Airhockeytisch",
+    "text": "**Scheibe 1 (200 g) gleitet mit 3 m/s auf die ruhende Scheibe 2 (100 g). Wie schnell sind beide nach dem Stoß?** Was glaubst du?\n\n[[Animation airhockey]]\n\n[[Klick]]\n\n**Impuls von Scheibe 1 plus Impuls von Scheibe 2** (200 g = 0,2 kg, 100 g = 0,1 kg):\n\n~ vorher: 0,2 · 3 + 0,1 · 0 = 0,6\n~ abgeprallt: 0,2 · 1 + 0,1 · 4 = 0,6\n~ haften: 0,2 · 2 + 0,1 · 2 = 0,6\n\nImpuls wandert von Scheibe 1 zu Scheibe 2. Die **Summe** bleibt gleich: 0,6 kg·m/s.\n\n[[Klick]]\n\n> **Impulserhaltungssatz:** Ohne resultierende Kraft von außen bleibt der Gesamtimpuls gleich:\n> [[Skizze ph-mb-stoss]]\n> ~ vorher = nachher\n> ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′\n> Der Strich ′ bedeutet „nach dem Stoß“.\n\n[[Klick]]\n\n**Warum ist das so?** Beide Scheiben spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Scheibe 1 an Impuls verliert, bekommt Scheibe 2 dazu.\n\n**Warum Airhockey?** Die Scheiben schweben auf Luft. Es gibt fast keine Reibung, die den Impuls ändert."
    },
    {
     "typ": "text",
     "titel": "Rückstoß",
-    "text": "**Mia steht auf dem Skateboard und wirft einen Medizinball nach vorne. Wie schnell rollt sie zurück?**\n\n[[Bild ph-skate]]\n\n| | Medizinball | Mia mit Board |\n| Masse | [[+]] 3 kg | [[+]] 60 kg |\n| v | [[+]] 4 m/s | [[+]] v = ? |\n\n[[Klick]]\n\nVorher steht alles still, der Gesamtimpuls ist **null**. Er muss auch nachher null sein: Mia bekommt gleich viel Impuls nach hinten wie der Ball nach vorne.\n\n~ 60 · v = 3 · 4\n~ 60 · v = 12 | : 60\n~ v = 0,2 m/s\n\n[[Klick]]\n\n**Genauso funktioniert:**\n\n| Was wird weggestoßen? | Was bewegt sich in die Gegen­richtung? |\n| heißes Gas | [[+]] die Rakete |\n| Wasser aus dem Schlauch | [[+]] der Gartenschlauch |\n| eine Person springt vom Boot ans Ufer | [[+]] das Boot |"
+    "text": "**Mia steht auf dem Skateboard und wirft einen Medizinball nach vorne. Wie schnell rollt sie zurück?**\n\n[[Animation skatewurf]]\n\n| | Medizinball | Mia mit Board |\n| Masse | [[+]] 3 kg | [[+]] 60 kg |\n| v | [[+]] 4 m/s | [[+]] v = ? |\n\n[[Klick]]\n\nVorher steht alles still, der Gesamtimpuls ist **null**. Er muss auch nachher null sein: Mia bekommt gleich viel Impuls nach hinten wie der Ball nach vorne.\n\n~ 60 · v = 3 · 4\n~ 60 · v = 12 | : 60\n~ v = 0,2 m/s\n\n[[Klick]]\n\n**Genauso funktioniert:**\n\n| Was wird weggestoßen? | Was bewegt sich in die Gegen­richtung? |\n| heißes Gas | [[+]] die Rakete |\n| Wasser aus dem Schlauch | [[+]] der Gartenschlauch |\n| eine Person springt vom Boot ans Ufer | [[+]] das Boot |"
    },
    {
     "typ": "aufgaben",
@@ -2081,7 +2081,7 @@
    {
     "typ": "text",
     "titel": "Elastisch oder unelastisch?",
-    "text": "**Zurück ins Autodrom: Der Impuls war immer 600. Bleibt auch die Bewegungsenergie gleich?**\n\nBewegungsenergie (mehr dazu im Lernpfad über die Energie):\n\n~ E_kin = [[m · v² | 2]]\n\n[[Klick]]\n\n| | Tom | Mia | Summe |\n| vorher | [[+]] [[200 · 3² | 2]] = 900 J | [[+]] 0 J | [[+]] **900 J** |\n| prallen ab | [[+]] [[200 · 1² | 2]] = 100 J | [[+]] [[100 · 4² | 2]] = 800 J | [[+]] **900 J** |\n| verhaken sich | [[+]] [[200 · 2² | 2]] = 400 J | [[+]] [[100 · 2² | 2]] = 200 J | [[+]] **600 J** |\n\nBeim Verhaken fehlen 300 J. Sie sind **innere Energie** geworden: Die Stoßstangen bleiben verbogen und sind ein wenig wärmer.\n\n[[Klick]]\n\n> | | elasti­scher Stoß | unelasti­scher Stoß |\n> | Impuls | bleibt gleich | bleibt gleich |\n> | Bewegungs­energie | bleibt gleich | wird kleiner |\n> | Beispiele | Billard­kugeln, Curling­steine | Knete, Fangen, Ankuppeln |\n\n[[Klick]]\n\n**Elastische Stöße gegen einen ruhenden Körper:**\n\n| Wer stößt? | Was passiert? |\n| beide gleich schwer | [[+]] Der Stoßende bleibt stehen, der andere fährt mit seinem Tempo weiter. |\n| schwer gegen leicht (Golfschläger gegen Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |\n| leicht gegen schwer (Tennisball gegen Wand) | [[+]] Der Leichte prallt zurück. |\n\n[[Klick]]\n\n**Mini-Experiment:** Leg einen Tennisball genau oben auf einen Basketball und lass beide aus Hüfthöhe fallen. Wie hoch springt der Tennisball? (Gesicht weg!) Wer ist hier der „Golfschläger“?"
+    "text": "**Zurück zum Airhockey: Der Impuls war immer 0,6. Bleibt auch die Bewegungsenergie gleich?**\n\nBewegungsenergie (mehr dazu im Lernpfad über die Energie):\n\n~ E_kin = [[m · v² | 2]]\n\n[[Klick]]\n\n| | Scheibe 1 | Scheibe 2 | Summe |\n| vorher | [[+]] [[0,2 · 3² | 2]] = 0,9 J | [[+]] 0 J | [[+]] **0,9 J** |\n| prallen ab | [[+]] [[0,2 · 1² | 2]] = 0,1 J | [[+]] [[0,1 · 4² | 2]] = 0,8 J | [[+]] **0,9 J** |\n| haften | [[+]] [[0,2 · 2² | 2]] = 0,4 J | [[+]] [[0,1 · 2² | 2]] = 0,2 J | [[+]] **0,6 J** |\n\nBeim Haften fehlen 0,3 J. Sie sind **innere Energie** geworden: Das Klettband hat sich verformt und ist ein wenig wärmer.\n\n[[Klick]]\n\n> | | elasti­scher Stoß | unelasti­scher Stoß |\n> | Impuls | bleibt gleich | bleibt gleich |\n> | Bewegungs­energie | bleibt gleich | wird kleiner |\n> | Beispiele | fast: Billard­kugeln, Airhockey | Knete, Fangen, Ankuppeln |\n\n[[Klick]]\n\n**Elastischer, genau zentraler Stoß gegen einen ruhenden Körper:**\n\n| Wer stößt? | Was passiert? |\n| beide gleich schwer (Billard) | [[+]] Der Stoßende bleibt stehen, der andere übernimmt sein Tempo. |\n| schwer gegen leicht (Golfschläger, Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |\n| leicht gegen schwer (Tennisball, Wand) | [[+]] Der Leichte prallt zurück. |\n\n[[Klick]]\n\n**Mini-Experiment:** Leg einen Tennisball genau oben auf einen Basketball und lass beide aus Hüfthöhe fallen. Wie hoch springt der Tennisball? (Gesicht weg!) Wer ist hier der „Golfschläger“?"
    },
    {
     "typ": "text",
@@ -2104,7 +2104,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Impuls | p = m · v, Vektor, Einheit kg·m/s |\n> | Impuls­erhaltung | Gesamt­impuls vorher = nachher (ohne Kraft von außen) |\n> | Rückstoß | aus der Ruhe: gleich große Impulse in Gegen­richtung |\n> | elasti­scher Stoß | Bewegungs­energie bleibt gleich; gleich schwere Körper tauschen die Geschwin­digkeit |\n> | unelasti­scher Stoß | ein Teil der Bewegungs­energie wird innere Energie (bleibende Verformung, Erwärmung); bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |\n> | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautsch­zone) |\n\n**Rückblick:** Auf wen hast du beim Bodycheck getippt? Erkläre in einem Satz, warum die Masse allein nicht reicht.\n\n**Stellung nehmen:** „In einem großen, schweren Auto bin ich sicherer.“ Stimmt das für dich? Für die anderen? Für alle zusammen?\n\n**Weiter:** Gibt es auch einen Impuls beim Drehen? [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Impuls | p = m · v, Vektor, Einheit kg·m/s |\n> | Impuls­erhaltung | Gesamt­impuls vorher = nachher (ohne resultierende Kraft von außen) |\n> | Rückstoß | aus der Ruhe: gleich große Impulse in Gegen­richtung |\n> | elasti­scher Stoß | Bewegungs­energie bleibt gleich; gleich schwere Körper tauschen die Geschwin­digkeit |\n> | unelasti­scher Stoß | ein Teil der Bewegungs­energie wird innere Energie (bleibende Verformung, Erwärmung); bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |\n> | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautsch­zone) |\n\n**Rückblick:** Auf wen hast du beim Bodycheck getippt? Erkläre in einem Satz, warum die Masse allein nicht reicht.\n\n**Stellung nehmen:** „In einem großen, schweren Auto bin ich sicherer.“ Stimmt das für dich? Für die anderen? Für alle zusammen?\n\n**Weiter:** Gibt es auch einen Impuls beim Drehen? [[Lernpfad: Kreisbewegung und Drehimpuls]]."
    },
    {
     "typ": "aufgaben",
@@ -2129,7 +2129,7 @@
    {
     "typ": "text",
     "titel": "Außen oder innen?",
-    "text": "**Tom sitzt im Karussell außen, Mia innen. Wer ist schneller, oder sind beide gleich schnell?** Was glaubst du?\n\n[[Animation kreisen]]\n\n[[Klick]]\n\n**Für eine Runde brauchen beide gleich lang, aber der Weg ist verschieden:**\n\n| | Tom | Mia |\n| Radius r | [[+]] 10 m | [[+]] 5 m |\n| Weg 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |\n| Zeit T | [[+]] 6,28 s | [[+]] 6,28 s |\n\n[[Klick]]\n\n~ v (Tom) = [[62,8 | 6,28]] = 10 m/s\n~ v (Mia) = [[31,4 | 6,28]] = 5 m/s\n\nDoppelter Radius, doppelte Geschwindigkeit.\n\n[[Klick]]\n\n> **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.\n> ~ v = [[2 · r · π | T]]\n> | Zeichen | Bedeutung | Einheit |\n> | v | Bahn­geschwin­digkeit | [v] = 1 m/s |\n> | r | Radius | [r] = 1 m |\n> | T | Umlaufdauer: Zeit für eine Runde | [T] = 1 s |"
+    "text": "**Tom sitzt im Karussell außen, Mia innen. Wer ist schneller, oder sind beide gleich schnell?** Was glaubst du?\n\n[[Animation kreisen]]\n\n[[Klick]]\n\n**Für eine Runde brauchen beide gleich lang, aber der Weg ist verschieden:**\n\n| | Tom | Mia |\n| Radius r | [[+]] 10 m | [[+]] 5 m |\n| Weg 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |\n| Zeit T | [[+]] 6,28 s | [[+]] 6,28 s |\n\n[[Klick]]\n\n~ v (Tom) = [[62,8 | 6,28]] = 10 m/s\n~ v (Mia) = [[31,4 | 6,28]] = 5 m/s\n\nDoppelter Radius, doppelte Geschwindigkeit.\n\n[[Klick]]\n\n> **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.\n> [[Skizze ph-mb-bahn]]\n> ~ v = [[2 · r · π | T]]\n> | Zeichen | Bedeutung | Einheit |\n> | v | Bahn­geschwin­digkeit | [v] = 1 m/s |\n> | r | Radius | [r] = 1 m |\n> | T | Umlaufdauer: Zeit für eine Runde | [T] = 1 s |"
    },
    {
     "typ": "text",
@@ -2157,7 +2157,7 @@
    {
     "typ": "text",
     "titel": "Am Drehsessel",
-    "text": "**Mia sitzt am Drehsessel, in jeder Hand eine Hantel, die Arme weit ausgestreckt. Tom schubst sie an. Dann zieht sie die Arme an. Was passiert?**\n\n[[Animation sesseldreh]]\n\n[[Klick]]\n\nSie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zählt nicht nur die Masse, sondern auch, wie weit sie von der Achse weg ist.\n\n[[Klick]]\n\n> **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.\n> ~ J = m₁ · r₁² + m₂ · r₂² + …\n> | Zeichen | Bedeutung | Einheit |\n> | J | Trägheits­moment | [J] = 1 kg · m² |\n> | m₁, m₂ | Massen der Teile | [m] = 1 kg |\n> | r₁, r₂ | Abstände von der Achse | [r] = 1 m |\n> Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.\n\n[[Klick]]\n\n| | Arme ausgestreckt | Arme angezogen |\n| J | [[+]] 3 kg·m² | [[+]] 1 kg·m² |\n| ω | [[+]] 2 rad/s | [[+]] 6 rad/s |\n| J · ω | [[+]] 3 · 2 = **6** | [[+]] 1 · 6 = **6** |\n\n[[Klick]]\n\n> **Drehimpuls:**\n> ~ L = J · ω\n> **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:\n> ~ J · ω = J′ · ω′\n> Kleineres Trägheitsmoment, schnellere Drehung.\n\n[[Klick]]\n\n**Mini-Experiment:** Bürosessel, zwei volle Wasserflaschen, Füße hoch, anschubsen lassen, Arme anziehen, wieder ausstrecken. Danach kurz sitzen bleiben!"
+    "text": "**Mia sitzt am Drehsessel, in jeder Hand eine Hantel, die Arme weit ausgestreckt. Tom schubst sie an. Dann zieht sie die Arme an. Was passiert?**\n\n[[Animation sesseldreh]]\n\n[[Klick]]\n\nSie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zählt nicht nur die Masse, sondern auch, wie weit sie von der Achse weg ist.\n\n[[Klick]]\n\n> **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.\n> ~ J = m₁ · r₁² + m₂ · r₂² + …\n> | Zeichen | Bedeutung | Einheit |\n> | J | Trägheits­moment | [J] = 1 kg · m² |\n> | m₁, m₂ | Massen der Teile | [m] = 1 kg |\n> | r₁, r₂ | Abstände von der Achse | [r] = 1 m |\n> Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.\n\n[[Klick]]\n\n| | Arme ausgestreckt | Arme angezogen |\n| J | [[+]] 3 kg·m² | [[+]] 1 kg·m² |\n| ω | [[+]] 2 rad/s | [[+]] 6 rad/s |\n| J · ω | [[+]] 3 · 2 = **6** | [[+]] 1 · 6 = **6** |\n\n[[Klick]]\n\n> **Drehimpuls:**\n> [[Skizze ph-mb-dreh]]\n> ~ L = J · ω\n> **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:\n> ~ J · ω = J′ · ω′\n> Kleineres Trägheitsmoment, schnellere Drehung.\n\n[[Klick]]\n\n**Mini-Experiment:** Bürosessel, zwei volle Wasserflaschen, Füße hoch, anschubsen lassen, Arme anziehen, wieder ausstrecken. Danach kurz sitzen bleiben!"
    },
    {
     "typ": "text",
@@ -2180,7 +2180,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
+    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Airhockey) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
    },
    {
     "typ": "aufgaben",
@@ -9350,7 +9350,7 @@
    {
     "typ": "text",
     "titel": "Wie viel ist viel?",
-    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | [E] = 1 J oder 1 kWh |\n> | P | Leistung | [P] = 1 W oder 1 kW |\n> | t | Zeit | [t] = 1 s oder 1 h |"
+    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | [E] = 1 J oder 1 kWh |\n> | P | Leistung | [P] = 1 W oder 1 kW |\n> | t | Zeit | [t] = 1 s oder 1 h |\n> **In Worten:** Je größer die Leistung und je länger die Zeit, desto mehr Energie wird umgewandelt."
    },
    {
     "typ": "text",
@@ -9401,12 +9401,12 @@
    {
     "typ": "text",
     "titel": "Zur Erinnerung: Was ist eine Kraft?",
-    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | [F_G] = 1 N |\n> | m | Masse | [m] = 1 kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |"
+    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | [F_G] = 1 N |\n> | m | Masse | [m] = 1 kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |\n> **In Worten:** Doppelte Masse, doppelte Gewichtskraft. Am Mond ist g kleiner, dort ist alles leichter."
    },
    {
     "typ": "text",
     "titel": "Über die Rampe",
-    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |\n> | F | Kraft in Richtung des Weges | [F] = 1 N |\n> | s | Weg | [s] = 1 m |\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
+    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |\n> | F | Kraft in Richtung des Weges | [F] = 1 N |\n> | s | Weg | [s] = 1 m |\n> **In Worten:** Die Arbeit ist umso größer, je größer die Kraft und je länger der Weg ist.\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
    },
    {
     "typ": "aufgaben",
@@ -9419,7 +9419,7 @@
    {
     "typ": "text",
     "titel": "Gespeicherte Arbeit",
-    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lage­energie | [E] = 1 J |\n> | m · g | Gewichts­kraft | [F_G] = 1 N |\n> | h | Höhe | [h] = 1 m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
+    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lage­energie | [E] = 1 J |\n> | m · g | Gewichts­kraft | [F_G] = 1 N |\n> | h | Höhe | [h] = 1 m |\n> **In Worten:** Je schwerer ein Körper ist und je höher er liegt, desto mehr Lageenergie hat er.\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
    },
    {
     "typ": "text",
@@ -9442,7 +9442,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lage­energie | E = m · g · h |\n> | Einheit | [W] = 1 N · m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
+    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g: doppelte Masse, doppelte Kraft; 1 kg rund 10 N |\n> | Arbeit | W = F · s: Kraft mal Weg, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lage­energie | E = m · g · h: je schwerer und je höher, desto mehr |\n> | Einheit | [W] = 1 N · m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",
@@ -9475,7 +9475,7 @@
    {
     "typ": "text",
     "titel": "Wie gut ist ein Kraftwerk?",
-    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| neues Solarmodul | [[+]] rund 23 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | ohne Einheit, oft in % |\n> | E_nutz | genutzte Energie | [E] = 1 J |\n> | E_zu | zugeführte Energie | [E] = 1 J |\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
+    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| neues Solarmodul | [[+]] rund 23 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | ohne Einheit, oft in % |\n> | E_nutz | genutzte Energie | [E] = 1 J |\n> | E_zu | zugeführte Energie | [E] = 1 J |\n> **In Worten:** Der Wirkungsgrad sagt, welcher Teil der zugeführten Energie genutzt wird.\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
    },
    {
     "typ": "aufgaben",
@@ -9688,7 +9688,7 @@
    {
     "typ": "text",
     "titel": "Alles strahlt",
-    "text": "**Warum sieht eine Wärmebildkamera dich im Dunkeln?**\n\n[[Klick]]\n\nJeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** und desto **kurzwelliger**.\n\n[[Klick]]\n\n| | Temperatur | strahlt vor allem |\n| Sonne | rund 5500 °C | [[+]] sichtbares Licht |\n| Erde | rund 15 °C | [[+]] Infrarot (Wärme­strahlung) |\n\n[[Klick]]\n\n> Die Energie kommt als **sichtbares Licht** zur Erde und verlässt sie als **Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt."
+    "text": "**Warum sieht eine Wärmebildkamera dich im Dunkeln?**\n\n[[Klick]]\n\nJeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** und desto **kurzwelliger**.\n\n[[Klick]]\n\n| | Temperatur | strahlt vor allem |\n| Sonne | rund 5500 °C | [[+]] Licht und kurzwelliges Infrarot |\n| Erde | rund 15 °C | [[+]] langwelliges Infrarot (Wärme­strahlung) |\n\n[[Klick]]\n\n> Die Strahlung der Sonne ist **kurzwellig**, am stärksten ist sie im sichtbaren Licht. Die Strahlung der Erde ist **langwelliges Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt."
    },
    {
     "typ": "text",
@@ -9735,7 +9735,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | herein | sichtbares Licht der Sonne |\n> | hinaus | Infrarot der Erde |\n> | Gleich­gewicht | herein = hinaus, dann bleibt die Temperatur gleich |\n> | Treib­haus­gase | Wasser­dampf, CO₂, Methan; nehmen Infrarot auf |\n> | natürlich | rund +33 °C |\n> | verstärkt | CO₂ um die Hälfte mehr, bisher rund +1,4 °C |\n\n**Rückblick:** B ist richtig. Warum nicht A?\n\n[[Klick]]\n\nAus dem Erdinneren kommen nur rund 0,1 W je m², von der Sonne bleiben 238 W je m²."
+    "text": "> | | Merke |\n> | herein | Sonnenlicht, kurzwellig |\n> | hinaus | Infrarot der Erde, langwellig |\n> | Gleich­gewicht | herein = hinaus, dann bleibt die Temperatur gleich |\n> | Treib­haus­gase | Wasser­dampf, CO₂, Methan; nehmen Infrarot auf |\n> | natürlich | rund +33 °C |\n> | verstärkt | CO₂ um die Hälfte mehr, bisher rund +1,4 °C |\n\n**Rückblick:** B ist richtig. Warum nicht A?\n\n[[Klick]]\n\nAus dem Erdinneren kommen nur rund 0,1 W je m², von der Sonne bleiben 238 W je m²."
    },
    {
     "typ": "aufgaben",
@@ -9934,12 +9934,12 @@
    {
     "typ": "text",
     "titel": "Zu viel auf einmal",
-    "text": "**Wasserkocher, Heizstrahler und Föhn an einem Verteiler. Was passiert?**\n\n[[Animation pusicher]]\n\n[[Klick]]\n\nAus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 W | 230 V]] [[+]] = 10 A\n\n[[Klick]]\n\nWie viele solche Geräte verträgt eine Leitung mit 16 A?\n\n[[Klick]]\n\nNur eines. Zwei würden 20 A brauchen, und der Schalter löst aus."
+    "text": "**Wasserkocher, Heizstrahler und Föhn an einem Verteiler. Was passiert?**\n\n[[Animation pusicher]]\n\n[[Klick]]\n\nAus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 W | 230 V]] [[+]] = 10 A\n\n[[Klick]]\n\n> ~ I = [[P | U]]\n> | Zeichen | Bedeutung | Einheit |\n> | I | Strom­stärke | [I] = 1 A |\n> | P | Leistung | [P] = 1 W |\n> | U | Spannung | [U] = 1 V |\n> **In Worten:** Bei gleicher Spannung gilt: Je größer die Leistung, desto größer der Strom.\n\n[[Klick]]\n\nWie viele solche Geräte verträgt eine Leitung mit 16 A?\n\n[[Klick]]\n\nNur eines. Zwei würden 20 A brauchen, und der Schalter löst aus."
    },
    {
     "typ": "text",
     "titel": "Was kostet das?",
-    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | [E] = 1 kWh |\n> | P | Leistung | [P] = 1 kW |\n> | t | Zeit | [t] = 1 h |\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
+    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | [E] = 1 kWh |\n> | P | Leistung | [P] = 1 kW |\n> | t | Zeit | [t] = 1 h |\n> **In Worten:** Ein Gerät braucht umso mehr Energie, je größer seine Leistung ist und je länger es läuft.\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
    },
    {
     "typ": "aufgaben",
@@ -9957,7 +9957,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Steckdose | 230 V Wechselspannung, 50 Hz |\n> | L, N, PE | Außenleiter, Neutralleiter, Schutz­leiter |\n> | gefährlich | ab rund 30 mA durch den Körper |\n> | FI | vergleicht hin und zurück, schützt Menschen |\n> | Leitungs­schutz­schalter | schützt Leitungen vor zu viel Strom |\n> | Energie | E = P · t, in kWh |\n\n**Rückblick:** C ist richtig. Die Bügel sind der Schutzleiter. Manche Geräte haben keinen dritten Kontakt. Wie sind sie geschützt?\n\n[[Klick]]\n\nSie haben ein Gehäuse aus Kunststoff, das doppelt isoliert (Zeichen: zwei Quadrate ineinander)."
+    "text": "> | | Merke |\n> | Steckdose | 230 V Wechselspannung, 50 Hz |\n> | L, N, PE | Außenleiter, Neutralleiter, Schutz­leiter |\n> | gefährlich | ab rund 30 mA durch den Körper |\n> | FI | vergleicht hin und zurück, schützt Menschen |\n> | Leitungs­schutz­schalter | schützt Leitungen vor zu viel Strom |\n> | Energie | E = P · t: Leistung mal Zeit, in kWh |\n\n**Rückblick:** C ist richtig. Die Bügel sind der Schutzleiter. Manche Geräte haben keinen dritten Kontakt. Wie sind sie geschützt?\n\n[[Klick]]\n\nSie haben ein Gehäuse aus Kunststoff, das doppelt isoliert (Zeichen: zwei Quadrate ineinander)."
    },
    {
     "typ": "aufgaben",
@@ -10136,7 +10136,7 @@
    {
     "typ": "text",
     "titel": "Nie ohne Widerstand",
-    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Bild po-led]]\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom."
+    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Bild po-led]]\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom.\n> ~ R = [[U_R | I]]\n> | Zeichen | Bedeutung | Einheit |\n> | R | Vor­wider­stand | [R] = 1 Ω |\n> | U_R | Spannung am Vor­wider­stand | [U] = 1 V |\n> | I | Strom durch die LED | [I] = 1 A |\n> **In Worten:** Je mehr Spannung übrig bleibt und je kleiner der Strom sein soll, desto größer muss der Widerstand sein."
    },
    {
     "typ": "text",
@@ -10394,7 +10394,7 @@
    {
     "typ": "text",
     "titel": "Wasser ist träge",
-    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | [Q] = 1 J |\n> | c | spezifische Wärme­kapazität | [c] = 1 J/(kg · °C) |\n> | m | Masse | [m] = 1 kg |\n> | ΔT | Temperatur­änderung | [ΔT] = 1 °C oder 1 K |"
+    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | [Q] = 1 J |\n> | c | spezifische Wärme­kapazität | [c] = 1 J/(kg · °C) |\n> | m | Masse | [m] = 1 kg |\n> | ΔT | Temperatur­änderung | [ΔT] = 1 °C oder 1 K |\n> **In Worten:** Man braucht umso mehr Wärme, je größer die Masse, je größer die Temperaturänderung und je größer die Wärmekapazität des Stoffs ist."
    },
    {
     "typ": "aufgaben",
@@ -10412,7 +10412,7 @@
    {
     "typ": "text",
     "titel": "Zwei Wege, ein Gas zu erwärmen",
-    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme | Arbeit | innere Energie |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammen­drücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.\n> ~ ΔU = Q + W\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
+    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme | Arbeit | innere Energie |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammen­drücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Innere Energie ändert sich durch **Wärme** und **Arbeit**.\n> ~ ΔU = Q + W\n> | Zeichen | Bedeutung | Einheit |\n> | ΔU | Änderung der inneren Energie | [U] = 1 J |\n> | Q | zugeführte Wärme | [Q] = 1 J |\n> | W | zugeführte Arbeit | [W] = 1 J |\n> **In Worten:** Was als Wärme oder Arbeit hineingeht, steckt danach als innere Energie im Körper. Gibt er etwas ab, zählt es negativ.\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
    },
    {
     "typ": "aufgaben",
@@ -10425,7 +10425,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Temperatur | mittlere Bewegungs­energie der Teilchen |\n> | innere Energie U | Energie aller Teilchen zusammen |\n> | Wärme Q | geht von selbst von heiß nach kalt |\n> | erwärmen | Q = c · m · ΔT, Wasser: c = 4200 J/(kg · °C) |\n> | schmelzen, verdampfen | viel Energie, gleiche Temperatur |\n> | erster Hauptsatz | ΔU = Q + W |\n\n**Rückblick:** B ist richtig. Käse enthält viel Wasser und Fett, also viel gespeicherte Energie. Er klebt außerdem an der Zunge und leitet die Wärme gut weiter. Heißer als der Grill kann er nicht werden."
+    "text": "> | | Merke |\n> | Temperatur | mittlere Bewegungs­energie der Teilchen |\n> | innere Energie U | Energie aller Teilchen zusammen |\n> | Wärme Q | geht von selbst von heiß nach kalt |\n> | erwärmen | Q = c · m · ΔT: mehr Masse, mehr Grad, mehr Wärme |\n> | Wasser | speichert besonders viel: 4200 J für 1 kg und 1 °C |\n> | schmelzen, verdampfen | viel Energie, gleiche Temperatur |\n> | erster Hauptsatz | ΔU = Q + W: Wärme und Arbeit ändern die innere Energie |\n\n**Rückblick:** B ist richtig. Käse enthält viel Wasser und Fett, also viel gespeicherte Energie. Er klebt außerdem an der Zunge und leitet die Wärme gut weiter. Heißer als der Grill kann er nicht werden."
    },
    {
     "typ": "aufgaben",
@@ -10471,7 +10471,7 @@
    {
     "typ": "text",
     "titel": "Motoren brauchen Kälte",
-    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad im besten Fall | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | [T] = 1 K |\n> | T_heiß | Temperatur der heißen Seite | [T] = 1 K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
+    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad im besten Fall | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | [T] = 1 K |\n> | T_heiß | Temperatur der heißen Seite | [T] = 1 K |\n> **In Worten:** Je heißer die heiße und je kälter die kalte Seite, desto mehr von der Wärme kann man höchstens nutzen.\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
    },
    {
     "typ": "text",
@@ -10522,12 +10522,12 @@
    {
     "typ": "text",
     "titel": "Licht wird langsamer",
-    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | [c] = 1 km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | [c] = 1 km/s |"
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | [c] = 1 km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | [c] = 1 km/s |\n> **In Worten:** Die Brechzahl sagt, wievielmal so schnell Licht im Vakuum ist. Je langsamer das Licht im Stoff, desto größer ist n."
    },
    {
     "typ": "text",
     "titel": "Messstation: Winkel ablesen",
-    "text": "**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| von Luft in Wasser: Einfalls­winkel | Brechungs­winkel |\n| 0° | 0° |\n| 30° | [[+]] 22° |\n| 45° | [[+]] 32° |\n| 60° | [[+]] 41° |\n\n[[Klick]]\n\n> **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.\n\nGenau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β."
+    "text": "**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| von Luft in Wasser: Einfalls­winkel | Brechungs­winkel |\n| 0° | 0° |\n| 30° | [[+]] 22° |\n| 45° | [[+]] 32° |\n| 60° | [[+]] 41° |\n\n[[Klick]]\n\n> **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.\n\nGenau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β.\n\n[[Klick]]\n\nIn Worten: Im Stoff mit der größeren Brechzahl ist der Winkel zum Lot kleiner."
    },
    {
     "typ": "aufgaben",
@@ -10563,7 +10563,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Brechung | Richtungsänderung, weil die Geschwin­digkeit anders ist |\n> | Brechzahl | n = c : c_Stoff; Wasser 1,33; Glas 1,5 |\n> | langsamer | zum Lot hin |\n> | Total­reflexion | nur von n groß nach n klein, ab dem Grenzwinkel |\n> | Dispersion | Blau wird stärker gebrochen als Rot |\n> | Beugung | deutlich, wenn die Öffnung etwa so groß wie λ ist |\n\n**Rückblick:** B ist richtig. Ein Pool mit 2 m Tiefe sieht von oben nur rund 1,5 m tief aus. Warum ist das gefährlich?\n\n[[Klick]]\n\nNichtschwimmer unterschätzen die Tiefe."
+    "text": "> | | Merke |\n> | Brechung | Richtungsänderung, weil die Geschwin­digkeit anders ist |\n> | Brechzahl | n = c : c_Stoff: je langsamer das Licht, desto größer; Glas 1,5 |\n> | langsamer | zum Lot hin |\n> | Total­reflexion | nur von n groß nach n klein, ab dem Grenzwinkel |\n> | Dispersion | Blau wird stärker gebrochen als Rot |\n> | Beugung | deutlich, wenn die Öffnung etwa so groß wie λ ist |\n\n**Rückblick:** B ist richtig. Ein Pool mit 2 m Tiefe sieht von oben nur rund 1,5 m tief aus. Warum ist das gefährlich?\n\n[[Klick]]\n\nNichtschwimmer unterschätzen die Tiefe."
    },
    {
     "typ": "aufgaben",
@@ -10596,7 +10596,7 @@
    {
     "typ": "text",
     "titel": "Was steht auf dem Akku?",
-    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A?\n\n[[Klick]]\n\nZehn Stunden.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | [E] = 1 Wh |\n> | U | Spannung | [U] = 1 V |\n> | Q | Ladung („Kapazität“) | [Q] = 1 Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
+    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A?\n\n[[Klick]]\n\nZehn Stunden.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | [E] = 1 Wh |\n> | U | Spannung | [U] = 1 V |\n> | Q | Ladung („Kapazität“) | [Q] = 1 Ah |\n> **In Worten:** Ein Akku speichert umso mehr Energie, je größer seine Spannung und je größer seine Ladung ist.\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
    },
    {
     "typ": "aufgaben",
@@ -10632,7 +10632,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Batterie | chemische Energie wird elektrische |\n> | Spannung | hängt von den Stoffen ab |\n> | Ladung in Ah | hängt von der Größe ab |\n> | Energie | E = U · Q |\n> | Serie | Spannungen addieren |\n> | parallel | Ladungen addieren |\n\n**Rückblick:** B ist richtig. Woran merkt man es?\n\n[[Klick]]\n\nDer Zinknagel wird mit der Zeit dünner. Die Zitrone dient nur als Lösung, in der Ionen wandern."
+    "text": "> | | Merke |\n> | Batterie | chemische Energie wird elektrische |\n> | Spannung | hängt von den Stoffen ab |\n> | Ladung in Ah | hängt von der Größe ab |\n> | Energie | E = U · Q: Spannung mal Ladung |\n> | Serie | Spannungen addieren |\n> | parallel | Ladungen addieren |\n\n**Rückblick:** B ist richtig. Woran merkt man es?\n\n[[Klick]]\n\nDer Zinknagel wird mit der Zeit dünner. Die Zitrone dient nur als Lösung, in der Ionen wandern."
    },
    {
     "typ": "aufgaben",
@@ -10660,12 +10660,12 @@
    {
     "typ": "text",
     "titel": "Kraft mal Hebelarm",
-    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | [M] = 1 N · m |\n> | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |\n> | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
+    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | [M] = 1 N · m |\n> | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |\n> | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |\n> **In Worten:** Eine Kraft dreht umso stärker, je größer sie ist und je weiter weg von der Achse sie angreift.\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
    },
    {
     "typ": "text",
     "titel": "Der Kran darf nicht kippen",
-    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t. Ein breiter Fuß und die Gewichte am Boden gleichen einen Unterschied aus, aber nur bis zu einer Grenze."
+    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n> | Zeichen | Bedeutung | Einheit |\n> | F₁, F₂ | Kraft links, Kraft rechts | [F] = 1 N |\n> | r₁, r₂ | Hebelarm links, rechts | [r] = 1 m |\n> **In Worten:** Wer doppelt so weit außen zieht, braucht nur die halbe Kraft.\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t. Ein breiter Fuß und die Gewichte am Boden gleichen einen Unterschied aus, aber nur bis zu einer Grenze."
    },
    {
     "typ": "aufgaben",
@@ -10696,7 +10696,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Dreh­moment | M = F · r, Einheit N·m |\n> | Hebelgesetz | F₁ · r₁ = F₂ · r₂ |\n> | langer Hebel | weniger Kraft, mehr Weg |\n> | Schwer­punkt | dort denkt man sich die ganze Masse |\n> | steht sicher | Linie durch den Schwer­punkt trifft die Standfläche |\n\n**Rückblick:** B ist richtig. Ihre Kraft bleibt gleich, nur der Hebelarm wird länger.\n\n**Achtung:** N·m ist hier keine Energie, obwohl 1 J auch 1 N·m ist. Beim Drehmoment stehen Kraft und Hebelarm **senkrecht** aufeinander, bei der Arbeit wirkt die Kraft **entlang** des Wegs."
+    "text": "> | | Merke |\n> | Dreh­moment | M = F · r: Kraft mal Hebelarm, in N·m |\n> | Hebelgesetz | F₁ · r₁ = F₂ · r₂: doppelter Hebelarm, halbe Kraft |\n> | langer Hebel | weniger Kraft, mehr Weg |\n> | Schwer­punkt | dort denkt man sich die ganze Masse |\n> | steht sicher | Linie durch den Schwer­punkt trifft die Standfläche |\n\n**Rückblick:** B ist richtig. Ihre Kraft bleibt gleich, nur der Hebelarm wird länger.\n\n**Achtung:** N·m ist hier keine Energie, obwohl 1 J auch 1 N·m ist. Beim Drehmoment stehen Kraft und Hebelarm **senkrecht** aufeinander, bei der Arbeit wirkt die Kraft **entlang** des Wegs."
    },
    {
     "typ": "aufgaben",
@@ -10816,7 +10816,7 @@
    {
     "typ": "text",
     "titel": "Jedes Teilchen hat ein Spiegelbild",
-    "text": "**Antimaterie klingt nach Film. In der Klinik verwendet man sie jeden Tag.**\n\n| Teilchen | Anti­teilchen |\n| Elektron, −1 | [[+]] Positron, +1 |\n| Proton, +1 | [[+]] Antiproton, −1 |\n\n[[Klick]]\n\nTreffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wird Energie.\n\n[[Klick]]\n\n1 g Antimaterie und 1 g Materie:\n\n~ m = 0,002 kg\n~ E = m · c² [[+]] = 0,002 · 9 · 10¹⁶ J [[+]] = 1,8 · 10¹⁴ J\n\nDas entspricht rund 50 Millionen kWh. Gefährlich?\n\n[[Klick]]\n\nAlle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm."
+    "text": "**Antimaterie klingt nach Film. In der Klinik verwendet man sie jeden Tag.**\n\n| Teilchen | Anti­teilchen |\n| Elektron, −1 | [[+]] Positron, +1 |\n| Proton, +1 | [[+]] Antiproton, −1 |\n\n[[Klick]]\n\nTreffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wird Energie.\n\n[[Klick]]\n\n1 g Antimaterie und 1 g Materie:\n\n~ m = 0,002 kg\n~ c = 3 · 10⁸ m/s\n~ E = m · c² [[+]] = 0,002 · 9 · 10¹⁶ J [[+]] = 1,8 · 10¹⁴ J\n\n[[Klick]]\n\n> ~ E = m · c²\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | [E] = 1 J |\n> | m | Masse | [m] = 1 kg |\n> | c | Licht­geschwin­digkeit | [c] = 1 m/s |\n> **In Worten:** In jeder Masse steckt Energie. Schon wenig Masse entspricht sehr viel Energie, weil c² so groß ist.\n\nDas entspricht rund 50 Millionen kWh. Gefährlich?\n\n[[Klick]]\n\nAlle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm."
    },
    {
     "typ": "text",
@@ -10839,7 +10839,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Quarks | u (+2/3) und d (−1/3) |\n> | Proton, Neutron | uud, udd |\n> | starke Kraft | hält Quarks zusammen, lässt beim Ziehen nicht nach |\n> | Anti­teilchen | gleiche Masse, entgegengesetzte Ladung |\n> | Zerstrahlung | Masse wird Energie, E = m · c² |\n> | Beschleu­niger | Energie wird zu neuen Teilchen |\n\n**Rückblick:** Nach heutigem Wissen ist B richtig. Ob Quarks selbst aus etwas bestehen?\n\n[[Klick]]\n\nMan hat bisher nichts gefunden. Ausschließen kann man es nicht."
+    "text": "> | | Merke |\n> | Quarks | u (+2/3) und d (−1/3) |\n> | Proton, Neutron | uud, udd |\n> | starke Kraft | hält Quarks zusammen, lässt beim Ziehen nicht nach |\n> | Anti­teilchen | gleiche Masse, entgegengesetzte Ladung |\n> | Zerstrahlung | E = m · c²: aus wenig Masse wird sehr viel Energie |\n> | Beschleu­niger | Energie wird zu neuen Teilchen |\n\n**Rückblick:** Nach heutigem Wissen ist B richtig. Ob Quarks selbst aus etwas bestehen?\n\n[[Klick]]\n\nMan hat bisher nichts gefunden. Ausschließen kann man es nicht."
    },
    {
     "typ": "aufgaben",
@@ -10885,7 +10885,7 @@
    {
     "typ": "text",
     "titel": "Energie wird zu Masse",
-    "text": "**Zwei Elektronen stoßen zusammen, heraus kommt etwas 200-mal so Schweres. Wie geht das?** Erhöhe die Energie.\n\n[[Animation pocrash]]\n\n[[Klick]]\n\n| Energie | kann entstehen |\n| 0,3 GeV | [[+]] Myon und Antimyon |\n| 92 GeV | [[+]] Z-Teilchen |\n| 250 GeV | [[+]] Higgs-Teilchen (zusammen mit einem Z) |\n| 350 GeV | [[+]] top und Antitop |\n\n[[Klick]]\n\n> Aus Bewegungsenergie kann Masse werden: E = m · c². Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.\n\n[[Klick]]\n\nWarum entsteht nie ein einzelnes Myon, sondern immer ein Paar?\n\n[[Klick]]\n\nDie Ladung muss erhalten bleiben. Vorher war sie −1 + 1 = 0."
+    "text": "**Zwei Elektronen stoßen zusammen, heraus kommt etwas 200-mal so Schweres. Wie geht das?** Erhöhe die Energie.\n\n[[Animation pocrash]]\n\n[[Klick]]\n\n| Energie | kann entstehen |\n| 0,3 GeV | [[+]] Myon und Antimyon |\n| 92 GeV | [[+]] Z-Teilchen |\n| 250 GeV | [[+]] Higgs-Teilchen (zusammen mit einem Z) |\n| 350 GeV | [[+]] top und Antitop |\n\n[[Klick]]\n\n> Aus Bewegungsenergie kann Masse werden: E = m · c². **In Worten:** Je schwerer ein Teilchen, desto mehr Energie braucht man dafür. Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.\n\n[[Klick]]\n\nWarum entsteht nie ein einzelnes Myon, sondern immer ein Paar?\n\n[[Klick]]\n\nDie Ladung muss erhalten bleiben. Vorher war sie −1 + 1 = 0."
    },
    {
     "typ": "text",
@@ -10941,7 +10941,7 @@
    {
     "typ": "text",
     "titel": "Messstation: Galaxien",
-    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | [v] = 1 km/s |\n> | H | Hubble-Konstante, rund 21 | km/s je Mio. Lichtjahre |\n> | d | Entfer­nung | [d] = 1 Mio. Lichtjahre |\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
+    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:**\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | [v] = 1 km/s |\n> | H | Hubble-Zahl, rund 21 | km/s je Mio. Lichtjahre |\n> | d | Entfer­nung | [d] = 1 Mio. Lichtjahre |\n> **In Worten:** Je weiter eine Galaxie entfernt ist, desto schneller entfernt sie sich. Doppelte Entfernung, doppelte Geschwindigkeit.\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
    },
    {
     "typ": "aufgaben",
@@ -10982,7 +10982,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Ausdehnung | Der Raum dehnt sich, es gibt keine Mitte. |\n> | Hubble-Lemaître | v = H · d |\n> | Alter | 13,8 Milliarden Jahre |\n> | Belege | Galaxien­flucht, Hinter­grund­strahlung (2,7 K), 75 % H und 25 % He |\n> | Inhalt | 5 % normale Materie, 27 % dunkle Materie, 68 % dunkle Energie |\n\n**Rückblick:** B ist richtig. Auch dort, wo du gerade sitzt, war der Urknall."
+    "text": "> | | Merke |\n> | Ausdehnung | Der Raum dehnt sich, es gibt keine Mitte. |\n> | Hubble-Lemaître | v = H · d: doppelt so weit, doppelt so schnell |\n> | Alter | 13,8 Milliarden Jahre |\n> | Belege | Galaxien­flucht, Hinter­grund­strahlung (2,7 K), 75 % H und 25 % He |\n> | Inhalt | 5 % normale Materie, 27 % dunkle Materie, 68 % dunkle Energie |\n\n**Rückblick:** B ist richtig. Auch dort, wo du gerade sitzt, war der Urknall."
    },
    {
     "typ": "aufgaben",

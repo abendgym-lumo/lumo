@@ -173,7 +173,8 @@ Wie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?
 > | Q | Wärme | [Q] = 1 J |
 > | c | spezifische Wärmekapazität | [c] = 1 J/(kg · °C) |
 > | m | Masse | [m] = 1 kg |
-> | ΔT | Temperaturänderung | [ΔT] = 1 °C oder 1 K |""")
+> | ΔT | Temperaturänderung | [ΔT] = 1 °C oder 1 K |
+> **In Worten:** Man braucht umso mehr Wärme, je größer die Masse, je größer die Temperaturänderung und je größer die Wärmekapazität des Stoffs ist.""")
 A('Übung 1', [
  tab('waermen', 'Wie viel Energie?', 'Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.', [['', 'm in kg', 'ΔT in °C', 'Q in kJ'], ['Teewasser', '1', '80', '?320'], ['Babybad', '20', '25', '?2000'], ['Wärmflasche', '2', '?40', '320']], 'Q = c · m · ΔT', '4000 · 1 · 80 = 320 000 J = 320 kJ; 4000 · 20 · 25 = 2 000 000 J = 2000 kJ; 320 000 : 8000 = 40 °C.'),
  mc('see', 'Milder Herbst', 'Am Attersee ist der Herbst milder als im Umland. Warum?', ['Der See hat im Sommer viel Energie gespeichert und gibt sie langsam ab.', 'Im See ist es immer 20 °C.', 'Wasser erzeugt Wärme, wenn es kalt wird.', 'Am See scheint die Sonne länger.'], ['Er kühlt auch ab, nur sehr langsam.', 'Energie entsteht nicht, sie war gespeichert.', 'Die Sonnenscheindauer ist fast gleich.'], 'Wasser hat eine große Wärmekapazität.', 'Große Masse, große Wärmekapazität: ein riesiger Wärmespeicher.'),
@@ -210,8 +211,13 @@ T('Zwei Wege, ein Gas zu erwärmen', """**Beim Aufpumpen wird die Fahrradpumpe h
 
 [[Klick]]
 
-> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.
+> **Erster Hauptsatz:** Innere Energie ändert sich durch **Wärme** und **Arbeit**.
 > ~ ΔU = Q + W
+> | Zeichen | Bedeutung | Einheit |
+> | ΔU | Änderung der inneren Energie | [U] = 1 J |
+> | Q | zugeführte Wärme | [Q] = 1 J |
+> | W | zugeführte Arbeit | [W] = 1 J |
+> **In Worten:** Was als Wärme oder Arbeit hineingeht, steckt danach als innere Energie im Körper. Gibt er etwas ab, zählt es negativ.
 
 Das ist der Satz von der Energieerhaltung, angewendet auf Wärme.""")
 A('Übung 2', [
@@ -222,9 +228,10 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Temperatur | mittlere Bewegungsenergie der Teilchen |
 > | innere Energie U | Energie aller Teilchen zusammen |
 > | Wärme Q | geht von selbst von heiß nach kalt |
-> | erwärmen | Q = c · m · ΔT, Wasser: c = 4200 J/(kg · °C) |
+> | erwärmen | Q = c · m · ΔT: mehr Masse, mehr Grad, mehr Wärme |
+> | Wasser | speichert besonders viel: 4200 J für 1 kg und 1 °C |
 > | schmelzen, verdampfen | viel Energie, gleiche Temperatur |
-> | erster Hauptsatz | ΔU = Q + W |
+> | erster Hauptsatz | ΔU = Q + W: Wärme und Arbeit ändern die innere Energie |
 
 **Rückblick:** B ist richtig. Käse enthält viel Wasser und Fett, also viel gespeicherte Energie. Er klebt außerdem an der Zunge und leitet die Wärme gut weiter. Heißer als der Grill kann er nicht werden.""")
 A('Selbsttest', [
@@ -237,7 +244,7 @@ PK([
  mc('pk-metall', 'Löffel aus Metall, Löffel aus Holz', 'Beide Löffel liegen seit Stunden in der Lade. Der aus Metall fühlt sich kälter an. Welche Temperatur haben sie?', ['beide dieselbe', 'der Metalllöffel ist kälter', 'der Holzlöffel ist kälter', 'das hängt von der Farbe ab'], ['Er leitet nur die Wärme der Hand schneller ab.', 'Er fühlt sich wärmer an, hat aber Zimmertemperatur.', 'Die Farbe spielt hier keine Rolle.'], 'Was spürt die Haut eigentlich?', 'Nach Stunden haben beide Zimmertemperatur. Metall leitet die Wärme schnell weg, darum fühlt es sich kalt an.'),
  tab('pk-misch', 'Mischen', '1 kg Wasser mit 80 °C wird mit kaltem Wasser von 20 °C gemischt.', [['kaltes Wasser', 'Mischtemperatur in °C'], ['1 kg', '?50'], ['2 kg', '?40'], ['5 kg', '?30']], 'Das warme Wasser gibt so viel ab, wie das kalte aufnimmt.', '(80 + 20) : 2 = 50 °C; (80 + 40) : 3 = 40 °C; (80 + 100) : 6 = 30 °C.'),
  mc('pk-foehn', 'Föhnwind', 'Luft sinkt auf der Alpennordseite schnell ins Tal und wird dabei zusammengedrückt. Was passiert mit ihrer Temperatur?', ['Sie steigt, weil Arbeit am Gas verrichtet wird.', 'Sie sinkt, weil oben Schnee liegt.', 'Sie bleibt gleich, weil niemand heizt.', 'Sie steigt, weil die Sonne näher ist.'], ['Die Luft kommt zwar kalt an den Gipfel, erwärmt sich aber beim Sinken.', 'Auch ohne Wärme kann U steigen.', 'Im Tal ist man sogar weiter weg.'], 'Fahrradpumpe!', 'Rund 1 °C je 100 m. Darum ist Föhn warm und trocken.'),
- lue('pk-teilchen', 'Teilchenbild', 'Beim Erwärmen werden die Teilchen {{schneller|größer|schwerer}}. Beim Schmelzen lösen sich {{Bindungen|Atome|Elektronen}}, die Temperatur {{bleibt gleich|steigt|sinkt}}. Verdunstet Schweiß, verlassen die {{schnellsten|langsamsten}} Teilchen die Haut, und zurück bleibt es {{kühler|wärmer}}.', 'Denk an die Bewegung.', 'Schneller; Bindungen; bleibt gleich; schnellste; kühler.'),
+ lue('pk-teilchen', 'Teilchenbild', 'Beim Erwärmen werden die Teilchen {{schneller|größer|schwerer}}. Beim Schmelzen lösen sich {{Bindungen|Atomkerne|Elektronen}}, die Temperatur {{bleibt gleich|steigt|sinkt}}. Verdunstet Schweiß, verlassen die {{schnellsten|langsamsten}} Teilchen die Haut, und zurück bleibt es {{kühler|wärmer}}.', 'Denk an die Bewegung.', 'Schneller; Bindungen; bleibt gleich; schnellste; kühler.'),
  mc('pk-eis', 'Der Eiswürfel', 'Was kühlt ein Getränk besser: 50 g Eis mit 0 °C oder 50 g Wasser mit 0 °C?', ['Das Eis, weil es zum Schmelzen zusätzlich viel Energie aufnimmt.', 'Beide gleich, sie haben dieselbe Temperatur.', 'Das Wasser, weil es sich besser mischt.', 'Keines, beide sind zu klein.'], ['Die Temperatur allein entscheidet nicht.', 'Mischen geht schnell, aber es nimmt weniger Energie auf.', 'Man merkt es deutlich.'], 'Schmelzen braucht 334 J je Gramm.', '50 g Eis nehmen beim Schmelzen rund 17 000 J auf, das Wasser hat diesen Vorteil nicht.'),
 ])
 
@@ -314,6 +321,7 @@ Ohne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an di
 > | η | Wirkungsgrad im besten Fall | ohne Einheit |
 > | T_kalt | Temperatur der kalten Seite | [T] = 1 K |
 > | T_heiß | Temperatur der heißen Seite | [T] = 1 K |
+> **In Worten:** Je heißer die heiße und je kälter die kalte Seite, desto mehr von der Wärme kann man höchstens nutzen.
 
 Beispiel Dampfkraftwerk mit 900 K und 300 K:
 
@@ -359,7 +367,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 
 **Rückblick:** B ist richtig. Die Energie würde auch rückwärts stimmen. Aber alle Teilchen des Bodens müssten sich im selben Moment genau passend bewegen.""")
 A('Selbsttest', [
- lue('st', 'Zwei Hauptsätze', 'Der erste Hauptsatz sagt: Energie bleibt {{erhalten|nicht erhalten}}. Der zweite sagt: Die {{Entropie|Energie|Masse}} nimmt von selbst nie {{ab|zu}}. Darum geht Wärme von selbst nur von {{heiß nach kalt|kalt nach heiß}}.', 'Erhaltung und Richtung.', 'Erhalten; Entropie; ab; heiß nach kalt.'),
+ lue('st', 'Zwei Hauptsätze', 'Der erste Hauptsatz sagt: Energie bleibt {{erhalten|nicht erhalten}}. Der zweite sagt: Bei allem, was von selbst geschieht, {{wächst|sinkt}} die gesamte {{Entropie|Energie|Masse}}. Darum geht Wärme von selbst nur von {{heiß nach kalt|kalt nach heiß}}.', 'Erhaltung und Richtung.', 'Erhalten; wächst; Entropie; heiß nach kalt.'),
  mc('st', 'Kühlschranktür offen', 'Es ist heiß. Kann man die Küche kühlen, indem man den Kühlschrank offen lässt?', ['Nein, sie wird insgesamt sogar wärmer, weil hinten mehr Wärme herauskommt, als vorne aufgenommen wird.', 'Ja, kalte Luft strömt heraus.', 'Ja, aber nur nachts.', 'Nein, weil der Kühlschrank dann abschaltet.'], ['Vorne kühl, aber hinten heizt er.', 'Die Tageszeit ändert nichts.', 'Er läuft dann sogar dauernd.'], 'Wohin geht der Strom?', 'Die elektrische Energie kommt als Wärme dazu. Eine Klimaanlage muss die Wärme ins Freie bringen.'),
 ])
 PF('Entropie und der zweite Hauptsatz', 'Warum sich Kaffee und Milch nie wieder trennen, warum Motoren nie 100 % schaffen und wie eine Wärmepumpe arbeitet.')
