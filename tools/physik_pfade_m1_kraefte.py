@@ -74,6 +74,7 @@ Das ist jedes Mal genau die Kraft.
 > | F | Kraft | [F] = 1 kg · m/s² = 1 N (Newton) |
 > | m | Masse | [m] = 1 kg |
 > | a | Beschleunigung | [a] = 1 m/s² |
+> **In Worten:** Je mehr Kraft, desto mehr Beschleunigung. Je mehr Masse, desto weniger.
 
 1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).""")
 
@@ -85,12 +86,11 @@ T('Rechenbeispiel: die Bim', """**Eine Bim beschleunigt nach der Kurve von 18 km
 | Masse | [[+]] 40 t = 40 000 kg |
 | Geschwindigkeit vorher | [[+]] 18 km/h = 5 m/s |
 | Geschwindigkeit nachher | [[+]] 54 km/h = 15 m/s |
-| Zeit | [[+]] 20 s |
+| Zeit dafür | [[+]] Δt = 20 s |
 
 [[Klick]]
 
 ~ Δv = 15 − 5 = 10 m/s
-~ Δt = 20 s
 ~ a = [[Δv | Δt]] = [[10 | 20]] = 0,5 m/s²
 ~ F = m · a = 40 000 · 0,5 = 20 000 N
 
@@ -275,7 +275,8 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 > | F_G | Gewichtskraft | [F_G] = 1 N |
 > | m | Masse | [m] = 1 kg |
 > | g | Ortsfaktor | [g] = 1 N/kg = 1 m/s² |
-> g ist dieselbe Zahl wie die Fallbeschleunigung.""")
+> g ist dieselbe Zahl wie die Fallbeschleunigung.
+> **In Worten:** Je mehr Masse und je größer der Ortsfaktor, desto größer die Gewichtskraft.""")
 
 T('Ist g überall auf der Erde gleich?', """**Am Nordpol oder am Äquator: Wo ist 1 kg ein bisschen schwerer?** Was glaubst du?
 
@@ -346,6 +347,7 @@ Steiler, denn für jeden Meter braucht man mehr Kraft. **Die Steigung der Gerade
 > | k | Federkonstante = Steigung der Geraden | [k] = 1 N/m |
 > | x | Verlängerung (Dehnung) | [x] = 1 m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
+> **In Worten:** Je härter die Feder und je weiter sie gedehnt ist, desto größer die Kraft.
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
 
@@ -412,6 +414,7 @@ Mit 200 N rutscht die Kiste gleichförmig weiter.
 > | F_R | Reibungskraft | [F_R] = 1 N |
 > | μ | Reibungszahl, je nach Oberflächen | ohne Einheit |
 > | F_N | Normalkraft: wie fest es aufdrückt | [F_N] = 1 N |
+> **In Worten:** Je größer die Reibungszahl und je fester es aufdrückt, desto größer die Reibung.
 > **Drei Arten:**
 > | Haftreibung | Gleitreibung | Rollreibung |
 > | nichts rutscht | es rutscht | es rollt |

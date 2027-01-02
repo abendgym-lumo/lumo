@@ -56,6 +56,7 @@ In jeder Sekunde schafft sie ein Viertel Hin und Her.
 > | Zeichen | Bedeutung | Einheit |
 > | f | Frequenz: Schwingungen pro Sekunde | [f] = 1/s = 1 Hz (Hertz) |
 > | T | Schwingungsdauer | [T] = 1 s |
+> **In Worten:** Je kürzer eine Schwingung dauert, desto größer die Frequenz.
 
 [[Klick]]
 
@@ -77,7 +78,8 @@ Nein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **W
 > **Fadenpendel:**
 > [[Skizze ph-mb-pendel]]
 > ~ T = 2π · √([[l | g]])
-> l misst man bis zur **Mitte** der Kugel. Masse und (kleine) Amplitude kommen in der Formel nicht vor.
+> l misst man bis zur **Mitte** der Kugel.
+> **In Worten:** Je länger das Pendel, desto langsamer schwingt es. Masse und (kleine) Amplitude sind egal.
 
 [[Klick]]
 
@@ -150,7 +152,8 @@ Taschenrechner auf **RAD** stellen.
 > **Harmonische Schwingung:**
 > ~ y(t) = r · sin(ω · t)
 > ~ ω = [[2π | T]] = 2π · f
-> r ist die Amplitude, ω die Kreisfrequenz. Sie ist dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung.""")
+> r ist die Amplitude, ω die Kreisfrequenz. Sie ist dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung.
+> **In Worten:** Je größer ω, desto schneller geht es hin und her. Je größer r, desto weiter.""")
 
 T('Was zieht das Pendel zurück?', """**Das Pendel ist ausgelenkt. Welche Kraft bringt es zur Mitte zurück?**
 
@@ -200,7 +203,7 @@ Bei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker
 > **Federpendel:**
 > [[Skizze ph-mb-federpendel]]
 > ~ T = 2π · √([[m | k]])
-> Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.
+> **In Worten:** Je größer die Masse, desto langsamer schwingt es. Je härter die Feder (größeres k), desto schneller. Die Amplitude ist egal.
 
 [[Klick]]
 

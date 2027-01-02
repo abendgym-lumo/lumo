@@ -104,6 +104,7 @@ Die letzten beiden Spalten sind gleich.
 > ~ [[T² | a³]] = immer gleich
 > Für alle Körper, die um dieselbe Sonne (oder denselben Planeten) kreisen. Mit T in **Jahren** und a in **AE** gilt bei unserer Sonne:
 > ~ T² = a³
+> **In Worten:** Je größer die Bahn, desto länger dauert ein Umlauf.
 
 [[Klick]]
 
@@ -198,7 +199,8 @@ Doppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, a
 > | M, m | die beiden Massen | [m] = 1 kg |
 > | r | Abstand der Mittelpunkte | [r] = 1 m |
 > | G | Gravitationskonstante, 6,67 · 10⁻¹¹ | [G] = 1 N · m²/kg² |
-> Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde.""")
+> Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde.
+> **In Worten:** Je größer die Massen und je kleiner der Abstand, desto stärker die Anziehung. Doppelter Abstand: nur ein Viertel der Kraft.""")
 
 T('Cavendish wiegt die Erde', """**G ist winzig. Zwei Personen in 1 m Abstand ziehen einander nur mit 0,000 000 3 N an. Wie kann man so etwas messen?**
 
@@ -227,7 +229,8 @@ Damit kein Luftzug stört, las er die Skala mit einem Fernrohr von draußen ab.
 
 > **Himmelskörper wiegen:** Aus g an der Oberfläche und dem Radius R folgt die Masse:
 > ~ M = [[g · R² | G]]
-> Erde: rund 6 · 10²⁴ kg. Mars: rund ein Neuntel davon.""")
+> Erde: rund 6 · 10²⁴ kg. Mars: rund ein Neuntel davon.
+> **In Worten:** Je stärker ein gleich großer Himmelskörper anzieht, desto mehr Masse hat er.""")
 
 A('Übung 1: Gravitation', ['ph1-hm-gr-tab', 'ph1-hm-sonde-mc'])
 
@@ -250,7 +253,7 @@ Die Masse m des Satelliten hat sich weggekürzt. **Beide sind gleich schnell.**
 
 > **Kreisbahn um einen Himmelskörper der Masse M:**
 > ~ v = √([[G · M | r]])
-> Je weiter weg, desto **langsamer**. Die Masse des Satelliten ist egal.
+> **In Worten:** Je weiter weg, desto **langsamer**. Die Masse des Satelliten ist egal.
 
 [[Klick]]
 

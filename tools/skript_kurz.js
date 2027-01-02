@@ -322,7 +322,7 @@ const SK_FOTO = {
   airhockey: { k: ['▶ Schießen'], zeit: 2.6, neben: true, t: 'Nach dem Abprallen: Scheibe 1 hat noch 0,2 kg·m/s, Scheibe 2 hat 0,4 kg·m/s, zusammen wieder 0,6 kg·m/s.' },
   skatewurf: { k: ['▶ Werfen'], zeit: 1.55, neben: true, t: 'Mia (mit Board 60 kg) hat den Ball (3 kg) geworfen. Die beiden Impulspfeile sind gleich lang und zeigen in entgegengesetzte Richtungen.' },
   kreisen: { k: ['▶ Eine Runde'], neben: true, t: 'Nach einer Runde (6,28 s): Tom ist außen 62,8 m gefahren, Mia innen nur 31,4 m.' },
-  kettereisst: { k: ['▶ Losfahren'], neben: true, t: 'Die Kette ist unten gerissen: Tom fliegt geradeaus weiter (orange), nicht nach außen.' },
+  schnurreisst: { k: ['▶ Losgleiten'], neben: true, t: 'Die Schnur ist gerissen: Der Puck gleitet geradeaus weiter (orange), nicht nach außen.' },
   sesseldreh: { k: ['▶ Anschubsen'], neben: true, t: 'Arme angezogen: J = 1 kg·m² und ω = 6 rad/s. Vorher waren es J = 3 kg·m² und ω = 2 rad/s, die Fläche L = 6 ist gleich geblieben.' },
   zylinderrennen: { k: ['▶ Loslassen'], neben: true, t: 'Beide sind unten, der Vollzylinder war zuerst da. Grün: Energie der Fahrt, lila: Energie der Drehung.' },
   halfpipe: { k: ['▶ Losrollen'], neben: true, t: 'Ohne Reibung: Tom ist wieder genau 3,2 m hoch. Im Diagramm wechseln Lageenergie (grün) und Bewegungsenergie (blau), die Summe ist immer 1600 J.' },

@@ -294,6 +294,9 @@ function skLinks(b) {
   b.querySelectorAll('section.sk-e>.sk-foto.neben~.graph.gneben').forEach(g => kurz(g, c => c.replace('gneben', 'glinks'), c => c.replace('glinks', 'gneben')));
   /* kurze Merkboxen neben das Bild statt darunter, mit Tabelle nur, wenn sie dort ganz Platz hat */
   b.querySelectorAll('section.sk-e>:is(.sk-foto.neben,.graph.gneben)~.merke:not(:has(svg))').forEach(m => { kurz(m, c => c.add('sk-schmal'), c => c.remove('sk-schmal')); if ([...m.querySelectorAll('.scroll')].some(x => x.scrollWidth > x.clientWidth + 1)) m.classList.remove('sk-schmal'); });
+  /* endet der Absatz vor einer Merkbox noch neben einem Bild, darf die Merkbox auf die nächste Seite, sonst wandert der ganze Abschnitt mit und das Blatt bleibt halb leer */
+  const un = e => e.getBoundingClientRect().bottom;
+  b.querySelectorAll('section.sk-e>:is(.sk-foto.neben,.graph.gneben)').forEach(f => { let e = f.nextElementSibling; while (e && !e.matches('.merke')) { if (e.matches('p') && e.nextElementSibling?.matches('.merke') && un(e) < un(f) - 4) e.style.breakAfter = 'auto'; e = e.nextElementSibling; } });
 }
 /* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
