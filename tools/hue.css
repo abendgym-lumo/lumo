@@ -1,0 +1,22 @@
+/* Hausübungen in Etappen, siehe tools/hue.js */
+.hue{margin:0 0 20px;padding:12px 16px;border:1px solid #cfd5e6;border-left:5px solid #c98a00;border-radius:14px;background:#fff}
+.hue>h3{margin:0 0 8px;font-size:20px;color:#1d2b53}
+.hue ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hue li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #cfd5e6;border-radius:12px;background:#f5f7fc}
+.hue li>div{flex:1;min-width:0;overflow-wrap:anywhere}.hue li p{margin:2px 0 0}.hue li>button{flex:none}
+.hue li.spaet{border-color:#b3261e;background:#fff6f5}.hue li.fertig{background:#fff}
+.hue-nr{flex:none;display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:#1d2b53;color:#fff;font-weight:700;font-size:18px}.hue li.fertig .hue-nr{background:#5b6275}
+.hue-b{display:flex;flex-wrap:wrap;gap:6px;flex:none}.hue-b button{min-height:36px}
+.hue details{margin-top:10px}.hue summary{cursor:pointer;min-height:32px;font-weight:600;color:#1d2b53}.hue details ul{margin-top:6px}.hue-ok{margin:0}
+.hue-rot{color:#a3211a}.hue-k{margin:0;color:#1d2b53}
+.tlist .hue-g{margin:8px 0 0;font-size:15px;color:#1d2b53}.tlist .hue-g:first-child{margin-top:0}.tlist .hue-g span{font-weight:400;font-size:14px;color:#46506b;white-space:nowrap}
+.hueD{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;overflow-y:auto}.hueD h2{margin-bottom:2px}.hueD h2:focus,.hueD h2:focus-visible{outline:none!important}.hue-t{margin:0 0 12px}
+.hue-f{border:0;margin:0 0 14px;padding:0;min-width:0}.hue-f legend{padding:0;margin-bottom:6px;font-weight:600}.hue-f>.inl{display:flex;gap:8px;align-items:center;min-height:32px;margin:0;font-weight:400}.hue-f input,.hue-plan input[type=checkbox]{width:auto;min-height:0;margin:0}
+.hue-w{gap:6px;margin-bottom:6px}.hue-w button{min-height:36px;padding:5px 12px;border-color:#767d90}.hue-n{margin-left:auto}
+.hue-a{max-height:236px;overflow-y:auto;border:1px solid #767d90;border-radius:10px}.hue-a label{display:flex;gap:10px;align-items:center;margin:0;padding:7px 12px;font-weight:400;font-size:15px;cursor:pointer}.hue-a label+label{border-top:1px solid var(--line)}.hue-a label>span:nth-of-type(2){flex:1;min-width:0;overflow-wrap:anywhere}.hue-a .weg{background:#eef1f8;color:#46506b;cursor:default}.hue-a input{flex:none;width:18px;height:18px}
+.hue-z{flex:none;min-width:22px;font-weight:700;text-align:right}
+.hue-plan{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 14px}.hue-plan[hidden]{display:none}.hue-plan .inl{display:flex;gap:8px;align-items:center;margin:0;font-weight:400}.hue-plan input[type=number]{width:70px;min-height:36px;padding:4px 8px}
+.hue-v{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#e3e8f5;font-size:15px;max-height:150px;overflow-y:auto}.hue-v div+div{margin-top:3px}
+.hue-da{list-style:none;margin:0 0 14px;padding:0;font-size:15px}.hue-da li{display:flex;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.hue-da li span{flex:1}
+.hue-e{display:grid;gap:2px;align-content:start}
+@media(max-width:640px){.hue{padding:10px}.hue li{flex-wrap:wrap}.hue li>div{flex-basis:calc(100% - 60px)}.hue li>button,.hue-b{margin-left:50px}}

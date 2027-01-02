@@ -227,7 +227,7 @@ async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')retu
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
   const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[],ids={};
-  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o);ids[p.id]=o.id}
+  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});['etappen','rest','fristTs'].forEach(f=>delete o[f]);await dset('pakete/'+o.id,o);neuP.push(o);ids[p.id]=o.id}
    for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o);ids[p.id]=o.id}
    await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length});await anoKopie(von,k.id,ids)}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
@@ -268,7 +268,7 @@ Object.assign(H,{
   verfHol:v=>{const [was,q,...r]=v.split('|'),id=r.join('|'),pf=was==='pf';return verfTun(was,async()=>{
     if(q==='l'){const zr=istZur(was,id,klasseById(defKl()));await(pf?H.pfVorlage(id):H.pkVorlage(id));const o=(pf?st.pfade:st.pakete).find(x=>x.vorlage===id);if(o&&!zr)toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`);return}
     const x=((pf?st.eigPf:st.eigPk)||[]).find(y=>y.id===id);if(!x)return;
-    const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
+    const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck','etappen','rest','fristTs'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
     try{await dset((pf?'pfade/':'pakete/')+o.id,o);(pf?st.pfade:st.pakete).push(o);if(pf)pfNrSync();lzOrdne();toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`)}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}})}});
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
@@ -336,13 +336,40 @@ rep("Lernpfad eingeblendet: Studierende sehen ihn wieder.", "Lernpfad eingeblend
 rep(" Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.", "")
 rep("</style>", "\n" + pathlib.Path("tools/kurs.css").read_text(encoding="utf-8") + "</style>")
 
+# Hausübungen in Etappen (2.1.2027): Teile eines Aufgabenpakets mit eigenem Abgabetermin, nummerierte Liste. Siehe tools/hue.js.
+rep("const sichtbar=p=>!(p&&p.versteckt&&st.role==='schueler');", "const sichtbar=p=>!(p&&st.role==='schueler'&&(p.versteckt||hueHat(p)&&!hueSicht(p).length));")
+rep("...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'", "...(p.versteckt?{versteckt:true}:{}),...(p.etappen?.length?{etappen:p.etappen,...(p.rest?{rest:p.rest}:{})}:p.frist&&p.fristTs?{fristTs:p.fristTs}:{})};try{await dset('pakete/'")
+rep("st.pakete.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.aufgaben.forEach(", "st.pakete.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>hueOffen(p).forEach(")
+rep("st.pakete.filter(p=>p.klasse===kid&&sichtbar(p)).forEach(p=>p.aufgaben.forEach(addId))", "st.pakete.filter(p=>p.klasse===kid&&sichtbar(p)).forEach(p=>hueOffen(p).forEach(addId))")
+rep("  const t=tasks[st.curT];const key=st.stud.key", "  const HG=hueGruppen(p,tasks);if(!HG.idx.includes(st.curT))st.curT=HG.idx[0];\n  const t=tasks[st.curT];const key=st.stud.key")
+rep("const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL", "const locked=hueZu(p,rec,t.id)||r.ok||(max&&r.v>=max);const showL")
+rep("const okN=tasks.filter(x=>rec.tasks[x.id]?.ok).length;", "const okN=HG.idx.filter(i=>rec.tasks[tasks[i].id]?.ok).length;")
+rep('<h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span>${skBtnP', '<h2 style="margin:0">${esc(HG.eine?hueTitel(p,HG.eine):p.titel)}</h2><span class="sp"></span>${skBtnP')
+rep("${okN} von ${tasks.length} gelöst", "${okN} von ${HG.idx.length} gelöst")
+_a = out.index('${tasks.map((x,i)=>`<button class="titem" data-act="goT"')
+_b = out.index('<div style="margin-top:10px">${rec.abgegeben?', _a)
+_c = out.index('</div></div>\n', _b)
+out = out[:_a] + '${hueTasks(p,tasks,HG,dot)}\n   <div style="margin-top:10px">${hueAbgabe(p,rec,tasks)}' + out[_c:]
+rep("""<button data-act="goT" data-v="${st.curT-1}" ${st.curT?'':'disabled'}>""", """<button data-act="goT" data-v="${hueNach(HG,-1)}" ${hueNach(HG,-1)==null?'disabled':''}>""")
+rep("""<button data-act="goT" data-v="${st.curT+1}" ${st.curT<tasks.length-1?'':'disabled'}>""", """<button data-act="goT" data-v="${hueNach(HG,1)}" ${hueNach(HG,1)==null?'disabled':''}>""")
+for _s in ("\n  ", ""):
+    rep("const tasks=p.aufgaben.map(taskById).filter(Boolean);" + _s + "const subs=realAbg()", "const HE=hueAusE(p),tasks=p.aufgaben.map(taskById).filter(t=>t&&(!HE||HE.aufgaben.includes(t.id)));" + _s + "const subs=realAbg()")
+rep('<th title="${esc(t.ti)}">A${i+1}</th>', '<th title="${esc(t.ti)}">A${p.aufgaben.indexOf(t.id)+1}</th>')
+rep('</select><button data-act="reload">', '</select>${hueAusWahl(p)}<button data-act="reload">')
+rep("const done=subs.filter(s=>s.pakete[p.id].abgegeben).length;", "const done=subs.filter(s=>hueFertig(p,s.pakete[p.id])).length;")
+rep("const late=ps.abgegeben&&p.frist&&ps.abgegeben.slice(0,10)>p.frist;", "")
+rep("${ps.abgegeben?(late?'verspätet':'abgegeben'):'in Arbeit'}", "${hueStatus(p,ps)}")
+rep("'A'+(i+1)+' '+t.ti", "'A'+(p.aufgaben.indexOf(t.id)+1)+' '+t.ti")
+rep("ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''", "hueCsv(p,ps)")
+rep("</style>", "\n" + pathlib.Path("tools/hue.css").read_text(encoding="utf-8") + "</style>")
+
 # Mit Stift und Leuchtstift auf Angabe und Zeichnungen schreiben (2.1.2027). Siehe tools/stift.js.
 rep("</style>", "\n" + pathlib.Path("tools/stift.css").read_text(encoding="utf-8") + "</style>")
 
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/stift.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/hue.js").read_text(encoding="utf-8") + pathlib.Path("tools/stift.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")

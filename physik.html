@@ -685,7 +685,6 @@ body.skript-an>*:not(#skript){display:none!important}
 .lzex li{display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px dashed #9aa2b8;border-radius:10px;background:#fff}
 .lzex li>div{flex:1;min-width:0}.lzex li b{margin-right:8px;font-size:15px}.lzex li p{margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lzex li button{flex:none;min-height:34px;padding:5px 12px;font-size:14px}
 .lzt-b{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.lzt-f{margin-top:auto}.lzt-f p{margin:4px 0}
-.lzfr{margin:0 0 16px}.lzfr button{min-height:34px;padding:5px 12px;font-size:14px;background:#fff}
 @media(max-width:640px){.lzth>h3{padding:8px 12px;font-size:18px}.lzth-i{padding:10px}.lzex li{flex-direction:column;align-items:stretch}}
 .lzt-th{margin:0;color:#1d2b53;font-weight:600}
 /* Kacheln anordnen */
@@ -700,6 +699,29 @@ body.skript-an>*:not(#skript){display:none!important}
 .anoD{border:0;border-radius:16px;padding:20px;width:min(460px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink);background:#fff}.anoD::backdrop{background:rgba(20,26,50,.5)}.anoD h2{margin:0 0 12px;font-size:19px;overflow-wrap:anywhere}.anoZ{display:grid;gap:8px;margin:0 0 14px}.anoZ button{text-align:left;border-color:#767d90}.anoZ button:disabled{background:#eef1f8;color:#46506b;cursor:default}
 #anoLst{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;align-items:center;max-width:94vw;box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:12px;background:#1d2b53;color:#fff}#anoLst button{min-height:36px;padding:4px 12px;background:transparent;color:#fff;border-color:#fff;font-weight:600}#anoLst button:last-child{border-color:transparent}
 @media(max-width:640px){.lza-kopf h2{width:100%}.lza-kopf .sp{display:none}.lza-kopf button{padding:6px 10px;font-size:15px}}
+
+/* Hausübungen in Etappen, siehe tools/hue.js */
+.hue{margin:0 0 20px;padding:12px 16px;border:1px solid #cfd5e6;border-left:5px solid #c98a00;border-radius:14px;background:#fff}
+.hue>h3{margin:0 0 8px;font-size:20px;color:#1d2b53}
+.hue ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hue li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #cfd5e6;border-radius:12px;background:#f5f7fc}
+.hue li>div{flex:1;min-width:0;overflow-wrap:anywhere}.hue li p{margin:2px 0 0}.hue li>button{flex:none}
+.hue li.spaet{border-color:#b3261e;background:#fff6f5}.hue li.fertig{background:#fff}
+.hue-nr{flex:none;display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:#1d2b53;color:#fff;font-weight:700;font-size:18px}.hue li.fertig .hue-nr{background:#5b6275}
+.hue-b{display:flex;flex-wrap:wrap;gap:6px;flex:none}.hue-b button{min-height:36px}
+.hue details{margin-top:10px}.hue summary{cursor:pointer;min-height:32px;font-weight:600;color:#1d2b53}.hue details ul{margin-top:6px}.hue-ok{margin:0}
+.hue-rot{color:#a3211a}.hue-k{margin:0;color:#1d2b53}
+.tlist .hue-g{margin:8px 0 0;font-size:15px;color:#1d2b53}.tlist .hue-g:first-child{margin-top:0}.tlist .hue-g span{font-weight:400;font-size:14px;color:#46506b;white-space:nowrap}
+.hueD{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;overflow-y:auto}.hueD h2{margin-bottom:2px}.hueD h2:focus,.hueD h2:focus-visible{outline:none!important}.hue-t{margin:0 0 12px}
+.hue-f{border:0;margin:0 0 14px;padding:0;min-width:0}.hue-f legend{padding:0;margin-bottom:6px;font-weight:600}.hue-f>.inl{display:flex;gap:8px;align-items:center;min-height:32px;margin:0;font-weight:400}.hue-f input,.hue-plan input[type=checkbox]{width:auto;min-height:0;margin:0}
+.hue-w{gap:6px;margin-bottom:6px}.hue-w button{min-height:36px;padding:5px 12px;border-color:#767d90}.hue-n{margin-left:auto}
+.hue-a{max-height:236px;overflow-y:auto;border:1px solid #767d90;border-radius:10px}.hue-a label{display:flex;gap:10px;align-items:center;margin:0;padding:7px 12px;font-weight:400;font-size:15px;cursor:pointer}.hue-a label+label{border-top:1px solid var(--line)}.hue-a label>span:nth-of-type(2){flex:1;min-width:0;overflow-wrap:anywhere}.hue-a .weg{background:#eef1f8;color:#46506b;cursor:default}.hue-a input{flex:none;width:18px;height:18px}
+.hue-z{flex:none;min-width:22px;font-weight:700;text-align:right}
+.hue-plan{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 14px}.hue-plan[hidden]{display:none}.hue-plan .inl{display:flex;gap:8px;align-items:center;margin:0;font-weight:400}.hue-plan input[type=number]{width:70px;min-height:36px;padding:4px 8px}
+.hue-v{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#e3e8f5;font-size:15px;max-height:150px;overflow-y:auto}.hue-v div+div{margin-top:3px}
+.hue-da{list-style:none;margin:0 0 14px;padding:0;font-size:15px}.hue-da li{display:flex;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.hue-da li span{flex:1}
+.hue-e{display:grid;gap:2px;align-content:start}
+@media(max-width:640px){.hue{padding:10px}.hue li{flex-wrap:wrap}.hue li>div{flex-basis:calc(100% - 60px)}.hue li>button,.hue-b{margin-left:50px}}
 
 /* Schreiben auf Angabe und Zeichnungen (tools/stift.js) */
 .zs-w{position:relative}
@@ -2137,7 +2159,7 @@ const testPool=()=>allTasks().filter(isTestT);
 const usedIn=id=>[...st.pakete.filter(p=>p.aufgaben.includes(id)).map(p=>'Paket „'+p.titel+'“'),...st.pfade.filter(pf=>pf.schritte.some(x=>(x.aufgaben||[]).includes(id))).map(pf=>'Lernpfad „'+pf.titel+'“')];
 const klasseById=id=>st.klassen.find(k=>k.id===id);
 /* Ausgeblendet (versteckt:true): nur für die Lehrkraft sichtbar. In der Ansicht der Studierenden (auch Testmodus) nicht. */
-const sichtbar=p=>!(p&&p.versteckt&&st.role==='schueler');
+const sichtbar=p=>!(p&&st.role==='schueler'&&(p.versteckt||hueHat(p)&&!hueSicht(p).length));
 const ausChip=p=>p.versteckt?'<span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':'';
 const zurBtn=(p,kind)=>p.vorlage?`<button data-act="zur${kind}" data-v="${esc(p.id)}" title="Aus dem Kurs nehmen und zurück zu den fertigen ${kind==='Pf'?'Lernpfaden':'Aufgabenpaketen'} legen. Fortschritte bleiben gespeichert. Zurückholen geht in der Übersicht unter „Noch nicht im Kurs“.">Zurücklegen</button>`:'';
 /* Zurücklegen/Zurückholen: was 'pf'|'pk' */
@@ -2355,17 +2377,17 @@ function validateTask(o){
 function auswertung(){
   if(!st.pakete.length)return`<div class="empty">Noch keine Pakete.</div>`;
   const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];
-  const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const HE=hueAusE(p),tasks=p.aufgaben.map(taskById).filter(t=>t&&(!HE||HE.aufgaben.includes(t.id)));
   const subs=realAbg().filter(a=>a.pakete?.[p.id]).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  let h=`<div class="row" style="margin-bottom:14px"><h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel)}</option>`).join('')}</select><button data-act="reload">Aktualisieren</button></div>`;
+  let h=`<div class="row" style="margin-bottom:14px"><h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel)}</option>`).join('')}</select>${hueAusWahl(p)}<button data-act="reload">Aktualisieren</button></div>`;
   if(!subs.length)return h+`<div class="empty">Zu „${esc(p.titel)}“ gibt es noch keine Bearbeitungen.<br>Mit „Testen“ bei den Paketen kannst du es selbst ausprobieren.</div>`;
   const cell=(r,max)=>{if(!r||!r.v)return['open','–'];if(r.ok)return r.v===1?['ok1','✓']:['ok2','✓'+r.v];if(max&&r.v>=max)return['bad','✗'];return['try','…']};
   const per=tasks.map(t=>{let ok=0,first=0,tried=0;const errs={};subs.forEach(s=>{const r=s.pakete[p.id].tasks?.[t.id];if(r?.v){tried++;if(r.ok)ok++;if(r.ok&&r.v===1)first++;(r.f||[]).forEach(c=>errs[c]=(errs[c]||0)+1)}});return{t,ok,first,tried,errs}});
-  const done=subs.filter(s=>s.pakete[p.id].abgegeben).length;
+  const done=subs.filter(s=>hueFertig(p,s.pakete[p.id])).length;
   const avg=Math.round(100*subs.reduce((a,s)=>a+tasks.filter(t=>s.pakete[p.id].tasks?.[t.id]?.ok).length,0)/(subs.length*tasks.length||1));
   h+=`<div class="kpis" style="margin-bottom:18px"><div><span>Bearbeitungen</span><b class="big">${subs.length}</b></div><div><span>abgegeben</span><b class="big">${done}</b></div><div><span>richtig gelöst im Schnitt</span><b class="big">${avg} %</b></div></div>`;
-  h+=`<div class="scroll"><table class="ev"><thead><tr><th>Name</th>${tasks.map((t,i)=>`<th title="${esc(t.ti)}">A${i+1}</th>`).join('')}<th>Punkte</th><th>Status</th></tr></thead><tbody>`;
-  h+=subs.map(s=>{const ps=s.pakete[p.id];const pts=tasks.filter(t=>ps.tasks?.[t.id]?.ok).length;const late=ps.abgegeben&&p.frist&&ps.abgegeben.slice(0,10)>p.frist;return`<tr><td>${esc(s.name||'ohne Namen')}</td>${tasks.map(t=>{const [c,l]=cell(ps.tasks?.[t.id],+p.versuche);return`<td class="c ${c}">${l}</td>`}).join('')}<td><b>${pts}</b>/${tasks.length}</td><td class="small">${ps.abgegeben?(late?'verspätet':'abgegeben'):'in Arbeit'}</td></tr>`}).join('');
+  h+=`<div class="scroll"><table class="ev"><thead><tr><th>Name</th>${tasks.map((t,i)=>`<th title="${esc(t.ti)}">A${p.aufgaben.indexOf(t.id)+1}</th>`).join('')}<th>Punkte</th><th>Status</th></tr></thead><tbody>`;
+  h+=subs.map(s=>{const ps=s.pakete[p.id];const pts=tasks.filter(t=>ps.tasks?.[t.id]?.ok).length;return`<tr><td>${esc(s.name||'ohne Namen')}</td>${tasks.map(t=>{const [c,l]=cell(ps.tasks?.[t.id],+p.versuche);return`<td class="c ${c}">${l}</td>`}).join('')}<td><b>${pts}</b>/${tasks.length}</td><td class="small">${hueStatus(p,ps)}</td></tr>`}).join('');
   h+=`</tbody><tfoot><tr><td class="small mut">richtig</td>${per.map(x=>`<td class="small">${x.tried?Math.round(100*x.ok/subs.length)+' %':'–'}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>
   <p class="small mut">✓ beim ersten Versuch · ✓2 nach 2 Versuchen · … noch offen · ✗ alle Versuche verbraucht</p>`;
   const hard=[...per].sort((a,b)=>(a.ok/(subs.length||1))-(b.ok/(subs.length||1)));
@@ -2389,13 +2411,14 @@ function renderStudent(){
   if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
    ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${lzStud(ps)}<div style="margin-top:32px">${myLernstand()}</div>`;
   const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const HG=hueGruppen(p,tasks);if(!HG.idx.includes(st.curT))st.curT=HG.idx[0];
   const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const ik='pk|'+p.id+'|'+t.id;inkPre('pk|'+p.id+'|');const r=rec.tasks[t.id]||{v:0};
-  const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
+  const max=+p.versuche;const locked=hueZu(p,rec,t.id)||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
   const dot=x=>{const q=rec.tasks[x.id];if(!q?.v)return'';if(q.ok)return'ok';if(max&&q.v>=max)return'bad';return'try'};
-  const okN=tasks.filter(x=>rec.tasks[x.id]?.ok).length;
-  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closeP">${zurTxt()}</button><h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${tasks.length} gelöst</span></div>
-  <div class="two st"><div class="tlist">${tasks.map((x,i)=>`<button class="titem" data-act="goT" data-v="${i}" aria-current="${i===st.curT}"><span class="dot ${dot(x)}">${i+1}</span><span class="small">${esc(x.ti)}</span></button>`).join('')}
-   <div style="margin-top:10px">${rec.abgegeben?`<p class="small"><b>Abgegeben</b> am ${dateDe(rec.abgegeben.slice(0,10))}</p>`:st.askSubmit?`<p class="small">${okN<tasks.length?`Noch ${tasks.length-okN} Aufgaben offen. `:''}Danach kannst du nichts mehr ändern.</p><button class="pri" data-act="submit">Jetzt abgeben</button><button class="link" data-act="noSubmit">Abbrechen</button>`:klasseById(st.stud.klasse)?.archiviert?'':`<button data-act="askSubmit">Paket abgeben</button>`}</div></div>
+  const okN=HG.idx.filter(i=>rec.tasks[tasks[i].id]?.ok).length;
+  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closeP">${zurTxt()}</button><h2 style="margin:0">${esc(HG.eine?hueTitel(p,HG.eine):p.titel)}</h2><span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${HG.idx.length} gelöst</span></div>
+  <div class="two st"><div class="tlist">${hueTasks(p,tasks,HG,dot)}
+   <div style="margin-top:10px">${hueAbgabe(p,rec,tasks)}</div></div>
   <div class="card"><div class="row small mut"><span class="chip">Aufgabe ${st.curT+1}</span><span class="chip">${esc(t.th)}</span><span class="sp"></span>${max?`<span>Versuch ${Math.min(r.v+ (locked?0:1),max)} von ${max}</span>`:r.v?`<span>${r.v} Versuche</span>`:''}${inkBtn(ik)}</div>
    <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'s',locked)}${inkBox(ik,'',2)}
    ${r.a&&!isCh(t)?`<p class="small mut">Deine letzte Antwort: ${esc(r.a)}</p>`:''}
@@ -2405,7 +2428,7 @@ function renderStudent(){
    ${(max&&r.v>=max&&!r.ok)?`<div class="fb bad"><b>Keine Versuche mehr.</b>Schau dir den Lösungsweg an.</div>`:''}
    ${showL?lsgHTML(t,I):''}
    ${t.sim&&locked?`<hr><p class="small"><b>Sieh dir den Wurf in der Simulation an und verändere die Werte:</b></p>`+simHTML():''}
-   <div class="row" style="margin-top:16px"><button data-act="goT" data-v="${st.curT-1}" ${st.curT?'':'disabled'}>Zurück</button><span class="sp"></span><button data-act="goT" data-v="${st.curT+1}" ${st.curT<tasks.length-1?'':'disabled'}>Weiter</button></div>
+   <div class="row" style="margin-top:16px"><button data-act="goT" data-v="${hueNach(HG,-1)}" ${hueNach(HG,-1)==null?'disabled':''}>Zurück</button><span class="sp"></span><button data-act="goT" data-v="${hueNach(HG,1)}" ${hueNach(HG,1)==null?'disabled':''}>Weiter</button></div>
   </div></div>`;
 }
 
@@ -2461,7 +2484,7 @@ const H={
   cancelP:()=>{st.editP=null;render()},
   pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
-  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage,vorlageV:p.vorlageV||1}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage,vorlageV:p.vorlageV||1}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{}),...(p.etappen?.length?{etappen:p.etappen,...(p.rest?{rest:p.rest}:{})}:p.frist&&p.fristTs?{fristTs:p.fristTs}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
   ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es jetzt.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   zurPf:v=>zurLeg('pf',v),zurP:v=>zurLeg('pk',v),
@@ -2484,7 +2507,7 @@ const H={
   delT:async v=>{try{await ddel('aufgaben/'+v);st.eigene=st.eigene.filter(t=>t.id!==v);st.sel=null}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   addK:async()=>{const n=$('#kName').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}const m=+$('#kMod').value;const code='PH'+m+'-'+Math.random().toString(36).slice(2,7).toUpperCase();const list=[...st.klassen,{id:'k'+uid(),name:n,modul:m,code}];try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}render()},
   delK:async v=>{const list=st.klassen.filter(k=>k.id!==v);try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}st.delAsk=null;render()},
-  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];const tasks=p.aufgaben.map(taskById).filter(Boolean);const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(i+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
+  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];const HE=hueAusE(p),tasks=p.aufgaben.map(taskById).filter(t=>t&&(!HE||HE.aufgaben.includes(t.id)));const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(p.aufgaben.indexOf(t.id)+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,hueCsv(p,ps)].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
   login:async()=>{const name=$('#sName').value.trim(),code=$('#sCode').value.trim().toUpperCase();const k=st.klassen.find(x=>x.code.toUpperCase()===code);if(!name){$('#loginErr').textContent='Bitte gib deinen Namen ein.';return}if(!k){$('#loginErr').textContent='Diesen Klassencode gibt es nicht.';return}await openStudent(name,k.id);render()},
   logout:()=>{location.href='./'},
   openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
@@ -14578,7 +14601,7 @@ async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')retu
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
   const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[],ids={};
-  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o);ids[p.id]=o.id}
+  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});['etappen','rest','fristTs'].forEach(f=>delete o[f]);await dset('pakete/'+o.id,o);neuP.push(o);ids[p.id]=o.id}
    for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o);ids[p.id]=o.id}
    await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length});await anoKopie(von,k.id,ids)}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
@@ -14619,7 +14642,7 @@ Object.assign(H,{
   verfHol:v=>{const [was,q,...r]=v.split('|'),id=r.join('|'),pf=was==='pf';return verfTun(was,async()=>{
     if(q==='l'){const zr=istZur(was,id,klasseById(defKl()));await(pf?H.pfVorlage(id):H.pkVorlage(id));const o=(pf?st.pfade:st.pakete).find(x=>x.vorlage===id);if(o&&!zr)toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`);return}
     const x=((pf?st.eigPf:st.eigPk)||[]).find(y=>y.id===id);if(!x)return;
-    const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
+    const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck','etappen','rest','fristTs'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
     try{await dset((pf?'pfade/':'pakete/')+o.id,o);(pf?st.pfade:st.pakete).push(o);if(pf)pfNrSync();lzOrdne();toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`)}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}})}});
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
@@ -14636,7 +14659,7 @@ const klThemen=k=>k?.themen?.length?(kSek(k)===1?k.themen.slice():(typeof thNeu=
 const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...stufenTh(k).filter(th=>!b.includes(th))]:b};
 const inKurs=(t,k)=>sekOk(t,k)&&pickThemen(k).includes(t.th);
 /* Aufgaben, die Studierende eines Kurses selbst üben: passende Schulstufe oder im Kurs verwendet */
-const kursIds=k=>{const ids=new Set();st.pakete.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.aufgaben.forEach(i=>ids.add(i)));st.pfade.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.schritte.forEach(x=>(x.aufgaben||[]).forEach(i=>ids.add(i))));return ids};
+const kursIds=k=>{const ids=new Set();st.pakete.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>hueOffen(p).forEach(i=>ids.add(i)));st.pfade.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.schritte.forEach(x=>(x.aufgaben||[]).forEach(i=>ids.add(i))));return ids};
 const kursUeb=k=>{const ids=kursIds(k),x=kSek(k);return uebTasks().filter(t=>tSek(t)===x||ids.has(t.id))};
 /* Aufgabenbank: Module (Abendgymnasium, Oberstufe) oder Klassen (Sek I) des aktuellen Kurses */
 const curK=()=>klasseById(st.lumoKurs);const curSek=()=>kSek(curK());
@@ -14651,7 +14674,7 @@ const sekHint=(k,n)=>kSek(k)===1&&!n?`<p class="small mut">${st.oberst?'Auch in 
 function kursThemen(kid){
   const k=klasseById(kid);const base=klThemen(k);const extra=new Set();
   const addId=id=>{const t=taskById(id);if(t&&!base.includes(t.th))extra.add(t.th)};
-  st.pakete.filter(p=>p.klasse===kid&&sichtbar(p)).forEach(p=>p.aufgaben.forEach(addId));
+  st.pakete.filter(p=>p.klasse===kid&&sichtbar(p)).forEach(p=>hueOffen(p).forEach(addId));
   st.pfade.filter(p=>p.klasse===kid&&sichtbar(p)).forEach(p=>p.schritte.forEach(s=>(s.aufgaben||[]).forEach(addId)));
   const all=[...base,...ALLTH.filter(th=>extra.has(th)&&!base.includes(th)),...[...extra].filter(th=>!base.includes(th)&&!ALLTH.includes(th))];
   if(kSek(k)!==1)return all;const pool=kursUeb(k);return all.filter(th=>pool.some(t=>t.th===th));
@@ -15197,7 +15220,7 @@ const SK_FOTO = {
 let SK = null;
 const SK_LS = 'lumo.skript';
 /* Ein Aufgabenpaket wird wie ein Lernpfad mit einem einzigen Übungsschritt behandelt; die Aufgaben heißen dann 1, 2, 3 … wie am Bildschirm */
-const skHol = id => st.pfade.find(p => p.id === id) || (p => p && { id: p.id, titel: p.titel, klasse: p.klasse, vorlage: p.vorlage, paket: true, schritte: [{ typ: 'aufgaben', titel: 'Aufgaben', aufgaben: p.aufgaben }] })(st.pakete.find(p => p.id === id));
+const skHol = id => st.pfade.find(p => p.id === id) || (p => p && { id: p.id, titel: hueDruck(p).titel, klasse: p.klasse, vorlage: p.vorlage, paket: true, alle: p.aufgaben, schritte: [{ typ: 'aufgaben', titel: 'Aufgaben', aufgaben: hueDruck(p).aufgaben }] })(st.pakete.find(p => p.id === id));
 const skPf = () => skHol(SK.id);
 const skAufg = s => s.typ === 'aufgaben' ? (s.aufgaben || []).map(taskById).filter(Boolean) : [];
 const skVars = t => Object.keys(t.vars || {}).length > 0 || (t.typ === 'teile' && t.teile.some(skVars));
@@ -15410,7 +15433,7 @@ function skBlatt() {
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
     const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
-      const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
+      const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(pf.alle.indexOf(t.id) + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
       const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t.papier ? { ...t, text: t.papier, graph: undefined } : t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
       if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
@@ -15829,10 +15852,11 @@ function infLehrer() {
    ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
    ${schritt('Inhalte einblenden', 'Mit dem Schalter auf der Kachel. In neuen Kursen sind die Lernpfade schon eingeblendet, die Aufgabenpakete noch nicht.', tab('start', 'Zur Übersicht'))}
    ${schritt('Im Unterricht präsentieren', '„▶ Präsentieren“ zeigt den Lernpfad als Folien am Beamer.', tab('pfade', 'Zu den Lernpfaden'))}
-   ${schritt('Üben lassen', 'Ein Aufgabenpaket einblenden, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
+   ${schritt('Üben lassen', 'Ein Aufgabenpaket einblenden oder mit „Als Hausübung“ aufgeben, ganz oder in Etappen.', tab('pakete', 'Zu den Paketen'))}
    ${schritt('Ergebnisse ansehen', 'Wer hat was gelöst, und wo hakt es?', tab('auswertung', 'Zu den Ergebnissen'))}</ol>
    <h3 class="infh">Häufige Fragen</h3>
    ${frage('Was sehen Studierende genau?', 'Klick auf „Testen“ oder oben im Kopf auf „Studierendenansicht“. Mit „Zurück“ kommst du wieder zu deiner Ansicht.')}
+   ${frage('Wie gebe ich nur einen Teil eines Aufgabenpakets auf?', 'Klick auf der Kachel auf „Als Hausübung“, hake die Aufgaben an und setz den Abgabetermin. Den Rest gibst du später genauso auf oder planst ihn gleich mit, zum Beispiel jede Woche fünf Aufgaben. Studierende sehen ihre Hausübungen nummeriert und mit Datum oben im Kurs.')}
    ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Mit dem Schalter auf der Kachel. Steht er auf „Ausgeblendet“, sehen Studierende den Lernpfad oder das Aufgabenpaket nicht.')}
    ${frage('Kann ich in der Präsentation mitschreiben?', 'Ja. Das Zeichen ✎ bei Fragen und Aufgaben öffnet eine Schreibfläche für Stift, Maus oder Finger.')}
    ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ bietet drei Fassungen: Skriptum, Mitschrift und Aufgabenblatt.')}
@@ -15957,12 +15981,12 @@ function lzKachelPf(pf) {
    ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(a => `<tr><td>${esc(a.name || 'ohne Namen')}</td>${pf.schritte.map((_, i) => a.pfade[pf.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 }
 function lzKachelPk(p) {
-  const s = stats(p), late = p.frist && p.frist < today();
-  const info = [p.aufgaben.length + (p.aufgaben.length === 1 ? ' Aufgabe' : ' Aufgaben'), p.frist ? (late ? 'Frist vorbei: ' : 'Frist: ') + dateDe(p.frist) : 'ohne Frist', s.started ? s.started + ' begonnen, ' + s.done + ' abgegeben' : ''].filter(Boolean).join(' · ');
+  const s = stats(p);
+  const info = [p.aufgaben.length + (p.aufgaben.length === 1 ? ' Aufgabe' : ' Aufgaben'), hueEt(p).length ? '' : 'nicht aufgegeben', s.started ? s.started + ' begonnen' + (hueHat(p) ? '' : ', ' + s.done + ' abgegeben') : ''].filter(Boolean).join(' · ');
   const del = st.delAsk === p.id ? `<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>` : `<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`;
-  return `<div class="card lzk lzt lzt-pk${p.versteckt ? ' aus' : ''}"><div class="lzt-k"><h4>${esc(p.titel)}</h4>${lzMenu(p.titel, `<button data-act="oP" data-v="${esc(p.id)}">Bearbeiten und Frist setzen</button><button data-act="ausw" data-v="${esc(p.id)}">Ergebnisse</button>${skBtnP(p)}${zurBtn(p, 'P')}${lzZielBtn(p, 'pk')}${del}`)}</div>
-   <p class="small mut lzk-i">${info}</p>${lzThemenZeile(p, 'pk')}
-   <div class="lzk-b"><button data-act="praesPk" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testP" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ testen')}">Testen</button></div>${lzSchalter(p, 'P')}</div>`;
+  return `<div class="card lzk lzt lzt-pk${p.versteckt ? ' aus' : ''}"><div class="lzt-k"><h4>${esc(p.titel)}</h4>${lzMenu(p.titel, `<button data-act="oP" data-v="${esc(p.id)}">Bearbeiten</button><button data-act="ausw" data-v="${esc(p.id)}">Ergebnisse</button>${skBtnP(p)}${zurBtn(p, 'P')}${lzZielBtn(p, 'pk')}${del}`)}</div>
+   <p class="small mut lzk-i">${info}</p>${hueKachel(p)}${lzThemenZeile(p, 'pk')}
+   <div class="lzk-b"><button data-act="praesPk" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testP" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ testen')}">Testen</button>${hueBtn(p)}</div>${lzSchalter(p, 'P')}</div>`;
 }
 /* Dieselben Kacheln auch in den Reitern Lernpfade und Aufgabenpakete */
 pfKachel = lzKachelPf; pkKachel = lzKachelPk;
@@ -16009,7 +16033,7 @@ function lumoStart() {
    <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
    <button data-act="qa" data-v="pakete">+ Eigenes Aufgabenpaket</button>
    <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
-  </div>${fass(neu, 'pf', 'oPfUpd')}${fass(neuPk, 'pk', 'oPkV')}
+  </div>${fass(neu, 'pf', 'oPfUpd')}${fass(neuPk, 'pk', 'oPkV')}${hueLehrer(k)}
   <h2 class="sr-only">Inhalte des Kurses</h2>
   ${T.length ? `<div class="lzhin"><p class="small mut">Studierende sehen nur, was eingeblendet ist.</p>${st.pfade.length + st.pakete.length ? '<button class="sm" data-act="anoAn" title="Kacheln in ein anderes Themengebiet oder an eine andere Stelle ziehen">Kacheln anordnen</button>' : ''}</div>${T.map(lzThemaHTML).join('')}` : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>'}
   ${verfBereich()}`;
@@ -16106,16 +16130,15 @@ function lzStud(ps) {
     return `<div class="card lzk lzt"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzThemenZeile(pf, 'pf')}${pf.beschr ? `<p class="small lzt-b">${esc(pf.beschr)}</p>` : ''}<div class="lzt-f">${balken(d, n)}<p class="small mut">${d} von ${n} Schritten</p><div class="lzk-b"><button class="pri" data-act="openPf" data-v="${esc(pf.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + pf.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtn(pf)}</div></div></div>`;
   };
   const pkK = p => {
-    const r = st.sdoc.pakete[p.id], n = p.aufgaben.length, ok = r ? p.aufgaben.filter(id => r.tasks?.[id]?.ok).length : 0;
-    return `<div class="card lzk lzt lzt-pk"><h4>${esc(p.titel)}</h4><p class="small mut lzk-i">${p.frist ? 'Abgabe bis ' + dateDe(p.frist) : 'ohne Frist'}${r?.abgegeben ? ' · <b>abgegeben</b>' : ''}</p>${lzThemenZeile(p, 'pk')}<div class="lzt-f">${balken(ok, n)}<p class="small mut">${ok} von ${n} gelöst</p><div class="lzk-b"><button class="pri" data-act="openP" data-v="${esc(p.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + p.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtnP(p)}</div></div></div>`;
+    const r = st.sdoc.pakete[p.id], vis = hueSicht(p), n = vis.length, ok = r ? vis.filter(id => r.tasks?.[id]?.ok).length : 0;
+    return `<div class="card lzk lzt lzt-pk"><h4>${esc(p.titel)}</h4><p class="small mut lzk-i">${hueKachelStud(p)}${r?.abgegeben && !hueEt(p).length ? ' · <b>abgegeben</b>' : ''}</p>${lzThemenZeile(p, 'pk')}<div class="lzt-f">${balken(ok, n)}<p class="small mut">${ok} von ${n} gelöst</p><div class="lzk-b"><button class="pri" data-act="openP" data-v="${esc(p.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + p.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtnP(p)}</div></div></div>`;
   };
   const m = new Map(), g = th => m.get(th) || (m.set(th, { pf: [], pk: [] }), m.get(th));
   pfs.forEach(x => g(lzPlatz(x, 'pf')).pf.push(x)); ps.forEach(x => g(lzPlatz(x, 'pk')).pk.push(x));
   m.forEach((t, th) => { t.pf = lzReihe(t.pf, 'pf', th); t.pk = lzReihe(t.pk, 'pk', th); });
   const rg = lzRang(k);
-  /* Offene Abgaben mit Frist zuerst, damit sie zwischen den Themengebieten nicht untergehen */
-  const offen = k?.archiviert ? [] : ps.filter(p => p.frist && !st.sdoc.pakete[p.id]?.abgegeben);
-  return `${offen.length ? `<div class="lzneu lzfr"><b>Abzugeben</b>${offen.map(p => `<button class="sm" data-act="openP" data-v="${esc(p.id)}">${esc(p.titel)} (${p.frist < today() ? 'Frist war ' : 'bis '}${dateDe(p.frist)})</button>`).join('')}</div>` : ''}${[...m.entries()].sort((a, b) => rg(a[0]) - rg(b[0])).map(([th, t]) => `<section class="lzth"><h3>${esc(th || 'Weitere Inhalte')}</h3><div class="lzth-i">${lzPaar(t.pf.map(pfK), t.pk.map(pkK))}</div></section>`).join('')}`;
+  /* Hausübungen zuerst, damit sie zwischen den Themengebieten nicht untergehen (tools/hue.js) */
+  return `${hueStud(k)}${[...m.entries()].sort((a, b) => rg(a[0]) - rg(b[0])).map(([th, t]) => `<section class="lzth"><h3>${esc(th || 'Weitere Inhalte')}</h3><div class="lzth-i">${lzPaar(t.pf.map(pfK), t.pk.map(pkK))}</div></section>`).join('')}`;
 }
 
 /* ---------- Kacheln anordnen (Johannes 02.01.2027) ----------
@@ -16317,6 +16340,303 @@ function anoFeld(x, was) {
       const neu = th && th !== lzAuto(x, was) ? th : ''; if (neu === vor) return;
       if (neu) a.th[id] = neu; else delete a.th[id];
       if (await anoSetzen(a)) render();
+    };
+  }
+}
+/* ---------- Hausübungen in Etappen (Johannes 02.01.2027) ----------
+   Ein Aufgabenpaket kann in mehreren Teilen aufgegeben werden, jeder mit eigenem Abgabetermin. Es bleibt ein einziges Paket,
+   daher bleiben Aufgabennummern, Zahlenwerte und Antworten gleich.
+   Am Paket: etappen [{id, aufgaben:[ids], ab, bis, ts}], rest 'frei' = nicht Aufgegebenes ist freiwillige Übung (sonst ausgeblendet).
+   Abgabe der Studierenden: pakete[<Paket>].etappen {<Etappe>: Zeitpunkt}.
+   Ein Paket mit Abgabefrist ohne Etappen zählt als eine Hausübung mit allen Aufgaben (fristTs: wann die Frist gesetzt wurde).
+   Nummer der Hausübung: fortlaufend im Kurs nach dem Tag, ab dem sie aufgegeben ist. So ändert Geplantes die Nummern von Aufgegebenem nicht. */
+const hueTag = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const hueDat = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const huePlus = (s, n) => { const d = hueDat(s); d.setDate(d.getDate() + n); return hueTag(d); };
+const hueKurz = s => { const d = hueDat(s); return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()] + ',\u00a0' + d.getDate() + '.\u00a0' + (d.getMonth() + 1) + '.'; };
+const hueMax = (a, b) => a > b ? a : b;
+function hueHat(p) { return !!p?.etappen?.length; }
+/* Etappen eines Pakets; eine bloße Abgabefrist gilt als Etappe „ganz“ */
+function hueEt(p) {
+  if (hueHat(p)) return p.etappen;
+  if (!p?.frist || p.versteckt && !p.fristTs) return [];
+  const ab = hueTag(new Date(p.fristTs || p.erstellt || 0));
+  return [{ id: 'ganz', ganz: true, aufgaben: p.aufgaben, ab: ab > p.frist ? p.frist : ab, bis: p.frist, ts: p.fristTs || 0 }];
+}
+/* Alle Hausübungen eines Kurses mit Nummer. neu: Paket, das probeweise statt des gespeicherten gilt */
+function hueListe(kid, neu) {
+  const L = st.pakete.filter(p => p.klasse === kid).map(p => neu?.id === p.id ? neu : p).flatMap(p => hueEt(p).map(e => ({ p, e })));
+  const c = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  L.sort((a, b) => c(a.e.ab, b.e.ab) || (a.e.ts || 0) - (b.e.ts || 0) || c(a.e.bis, b.e.bis));
+  L.forEach((x, i) => { x.nr = i + 1; });
+  return L;
+}
+const hueNr = (p, e) => hueListe(p.klasse).find(x => x.p.id === p.id && x.e.id === e.id)?.nr || 0;
+const hueGilt = e => e.ab <= today();
+/* „Aufgaben 1–5“, mit den Nummern aus dem Paket */
+function hueAufg(p, ids) {
+  const N = p.aufgaben.map((id, i) => ids.includes(id) ? i + 1 : 0).filter(Boolean), T = [];
+  if (!N.length) return 'keine Aufgaben';
+  if (N.length === p.aufgaben.length && N.length > 1) return `alle ${N.length} Aufgaben`;
+  N.forEach(n => { const l = T.at(-1); if (l && l[1] === n - 1) l[1] = n; else T.push([n, n]); });
+  const S = T.flatMap(([a, b]) => a === b ? [a] : b === a + 1 ? [a, b] : [a + '–' + b]);
+  return (N.length === 1 ? 'Aufgabe ' : 'Aufgaben ') + (S.length > 1 ? S.slice(0, -1).join(', ') + ' und ' + S.at(-1) : S[0]);
+}
+const hueName = p => p.titel.replace(/^(Haus)?[üÜ]bung( \d+)?: /i, '');
+const hueTitel = (p, e, nr) => `${nr || hueNr(p, e)}. Hausübung: ${hueName(p)}`;
+
+/* ---------- Studierende ---------- */
+/* Welche Aufgaben des Pakets sichtbar sind. Beim „Testen“ durch die Lehrkraft alle. */
+function hueSicht(p) {
+  if (!hueHat(p) || st.testVon || p.rest === 'frei') return p.aufgaben;
+  const S = new Set(p.etappen.filter(hueGilt).flatMap(e => e.aufgaben)); return p.aufgaben.filter(id => S.has(id));
+}
+const hueOffen = p => st.role === 'schueler' ? hueSicht(p) : p.aufgaben;
+function hueVon(p, id) { return hueEt(p).find(e => (st.testVon || hueGilt(e)) && e.aufgaben.includes(id)) || null; }
+const hueAbg = (e, rec) => rec?.etappen?.[e.id] || rec?.abgegeben || null;
+function hueZu(p, rec, id) { const e = hueHat(p) && hueVon(p, id); return e ? !!hueAbg(e, rec) : !!rec.abgegeben; }
+const hueSpaet = (e, abg) => hueTag(new Date(abg)) > e.bis;
+const hueOk = (p, e, rec) => p.aufgaben.filter(id => e.aufgaben.includes(id) && rec?.tasks?.[id]?.ok).length;
+/* Was im geöffneten Paket zu sehen ist: entweder eine Hausübung (st.curE) oder alles Freigegebene nach Hausübungen gegliedert. i = Stelle im Paket */
+function hueGruppen(p, tasks) {
+  const vis = new Set(hueSicht(p)), eine = st.curE && hueEt(p).find(e => e.id === st.curE), G = [], i = e => tasks.map((t, n) => e.aufgaben.includes(t.id) ? n : -1).filter(n => n >= 0);
+  if (eine) G.push({ e: eine, idx: i(eine) });
+  else if (!hueHat(p)) G.push({ e: null, idx: tasks.map((_, n) => n) });
+  else {
+    hueEt(p).filter(e => st.testVon || hueGilt(e)).forEach(e => G.push({ e, kopf: true, idx: i(e) }));
+    const frei = tasks.map((t, n) => vis.has(t.id) && !hueVon(p, t.id) ? n : -1).filter(n => n >= 0);
+    if (frei.length) G.push({ e: null, kopf: true, idx: frei });
+  }
+  const idx = G.flatMap(g => g.idx);
+  return { G, idx: idx.length ? idx : [0], eine };
+}
+function hueTasks(p, tasks, g, dot) {
+  return g.G.map(x => (x.kopf ? `<h3 class="hue-g">${x.e ? `${hueNr(p, x.e)}. Hausübung <span>bis ${hueKurz(x.e.bis)}</span>` : hueHat(p) && p.rest === 'frei' ? 'Freiwillige Übung' : 'Noch nicht aufgegeben'}</h3>` : '')
+    + x.idx.map(i => `<button class="titem" data-act="goT" data-v="${i}" aria-current="${i === st.curT}"><span class="dot ${dot(tasks[i])}">${i + 1}</span><span class="small">${esc(tasks[i].ti)}</span></button>`).join('')).join('');
+}
+/* Zurück/Weiter innerhalb dessen, was zu sehen ist */
+const hueNach = (g, d) => g.idx[g.idx.indexOf(st.curT) + d];
+function hueAbgabe(p, rec, tasks) {
+  const e = hueVon(p, tasks[st.curT].id), zu = klasseById(st.stud.klasse)?.archiviert;
+  if (hueHat(p) && !e) return '<p class="small mut">Diese Aufgaben sind freiwillig, du musst sie nicht abgeben.</p>';
+  const abg = e ? hueAbg(e, rec) : rec.abgegeben, was = e ? hueNr(p, e) + '. Hausübung' : 'Paket';
+  if (abg) return `<p class="small"><b>${e ? was + ' abgegeben' : 'Abgegeben'}</b> am ${e ? hueKurz(hueTag(new Date(abg))) : dateDe(abg.slice(0, 10))}</p>`;
+  if (zu) return '';
+  const T = e ? tasks.filter(t => e.aufgaben.includes(t.id)) : tasks, off = T.filter(t => !rec.tasks[t.id]?.ok).length;
+  return (e ? `<p class="small">Abgabe bis <b>${hueKurz(e.bis)}</b>${e.bis < today() ? ' (Frist vorbei)' : ''}</p>` : '')
+    + (st.askSubmit ? `<p class="small">${off ? `Noch ${off === 1 ? 'eine Aufgabe' : off + ' Aufgaben'} offen. ` : ''}Danach kannst du ${e ? 'an dieser Hausübung ' : ''}nichts mehr ändern.</p><button class="pri" data-act="submit">Jetzt abgeben</button><button class="link" data-act="noSubmit">Abbrechen</button>` : `<button data-act="askSubmit">${was} abgeben</button>`);
+}
+/* Liste „Hausübungen“ oben im Kurs: offene zuerst, abgegebene zum Aufklappen */
+function hueStud(k) {
+  if (!k || k.archiviert) return '';
+  const L = hueListe(k.id).filter(({ p, e }) => hueGilt(e) && sichtbar(p) && e.aufgaben.some(id => p.aufgaben.includes(id)));
+  if (!L.length) return '';
+  const zeile = ({ p, e, nr }) => {
+    const rec = st.sdoc.pakete[p.id], abg = hueAbg(e, rec), n = p.aufgaben.filter(id => e.aufgaben.includes(id)).length, ok = hueOk(p, e, rec), spaet = !abg && e.bis < today(), heute = e.bis === today();
+    const begonnen = p.aufgaben.some(id => e.aufgaben.includes(id) && rec?.tasks?.[id]?.v);
+    return `<li class="${abg ? 'fertig' : spaet ? 'spaet' : ''}"><span class="hue-nr" aria-hidden="true">${nr}</span><div><b>${esc(hueTitel(p, e, nr))}</b><p class="small">${hueAufg(p, e.aufgaben)} · aufgegeben am ${hueKurz(e.ab)}</p><p class="small">${abg ? `<b>Abgegeben am ${hueKurz(hueTag(new Date(abg)))}</b>${hueSpaet(e, abg) ? ' (verspätet)' : ''}` : spaet ? `<b class="hue-rot">Frist war ${hueKurz(e.bis)}</b>` : `<b>Abgabe ${heute ? 'heute' : 'bis ' + hueKurz(e.bis)}</b>`} · ${ok} von ${n} gelöst</p></div><button class="${abg ? '' : 'pri'}" data-act="openHue" data-v="${esc(p.id + '|' + e.id)}" aria-label="${esc((abg ? 'Ansehen: ' : begonnen ? 'Weiter: ' : 'Starten: ') + hueTitel(p, e, nr))}">${abg ? 'Ansehen' : begonnen ? 'Weiter' : 'Starten'}</button></li>`;
+  };
+  const fertig = x => hueAbg(x.e, st.sdoc.pakete[x.p.id]), F = L.filter(fertig).reverse(), O = L.filter(x => !fertig(x));
+  return `<section class="hue" aria-labelledby="hueH"><h3 id="hueH">Hausübungen</h3>${O.length ? `<ul>${O.map(zeile).join('')}</ul>` : '<p class="small hue-ok">Alles abgegeben.</p>'}${F.length ? `<details><summary>Abgegeben (${F.length})</summary><ul>${F.map(zeile).join('')}</ul></details>` : ''}</section>`;
+}
+/* Zeile auf der Paket-Kachel */
+function hueKachelStud(p) {
+  const E = hueEt(p).filter(hueGilt);
+  return E.length ? E.map(e => { const a = hueAbg(e, st.sdoc.pakete[p.id]); return `${hueNr(p, e)}. Hausübung: ${a ? '<b>abgegeben</b>' : 'bis ' + hueKurz(e.bis)}`; }).join('<br>') : p.frist ? 'Abgabe bis ' + dateDe(p.frist) : 'ohne Frist';
+}
+/* Gedruckt wird, was zu sehen ist; die Nummern bleiben die des Pakets */
+function hueDruck(p) {
+  if (S.canTeach && st.role !== 'schueler') return { aufgaben: p.aufgaben, titel: p.titel };
+  const e = st.curP === p.id && st.curE && hueEt(p).find(x => x.id === st.curE);
+  return e ? { aufgaben: p.aufgaben.filter(id => e.aufgaben.includes(id)), titel: hueTitel(p, e) } : { aufgaben: hueSicht(p), titel: p.titel };
+}
+{
+  const auf = H.openP, zu = H.closeP, ab = H.submit, test = H.testP;
+  H.openP = v => { st.curE = null; return auf(v); };
+  H.testP = v => { st.curE = null; return test(v); };
+  H.closeP = () => { st.curE = null; return zu(); };
+  H.openHue = v => {
+    const i = v.indexOf('|'), p = st.pakete.find(x => x.id === v.slice(0, i)), e = p && hueEt(p).find(x => x.id === v.slice(i + 1)); if (!e) return;
+    auf(p.id); st.curE = e.id;
+    const rec = st.sdoc.pakete[p.id], T = p.aufgaben.map(taskById).filter(Boolean), I = T.map((t, n) => e.aufgaben.includes(t.id) ? n : -1).filter(n => n >= 0);
+    st.curT = I.find(n => !rec.tasks[T[n].id]?.ok) ?? I[0] ?? 0; render(); window.scrollTo(0, 0);
+  };
+  H.submit = () => {
+    const p = st.pakete.find(x => x.id === st.curP), T = p.aufgaben.map(taskById).filter(Boolean), e = hueHat(p) && hueVon(p, T[st.curT]?.id);
+    if (!e) return ab();
+    const rec = st.sdoc.pakete[p.id]; (rec.etappen = rec.etappen || {})[e.id] = new Date().toISOString(); st.askSubmit = false; saveStudent(); toast(`${hueNr(p, e)}. Hausübung abgegeben.`); render();
+  };
+}
+
+/* ---------- Lehrkraft ---------- */
+const hueAbgN = (p, e) => realAbg().filter(a => a.pakete?.[p.id] && hueAbg(e, a.pakete[p.id])).length;
+const hueStand = e => e.ab > today() ? 'geplant' : e.bis < today() ? 'vorbei' : 'läuft';
+/* Kachel: laufende und nächste Hausübungen */
+function hueKachel(p) {
+  const E = hueListe(p.klasse).filter(x => x.p.id === p.id); if (!E.length) return '';
+  const wort = e => ({ geplant: 'ab ' + hueKurz(e.ab), vorbei: 'war bis ' + hueKurz(e.bis), läuft: 'bis ' + hueKurz(e.bis) })[hueStand(e)];
+  const akt = E.filter(x => hueStand(x.e) !== 'vorbei'), Z = (akt.length ? akt : E.slice(-1)).slice(0, 2), mehr = E.length - Z.length;
+  return `<p class="small hue-k">${Z.map(({ e, nr }) => `<b>${nr}. Hausübung:</b> ${hueAufg(p, e.aufgaben)}, ${wort(e)}`).join('<br>')}${mehr ? `<br>und ${mehr === 1 ? 'eine weitere' : mehr + ' weitere'}` : ''}</p>`;
+}
+const hueBtn = p => `<button data-act="hueAuf" data-v="${esc(p.id)}" aria-label="${esc('„' + p.titel + '“ als Hausübung aufgeben')}" title="Alle oder nur einige Aufgaben mit Abgabetermin aufgeben">Als Hausübung</button>`;
+/* Übersicht der Hausübungen im Kurs, oben in der Übersicht */
+function hueLehrer(k) {
+  const L = hueListe(k.id); if (!L.length) return '';
+  const zeile = ({ p, e, nr }) => {
+    const n = hueAbgN(p, e), s = hueStand(e);
+    return `<li class="${s === 'vorbei' ? 'fertig' : ''}"><span class="hue-nr" aria-hidden="true">${nr}</span><div><b>${esc(hueTitel(p, e, nr))}</b>${p.versteckt ? ' <span class="chip aus">ausgeblendet</span>' : ''}<p class="small">${hueAufg(p, e.aufgaben)} · ${s === 'geplant' ? `<b>geplant:</b> ab ${hueKurz(e.ab)}, Abgabe bis ${hueKurz(e.bis)}` : `aufgegeben am ${hueKurz(e.ab)}, Abgabe bis <b>${hueKurz(e.bis)}</b> · ${n} abgegeben`}</p></div>
+     <span class="hue-b">${s === 'geplant' ? '' : `<button class="sm" data-act="hueErg" data-v="${esc(p.id + '|' + e.id)}" aria-label="Ergebnisse der ${nr}. Hausübung">Ergebnisse</button>`}<button class="sm" data-act="hueAend" data-v="${esc(p.id + '|' + e.id)}" aria-label="${nr}. Hausübung ändern">Ändern</button></span></li>`;
+  };
+  const von = s => L.filter(x => hueStand(x.e) === s), auf = (t, X) => X.length ? `<details><summary>${t} (${X.length})</summary><ul>${X.map(zeile).join('')}</ul></details>` : '', la = von('läuft');
+  return `<section class="hue" aria-labelledby="hueH"><h3 id="hueH">Hausübungen</h3>${la.length ? `<ul>${la.map(zeile).join('')}</ul>` : '<p class="small hue-ok">Im Moment ist keine Hausübung offen.</p>'}${auf('Geplant', von('geplant'))}${auf('Frist vorbei', von('vorbei').reverse())}</section>`;
+}
+async function hueSpeichern(p, E, frei) {
+  const o = { ...p, etappen: E, frist: '' }; delete o.fristTs; delete o.rest;
+  if (E.length) { delete o.versteckt; if (frei) o.rest = 'frei'; } else { delete o.etappen; if (!frei) o.versteckt = true; }
+  try { await dset('pakete/' + o.id, o); } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); return null; }
+  st.pakete = st.pakete.map(x => x.id === o.id ? o : x); return o;
+}
+/* Fenster „Als Hausübung aufgeben“. eid: bestehende Hausübung ändern */
+function hueDialog(pid, eid) {
+  const P = () => st.pakete.find(x => x.id === pid); if (!P()) return;
+  document.querySelectorAll('details.lzmehr[open]').forEach(d => d.removeAttribute('open'));
+  const vor = document.activeElement, D = document.createElement('dialog'); D.className = 'anoD hueD'; D.setAttribute('aria-labelledby', 'hueDH');
+  let d, loesch = null;
+  const E = () => hueEt(P()), sonst = () => E().filter(e => e.id !== d.eid), wo = id => sonst().find(e => e.aufgaben.includes(id));
+  const frei = () => P().aufgaben.filter(id => taskById(id) && !wo(id));
+  const anfang = id => {
+    const e = id && E().find(x => x.id === id); d = { eid: e ? id : null };
+    if (e) Object.assign(d, { sel: new Set(e.aufgaben.filter(a => P().aufgaben.includes(a))), ab: e.ab, bis: e.bis });
+    else { const l = E().reduce((a, x) => hueMax(a, x.bis), ''), F = frei(); d.ab = hueMax(today(), l); d.bis = huePlus(d.ab, 7); d.sel = new Set(F.length <= 6 ? F : F.slice(0, 5)); }
+    d.plan = false; d.je = d.sel.size || 5; d.rest = P().rest === 'frei'; d.bisFix = !!e;
+  };
+  /* Was gespeichert würde; die erste neue Etappe steht vorne */
+  const neu = () => {
+    const p = P(), ord = s => p.aufgaben.filter(id => s.has(id)), ts = Date.now(), alt = d.eid && E().find(e => e.id === d.eid);
+    const N = [{ id: alt && !alt.ganz ? alt.id : uid(), aufgaben: ord(d.sel), ab: d.ab, bis: d.bis, ts: alt ? alt.ts : ts }];
+    if (d.plan && !alt) { const R = frei().filter(id => !d.sel.has(id)); for (let i = 0, w = 1; i < R.length; i += d.je, w++) N.push({ id: uid(), aufgaben: R.slice(i, i + d.je), ab: huePlus(d.ab, 7 * w), bis: huePlus(d.bis, 7 * w), ts: ts + w }); }
+    return { N, alle: [...sonst().map(e => e.ganz ? { id: uid(), aufgaben: e.aufgaben, ab: e.ab, bis: e.bis, ts: e.ts } : e), ...N] };
+  };
+  const fehler = () => !d.sel.size ? 'Wähle mindestens eine Aufgabe aus.' : !d.ab || !d.bis ? 'Bitte beide Tage eintragen.' : d.bis < d.ab ? 'Der Abgabetermin liegt vor dem Tag, an dem du aufgibst.' : '';
+  const $d = s => D.querySelector(s);
+  /* Nur die Vorschau neu schreiben, damit Eingabefelder den Fokus behalten */
+  const vorschau = () => {
+    const f = fehler(), b = $d('[data-ok]'); if (!b) return; b.disabled = !!f;
+    const n = d.sel.size, R = frei().length - n; $d('.hue-n').textContent = n + (n === 1 ? ' Aufgabe' : ' Aufgaben') + ' ausgewählt';
+    const pl = $d('.hue-plan'); if (pl) pl.hidden = R < 1;
+    if (f) { $d('.hue-v').innerHTML = `<b class="hue-rot">${f}</b>`; return; }
+    const { N, alle } = neu(), p2 = { ...P(), etappen: alle, frist: '' }, L = hueListe(p2.klasse, p2);
+    $d('.hue-v').innerHTML = N.map(e => `<div><b>${L.find(x => x.p.id === pid && x.e.id === e.id).nr}. Hausübung:</b> ${hueAufg(p2, e.aufgaben)}, ${hueKurz(e.ab)} bis ${hueKurz(e.bis)}</div>`).join('');
+  };
+  const zeichne = () => {
+    const p = P(), F = frei(), T = p.aufgaben.map((id, i) => ({ id, i, t: taskById(id) })).filter(x => x.t), nr = e => hueNr(p, e);
+    const da = d.eid ? '' : E().length ? `<ul class="hue-da">${hueListe(p.klasse).filter(x => x.p.id === pid).map(({ e, nr }) => `<li><span><b>${nr}. Hausübung:</b> ${hueAufg(p, e.aufgaben)}, ${hueKurz(e.ab)} bis ${hueKurz(e.bis)}</span><button type="button" class="link" data-aend="${esc(e.id)}" aria-label="${nr}. Hausübung ändern">Ändern</button></li>`).join('')}</ul>` : '';
+    const rest = `<fieldset class="hue-f"><legend>Aufgaben, die noch nicht aufgegeben sind</legend><label class="inl"><input type="radio" name="hueR" value="" ${d.rest ? '' : 'checked'}> sind für Studierende ausgeblendet</label><label class="inl"><input type="radio" name="hueR" value="frei" ${d.rest ? 'checked' : ''}> sind als freiwillige Übung sichtbar</label></fieldset>`;
+    D.innerHTML = LZB(`<h2 id="hueDH" tabindex="-1">${d.eid ? nr(E().find(e => e.id === d.eid)) + '. Hausübung ändern' : 'Als Hausübung aufgeben'}</h2><p class="small mut hue-t">${esc(p.titel)}</p>${da}
+     ${!d.eid && !F.length ? `<p>Alle Aufgaben dieses Pakets sind schon aufgegeben.</p>${rest}<div class="row"><button type="button" class="pri" data-zu>Fertig</button></div>` : `
+     <fieldset class="hue-f"><legend>Welche Aufgaben?</legend><div class="row hue-w">${d.eid ? '' : [5, 10].filter(n => n < F.length).map(n => `<button type="button" class="sm" data-n="${n}">Nächste ${n}</button>`).join('')}<button type="button" class="sm" data-n="999">${E().length && !d.eid ? 'Alle übrigen' : 'Alle'}</button><button type="button" class="sm" data-n="0">Keine</button><span class="small hue-n" role="status"></span></div>
+      <div class="hue-a">${T.map(({ id, i, t }) => { const e = wo(id); return `<label class="${e ? 'weg' : ''}"><input type="checkbox" data-id="${esc(id)}" ${e ? 'disabled' : d.sel.has(id) ? 'checked' : ''}><span class="hue-z">${i + 1}</span><span>${esc(t.ti)}</span>${e ? `<span class="small">${nr(e)}. Hausübung</span>` : ''}</label>`; }).join('')}</div></fieldset>
+     <div class="f3 hue-d"><label>Aufgeben am<input type="date" data-f="ab" value="${d.ab}" required></label><label>Abgabe bis<input type="date" data-f="bis" value="${d.bis}" required></label></div>
+     ${d.eid ? '' : `<div class="hue-plan"><label class="inl"><input type="checkbox" data-f="plan" ${d.plan ? 'checked' : ''}> Die übrigen Aufgaben gleich mitplanen, jede Woche</label> <input type="number" data-f="je" min="1" max="50" value="${d.je}" aria-label="Aufgaben je Woche"> <span>Aufgaben</span></div>`}
+     ${rest}
+     <div class="hue-v" role="status"></div>
+     <div class="row"><button type="button" class="pri" data-ok>${d.eid ? 'Speichern' : 'Aufgeben'}</button><button type="button" data-zu>Abbrechen</button><span class="sp"></span>${d.eid ? (loesch ? `<button type="button" class="dng" data-weg>Wirklich löschen</button>` : `<button type="button" class="link dng" data-fragweg>Löschen</button>`) : ''}</div>${loesch ? `<p class="small" role="alert">Die Aufgaben sind dann nicht mehr aufgegeben, und die Nummern der späteren Hausübungen rücken nach. Antworten bleiben gespeichert.</p>` : ''}`}`);
+    vorschau(); { const a = $d('.hue-a'), c = a?.querySelector(':checked'); if (c && D.open) a.scrollTop = c.closest('label').offsetTop - a.offsetTop - 40; }
+  };
+  const merk = () => { d.sel = new Set([...D.querySelectorAll('[data-id]:checked')].map(x => x.dataset.id)); };
+  const fertig = text => { D.close(); const y = window.scrollY; render(); window.scrollTo(0, y); toast(text); };
+  D.addEventListener('input', e => {
+    const x = e.target, f = x.dataset.f;
+    if (x.dataset.id) { merk(); if (!d.jeFix) { d.je = d.sel.size || 5; const j = $d('[data-f=je]'); if (j) j.value = d.je; } }
+    else if (f === 'ab') { d.ab = x.value; if (x.value && !d.bisFix) { d.bis = huePlus(x.value, 7); $d('[data-f=bis]').value = d.bis; } }
+    else if (f === 'bis') { d.bis = x.value; d.bisFix = true; }
+    else if (f === 'plan') d.plan = x.checked;
+    else if (f === 'je') { d.je = Math.max(1, Math.min(50, Math.floor(+x.value) || 1)); d.jeFix = true; }
+    else if (x.name === 'hueR') d.rest = x.value === 'frei';
+    vorschau();
+  });
+  D.addEventListener('click', async e => {
+    if (e.target === D) return D.close();
+    const b = e.target.closest('button'); if (!b) return;
+    if ('zu' in b.dataset) {
+      /* „Fertig“, wenn nichts mehr aufzugeben ist: nur die Wahl für den Rest sichern */
+      if (b.classList.contains('pri') && d.rest !== (P().rest === 'frei') && hueHat(P())) { if (!await hueSpeichern(P(), P().etappen, d.rest)) return; return fertig('Gespeichert.'); }
+      return D.close();
+    }
+    if (b.dataset.n) { const n = +b.dataset.n; d.sel = new Set(frei().slice(0, n)); D.querySelectorAll('[data-id]').forEach(x => { x.checked = d.sel.has(x.dataset.id); }); if (!d.jeFix && n) { d.je = d.sel.size; const j = $d('[data-f=je]'); if (j) j.value = d.je; } return vorschau(); }
+    if (b.dataset.aend) { anfang(b.dataset.aend); zeichne(); return $d('h2').focus(); }
+    if ('fragweg' in b.dataset) { loesch = true; zeichne(); return $d('[data-weg]').focus(); }
+    if ('weg' in b.dataset) { const o = await hueSpeichern(P(), sonst(), P().rest === 'frei'); if (o) fertig(o.versteckt ? 'Hausübung gelöscht. Das Paket ist jetzt ausgeblendet.' : 'Hausübung gelöscht.'); return; }
+    if ('ok' in b.dataset) {
+      if (fehler() || b.disabled) return; b.disabled = true;
+      const { N, alle } = neu(), o = await hueSpeichern(P(), alle, d.rest); if (!o) { b.disabled = false; return; }
+      const e0 = N[0], t = `${hueNr(o, e0)}. Hausübung${N.length > 1 ? ` und ${N.length - 1} weitere` : ''}`;
+      fertig(d.eid ? `${t} gespeichert.` : N.length > 1 ? `${t} eingeplant.` : hueGilt(e0) ? `${t} aufgegeben, Abgabe bis ${hueKurz(e0.bis)}` : `${t} geplant, sichtbar ab ${hueKurz(e0.ab)}`);
+    }
+  });
+  D.addEventListener('close', () => {
+    D.remove(); const v = vor?.dataset?.v, a = vor?.dataset?.act;
+    const z = vor?.isConnected ? vor : a && document.querySelector(`[data-act="${a}"][data-v="${CSS.escape(v || '')}"]`) || document.querySelector(`[data-act=hueAuf][data-v="${CSS.escape(pid)}"]`);
+    z?.focus({ preventScroll: true });
+  });
+  anfang(eid); document.body.append(D); D.showModal(); zeichne(); $d('h2').focus();
+}
+Object.assign(H, {
+  hueAuf: v => hueDialog(v),
+  hueAend: v => { const i = v.indexOf('|'); hueDialog(v.slice(0, i), v.slice(i + 1)); },
+  hueErg: v => { const i = v.indexOf('|'); st.aus = v.slice(0, i); st.ausE = v.slice(i + 1); st.ltab = 'auswertung'; render(); window.scrollTo(0, 0); }
+});
+{ const alt = H.ausw; H.ausw = v => { st.ausE = null; return alt(v); }; }
+
+/* Ergebnisse je Hausübung (Einbau in auswertung und copyCsv: build_physik.py) */
+const hueAusE = p => hueEt(p).find(e => e.id === st.ausE) || null;
+function hueAusWahl(p) {
+  const E = hueListe(p.klasse).filter(x => x.p.id === p.id); if (!hueHat(p)) return '';
+  return `<select id="ausEt" aria-label="Hausübung" style="width:auto"><option value="">Ganzes Paket</option>${E.map(({ e, nr }) => `<option value="${esc(e.id)}" ${e.id === st.ausE ? 'selected' : ''}>${nr}. Hausübung (${hueAufg(p, e.aufgaben)})</option>`).join('')}</select>`;
+}
+document.addEventListener('change', e => { if (e.target.id === 'ausEt') { st.ausE = e.target.value || null; render(); document.getElementById('ausEt')?.focus(); } });
+/* Abgegeben: eine Hausübung bzw. beim ganzen Paket alle schon aufgegebenen */
+function hueFertig(p, ps) { const e = hueAusE(p), E = e ? [e] : hueEt(p).filter(hueGilt); return E.length ? E.every(x => hueAbg(x, ps)) : !!ps.abgegeben; }
+function hueStatus(p, ps) {
+  const e = hueAusE(p) || (hueHat(p) ? null : hueEt(p)[0]);
+  if (e) { const a = hueAbg(e, ps); return a ? `${hueSpaet(e, a) ? '<b>verspätet</b>' : 'abgegeben'} am ${hueKurz(hueTag(new Date(a)))}` : e.aufgaben.some(id => ps.tasks?.[id]?.v) ? 'in Arbeit' : 'noch nicht begonnen'; }
+  if (hueHat(p)) { const E = p.etappen.filter(hueGilt); return `${E.filter(x => hueAbg(x, ps)).length} von ${E.length} ${E.length === 1 ? 'Hausübung' : 'Hausübungen'} abgegeben`; }
+  return ps.abgegeben ? 'abgegeben' : 'in Arbeit';
+}
+function hueCsv(p, ps) {
+  const e = hueAusE(p), d = a => a ? dateDe(hueTag(new Date(a))) : '';
+  if (e) return d(hueAbg(e, ps)); if (!hueHat(p)) return d(ps.abgegeben);
+  return hueListe(p.klasse).filter(x => x.p.id === p.id && hueAbg(x.e, ps)).map(x => x.nr + '. Hausübung: ' + d(hueAbg(x.e, ps))).join('; ');
+}
+
+/* Paket bearbeiten: Sind Teile aufgegeben, stehen die Termine dort und nicht im Feld Abgabefrist */
+{
+  const ed = paketEditor, sp = H.saveP, aus = H.ausP;
+  paketEditor = () => { const p = st.editP, h = ed(); return hueHat(p) ? h.replace(/<label>Abgabefrist<input id="pFrist"[^>]*><\/label>/, `<div class="hue-e"><input id="pFrist" type="hidden" value=""><b>Hausübungen</b>${hueEt(p).map(e => `<span class="small">${hueAufg(p, e.aufgaben)}: bis ${hueKurz(e.bis)}</span>`).join('')}<span class="small mut">Ändern in der Übersicht mit „Als Hausübung“.</span></div>`) : h; };
+  H.saveP = async () => {
+    syncP(); const p = st.editP, war = p && st.pakete.find(x => x.id === p.id);
+    if (p) {
+      if (war && war.klasse !== p.klasse) { delete p.etappen; delete p.rest; }
+      if (hueHat(p)) p.etappen = p.etappen.map(e => ({ ...e, aufgaben: e.aufgaben.filter(id => p.aufgaben.includes(id)) })).filter(e => e.aufgaben.length);
+      if (p.frist && !war?.frist && !p.versteckt) p.fristTs = Date.now();
+    }
+    return sp();
+  };
+  /* Frist auf einem ausgeblendeten Paket: aufgegeben ist es erst mit dem Einblenden */
+  H.ausP = v => { const p = st.pakete.find(x => x.id === v); if (p?.versteckt && p.frist && !p.fristTs) p.fristTs = Date.now(); return aus(v); };
+  /* Neue Fassung eines fertigen Pakets: ausgetauschte Aufgaben bleiben in ihrer Hausübung */
+  for (const name of ['pkVorlageUpd', 'pkVorlageUpdAlle']) {
+    const alt = H[name];
+    H[name] = async v => {
+      const vor = new Map(st.pakete.filter(hueHat).map(p => [p.id, [...p.aufgaben]])); await alt(v); let n = 0;
+      for (const p of st.pakete.filter(hueHat)) {
+        const A = vor.get(p.id); if (!A || A.join() === p.aufgaben.join()) continue;
+        const weg = new Set(p.etappen.flatMap(e => e.aufgaben).filter(id => p.aufgaben.includes(id)));
+        const E = p.etappen.map(e => ({ ...e, aufgaben: e.aufgaben.map(id => { if (p.aufgaben.includes(id)) return id; const z = p.aufgaben[A.indexOf(id)]; return z && !weg.has(z) ? (weg.add(z), z) : null; }).filter(Boolean) })).filter(e => e.aufgaben.length);
+        if (!E.length) continue;
+        p.etappen = E; n++; try { await dset('pakete/' + p.id, p); } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); }
+      }
+      if (n) render();
     };
   }
 }
@@ -16565,7 +16885,7 @@ document.addEventListener('keydown',e=>{if(!ZS.an)return;if(e.key==='Escape'){e.
     var h = app && (app.querySelector('.card h3') || app.querySelector('h2') || app.querySelector('h3'));
     return h;
   }
-  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|praesNext|praesPrev|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
+  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|praesNext|praesPrev|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openHue|openPf|startP|startPf|back|role)$/;
   function nachZeichnen() {
     if (!letzt || Date.now() - letztT > 4000) return;
     var a = document.activeElement, verloren = !a || a === document.body || !a.isConnected;

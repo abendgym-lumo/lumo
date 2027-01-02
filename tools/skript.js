@@ -10,7 +10,7 @@
 let SK = null;
 const SK_LS = 'lumo.skript';
 /* Ein Aufgabenpaket wird wie ein Lernpfad mit einem einzigen Übungsschritt behandelt; die Aufgaben heißen dann 1, 2, 3 … wie am Bildschirm */
-const skHol = id => st.pfade.find(p => p.id === id) || (p => p && { id: p.id, titel: p.titel, klasse: p.klasse, vorlage: p.vorlage, paket: true, schritte: [{ typ: 'aufgaben', titel: 'Aufgaben', aufgaben: p.aufgaben }] })(st.pakete.find(p => p.id === id));
+const skHol = id => st.pfade.find(p => p.id === id) || (p => p && { id: p.id, titel: hueDruck(p).titel, klasse: p.klasse, vorlage: p.vorlage, paket: true, alle: p.aufgaben, schritte: [{ typ: 'aufgaben', titel: 'Aufgaben', aufgaben: hueDruck(p).aufgaben }] })(st.pakete.find(p => p.id === id));
 const skPf = () => skHol(SK.id);
 const skAufg = s => s.typ === 'aufgaben' ? (s.aufgaben || []).map(taskById).filter(Boolean) : [];
 const skVars = t => Object.keys(t.vars || {}).length > 0 || (t.typ === 'teile' && t.teile.some(skVars));
@@ -223,7 +223,7 @@ function skBlatt() {
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
     const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
-      const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
+      const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(pf.alle.indexOf(t.id) + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
       const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t.papier ? { ...t, text: t.papier, graph: undefined } : t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
       if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
