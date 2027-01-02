@@ -1777,7 +1777,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kräfte im Alltag",
-  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 65 Minuten.",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung und die vier Grundkräfte. Etwa 55 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
@@ -1833,33 +1833,20 @@
    },
    {
     "typ": "text",
-    "titel": "Drehmoment: die Wippe",
-    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> [[Skizze ph-mb-hebel]]\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | N · m |\n> | F | Kraft | N |\n> | r | Hebelarm: Abstand der Kraft vom Drehpunkt | m |\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
-   },
-   {
-    "typ": "text",
     "titel": "Die vier Grundkräfte",
     "text": "**Zwei Kräfte haben fast dieselbe Formel:**\n\n| | Gravitation | elektrische Kraft (Coulomb) |\n| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |\n| zwischen | [[+]] Massen | [[+]] Ladungen |\n| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |\n| Stärke | [[+]] extrem schwach | [[+]] extrem stark |\n| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |\n\n[[Klick]]\n\n**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?\n\n[[Klick]]\n\nWeil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].\n\n[[Klick]]\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation | Fall, Planeten, Gezeiten |\n> | elektro­magnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |\n> | starke Kraft (nur im Atomkern) | Zusammen­halt des Atomkerns |\n> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |\n\n[[Klick]]\n\nAlle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome."
    },
    {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Hebel und Grundkräfte",
-    "aufgaben": [
-     "d-wippe",
-     "ph1-kr-grundkraefte-zuord"
-    ]
-   },
-   {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichts­kraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normal­kraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Dreh­moment | M = F · r; Gleich­gewicht, wenn links = rechts |\n> | Grundkräfte | Gravitation, elektro­magnetisch, stark, schwach; Alltags­kräfte sind elektro­magnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
+    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichts­kraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normal­kraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Grundkräfte | Gravitation, elektro­magnetisch, stark, schwach; Alltags­kräfte sind elektro­magnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-kr-st-waage-mc",
-     "ph1-kr-st-hebel",
+     "ph1-kr-grundkraefte-zuord",
      "ph1-kr-st-stellung-mc"
     ]
    }
@@ -2177,7 +2164,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Kraft F | Dreh­moment M = F · r |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
+    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
    },
    {
     "typ": "aufgaben",

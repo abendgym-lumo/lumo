@@ -2144,8 +2144,6 @@ const BANK=[
  opts:['Sie schwingen auf einem Federsitz: Je größer die Masse, desto langsamer die Schwingung (Trägheit).','Sie messen ihr Volumen und rechnen mit der Dichte von Wasser.','Gar nicht, in der Schwerelosigkeit hat man keine Masse.','Sie stellen die Waage an die Wand, wo die Station sie andrückt.'],
  fb:['','Das Volumen allein sagt nichts über die Masse, Menschen haben verschiedene Dichte. Außerdem ist das sehr ungenau.','Masse ist überall gleich. Nur die Gewichtskraft fehlt, weil Station und Astronautin gemeinsam um die Erde fallen.','Die Station drückt nirgends an: Alles fällt gemeinsam.'],
  hint:'Masse hat zwei Seiten: schwer und träge. Welche bleibt in der Schwerelosigkeit messbar?',lsg:'Die träge Masse bleibt messbar: Eine Feder beschleunigt die Astronautin, und aus der Schwingungsdauer folgt die Masse (Astronautenwaage).'},
-{id:'ph1-kr-st-hebel',m:1,th:'Kräfte',ti:'Die Brechstange',text:'Mit einer Brechstange wird ein Stein ({F} N Gewichtskraft) gehoben. Der Stein liegt {a} cm vom Drehpunkt, die Hand drückt {b} cm vom Drehpunkt. Welche Kraft muss die Hand aufbringen?',vars:{F:{w:[600,900,1200]},a:{w:[20,30]},b:{w:[120,150]}},f:'F*a/b',u:'N',
- hint:'Hebelgesetz: F₁ · r₁ = F₂ · r₂.',lsg:'{F} N · {a} cm = F · {b} cm, also F = {F} · {a} : {b} = {=ERG} N. Der lange Hebelarm spart Kraft.',err:[['F*b/a','Verkehrt: Die kleine Kraft gehört zum langen Hebelarm. F = F_Stein · r_Stein : r_Hand.'],['F','Ohne Hebel bräuchte man die volle Gewichtskraft. Mit Hebel: F = {F} · {a} : {b}.']]},
 {id:'ph1-kr-st-stellung-mc',typ:'mc',m:1,th:'Kräfte',ti:'Stellung nehmen: Winterreifen',text:'„Winterreifen sind Abzocke, ich fahre einfach langsamer.“ Welche Antwort ist physikalisch richtig begründet?',
  opts:['Auf Schnee sinkt die Reibungszahl von 0,8 auf etwa 0,2, der Bremsweg wird viermal so lang. Winterreifen mit weichem Gummi und Lamellen verbessern den Halt deutlich; langsamer fahren hilft zusätzlich, ersetzt den Halt aber nicht beim Lenken.','Winterreifen sind schwerer und drücken deshalb stärker auf die Straße, das vergrößert die Normalkraft.','Reibung hängt nicht von den Reifen ab, sondern nur von der Masse des Autos.','Bei langsamer Fahrt gibt es keine Reibung, deshalb reicht das.'],
  fb:['','Die Normalkraft ist die Gewichtskraft des Autos, die paar Kilogramm Reifen ändern daran nichts. Entscheidend ist die Reibungszahl μ.','F_R = μ · F_N: μ hängt von den beiden Oberflächen ab, also sehr wohl vom Reifen.','Reibung braucht man gerade zum Bremsen und Lenken, auch langsam. Ohne Haftreibung rutscht das Auto geradeaus.'],
@@ -2159,8 +2157,6 @@ const BANK=[
  opts:['Beide gleich viel: Die Reibungskraft hängt von Normalkraft und Oberflächen ab, nicht von der Größe der Auflagefläche.','Der auf der großen Seite, weil mehr Fläche mehr Reibung bedeutet.','Der auf der kleinen Seite, weil der Druck größer ist.','Das hängt von der Geschwindigkeit ab.'],
  fb:['','Größere Fläche, aber kleinerer Druck: Beides hebt sich auf. F_R = μ · F_N enthält keine Fläche.','Größerer Druck, aber auf kleinerer Fläche: hebt sich auf.','Die Gleitreibung ist in guter Näherung unabhängig von der Geschwindigkeit.'],
  hint:'Was steht in F_R = μ · F_N, was nicht?',lsg:'F_R = μ · F_N: gleiche Normalkraft, gleiche Oberflächen, gleiche Reibung. Die Auflagefläche kommt nicht vor.'},
-{id:'ph1-pk-kr-nuss',m:1,th:'Kräfte',ti:'Der Nussknacker',text:'Eine Nuss bricht bei {F} N. Sie liegt {a} cm vom Gelenk des Nussknackers entfernt, die Hand drückt {b} cm vom Gelenk. Welche Handkraft genügt?',vars:{F:{w:[200,300]},a:{w:[2,3]},b:{w:[12,15]}},f:'F*a/b',u:'N',
- hint:'Hebelgesetz: F_Hand · r_Hand = F_Nuss · r_Nuss.',lsg:'F = {F} · {a} : {b} = {=ERG} N.',err:[['F*b/a','Verkehrt herum: kurzer Hebelarm bei der Nuss, langer bei der Hand. F = {F} · {a} : {b}.']]},
 {id:'ph1-pk-kr-vergleich-zuord',typ:'zuord',m:1,th:'Kräfte',ti:'Gravitation oder Coulomb?',text:'Ordne jede Eigenschaft der passenden Kraft zu.',
  paare:[['wirkt nur anziehend','Gravitationskraft'],['lässt sich abschirmen (Käfig)','Coulombkraft'],['hält den Mond auf seiner Bahn','Gravitationskraft'],['hält die Elektronen am Atomkern','Coulombkraft']],extra:['Kernkraft'],
  hint:'Massen ziehen sich immer an, Ladungen können sich auch abstoßen.',lsg:'Gravitation: nur anziehend, nicht abschirmbar, Mondbahn. Coulombkraft: anziehend und abstoßend, abschirmbar, Atomhülle. Beide nehmen mit 1/r² ab.'},
@@ -2382,12 +2378,12 @@ const BANK=[
  hint:'L = J · ω bleibt erhalten.',lsg:'J = 5 kg·m², ω = 2 rad/s, L = 5 · 2 = 10 kg·m²/s. Danach: 2 · ω′ = 10, also ω′ = 5 rad/s. Das neue Rechteck ist schmal und hoch, hat aber dieselbe Fläche.'},
 {id:'ph1-ro-pulsar-mc',typ:'mc',m:1,th:'Impuls und Drehbewegungen',ti:'Warum drehen sich Pulsare so schnell?',text:'Ein Pulsar ist der zusammengestürzte Kern eines großen Sterns. Er dreht sich viele Male pro Sekunde, der Stern vorher brauchte Tage für eine Drehung. Warum?',
  opts:['Beim Zusammenstürzen rückt die Masse näher an die Drehachse. Das Trägheitsmoment wird winzig, und weil der Drehimpuls bleibt, wächst ω stark.','Die Explosion der Hülle hat den Kern angeschubst wie ein Kreisel, den man anwirft.','Der Kern ist jetzt leichter, und leichte Körper drehen sich immer schneller.','Die Gravitation ist im kleinen Kern stärker und dreht ihn im Kreis.'],
- fb:['','Die Explosion wirkt nach allen Seiten gleich, sie erzeugt keine Drehung. Die Drehung war schon vorher da.','Entscheidend ist nicht die Masse, sondern ihr Abstand von der Achse.','Die Gravitation zieht zum Mittelpunkt. Sie erzeugt kein Drehmoment.'],
+ fb:['','Die Explosion wirkt nach allen Seiten gleich, sie erzeugt keine Drehung. Die Drehung war schon vorher da.','Entscheidend ist nicht die Masse, sondern ihr Abstand von der Achse.','Die Gravitation zieht zum Mittelpunkt. Sie dreht den Kern nicht an.'],
  hint:'L = J · ω bleibt gleich. Was passiert mit J, wenn der Radius schrumpft?',lsg:'J wächst mit m · r². Schrumpft der Radius auf ein Hundertstel, wird J auf ein Zehntausendstel kleiner und ω zehntausendmal so groß. Dasselbe Prinzip wie am Drehsessel.'},
 
 {id:'ph1-ro-hantel-mc',typ:'mc',m:1,th:'Impuls und Drehbewegungen',ti:'Arme ausstrecken',text:'Mia dreht sich am Drehsessel mit angezogenen Armen. Jetzt streckt sie die Arme mit den Hanteln ganz aus. Was passiert?',
  opts:['Sie wird langsamer, weil das Trägheitsmoment größer wird und der Drehimpuls gleich bleibt.','Sie wird schneller, weil die Hanteln außen mehr Schwung geben.','Nichts, ihre Masse hat sich ja nicht geändert.','Sie bleibt sofort stehen, weil der Drehimpuls verloren geht.'],
- fb:['','Umgekehrt: Je weiter außen die Masse sitzt, desto größer ist J, und L = J · ω bleibt gleich.','Die Masse ist gleich, aber sie sitzt jetzt weiter von der Achse weg. Das zählt.','Der Drehimpuls bleibt ohne äußeres Drehmoment erhalten. Sie wird nur langsamer.'],
+ fb:['','Umgekehrt: Je weiter außen die Masse sitzt, desto größer ist J, und L = J · ω bleibt gleich.','Die Masse ist gleich, aber sie sitzt jetzt weiter von der Achse weg. Das zählt.','Der Drehimpuls bleibt erhalten, solange von außen nichts antreibt oder bremst. Sie wird nur langsamer.'],
  hint:'L = J · ω: Was macht J, wenn die Hanteln nach außen wandern?',lsg:'J wird größer, ω kleiner, L bleibt gleich. Zieht sie die Arme wieder an, ist sie so schnell wie vorher (abgesehen von der Reibung im Lager).'},
 {id:'ph1-ro-st-hammer',m:1,th:'Impuls und Drehbewegungen',ti:'Hammerwerfen',text:'Eine Hammerwerferin schleudert den Hammer ({m} kg) auf einer Kreisbahn mit {r} m Radius. Beim Abwurf ist er {v} m/s schnell. Welche Zentripetalkraft hält sie kurz vorher auf?',vars:{m:{w:[4,7]},r:{w:[1.8,2]},v:{w:[20,27,30]}},f:'m*v^2/r',u:'N',
  hint:'F_Z = m · v² / r.',lsg:'F_Z = {m} · {v}² : {r} = {=m*v^2} : {r} = {=ERG} N. Das entspricht der Gewichtskraft von {=m*v^2/r/10} kg.',err:[['m*v/r','v steht im Quadrat: F_Z = m · v² / r.'],['m*v^2*r','Durch r, nicht mal r: Engere Kreise brauchen mehr Kraft.']]},
@@ -2409,8 +2405,8 @@ const BANK=[
  fe:{0:[['0.4','J = m · r² = 0,2 · 2² = 0,2 · 4.']],2:[['0.4','r = 1 m: J = 0,2 · 1² = 0,2.']],3:[['10','L bleibt: ω′ = L : J′ = 4 : 0,2 = 20. Halber Radius, vierfache Winkelgeschwindigkeit.']]},
  hint:'J = m · r²; L = J · ω bleibt erhalten.',lsg:'J = 0,8 kg·m²; L = 4 kg·m²/s; J′ = 0,2 kg·m²; ω′ = 20 rad/s. Halber Radius heißt viertel Trägheitsmoment und vierfache Winkelgeschwindigkeit; die Bahngeschwindigkeit verdoppelt sich (10 auf 20 m/s).'},
 {id:'ph1-pk-ro-zuord',typ:'zuord',m:1,th:'Impuls und Drehbewegungen',ti:'Translation und Rotation',text:'Ordne jeder Größe der geradlinigen Bewegung ihr Gegenstück bei der Drehung zu.',
- paare:[['Masse m','Trägheitsmoment J'],['Geschwindigkeit v','Winkelgeschwindigkeit ω'],['Kraft F','Drehmoment M'],['Impuls p','Drehimpuls L']],extra:['Frequenz f'],
- hint:'Vergleichstabelle im Lernpfad.',lsg:'m ↔ J, v ↔ ω, F ↔ M, p ↔ L. Die Formeln sehen gleich aus: p = m · v und L = J · ω.'},
+ paare:[['Masse m','Trägheitsmoment J'],['Geschwindigkeit v','Winkelgeschwindigkeit ω'],['Impuls p','Drehimpuls L']],extra:['Frequenz f'],
+ hint:'Vergleichstabelle im Lernpfad.',lsg:'m ↔ J, v ↔ ω, p ↔ L. Die Formeln sehen gleich aus: p = m · v und L = J · ω.'},
 {id:'ph1-pk-ro-zylinder-mc',typ:'mc',m:1,th:'Impuls und Drehbewegungen',ti:'Zylinderrennen',text:'Ein Vollzylinder und ein gleich schwerer Hohlzylinder (gleicher Radius) rollen eine Rampe hinunter. Wer kommt zuerst unten an?',
  opts:['Der Vollzylinder: Seine Masse sitzt näher an der Achse, das Trägheitsmoment ist kleiner, weniger Energie geht in die Drehung.','Der Hohlzylinder: Er hat außen mehr Masse und bekommt dadurch mehr Schwung.','Beide gleichzeitig, weil sie gleich schwer sind und gleich hoch starten.','Der Hohlzylinder, weil er innen leer ist und daher leichter rollt.'],
  fb:['','Mehr Masse außen heißt größeres J: Mehr von der Lageenergie steckt in der Drehung, weniger in der Fahrt.','Die Lageenergie ist gleich, aber sie teilt sich verschieden auf Fahrt und Drehung auf.','Beide haben dieselbe Masse. Entscheidend ist, wo sie sitzt.'],
@@ -5963,7 +5959,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kräfte im Alltag",
-  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 65 Minuten.",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung und die vier Grundkräfte. Etwa 55 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
@@ -6019,33 +6015,20 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    },
    {
     "typ": "text",
-    "titel": "Drehmoment: die Wippe",
-    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> [[Skizze ph-mb-hebel]]\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | N · m |\n> | F | Kraft | N |\n> | r | Hebelarm: Abstand der Kraft vom Drehpunkt | m |\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
-   },
-   {
-    "typ": "text",
     "titel": "Die vier Grundkräfte",
     "text": "**Zwei Kräfte haben fast dieselbe Formel:**\n\n| | Gravitation | elektrische Kraft (Coulomb) |\n| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |\n| zwischen | [[+]] Massen | [[+]] Ladungen |\n| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |\n| Stärke | [[+]] extrem schwach | [[+]] extrem stark |\n| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |\n\n[[Klick]]\n\n**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?\n\n[[Klick]]\n\nWeil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].\n\n[[Klick]]\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation | Fall, Planeten, Gezeiten |\n> | elektro­magnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |\n> | starke Kraft (nur im Atomkern) | Zusammen­halt des Atomkerns |\n> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |\n\n[[Klick]]\n\nAlle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome."
    },
    {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Hebel und Grundkräfte",
-    "aufgaben": [
-     "d-wippe",
-     "ph1-kr-grundkraefte-zuord"
-    ]
-   },
-   {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichts­kraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normal­kraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Dreh­moment | M = F · r; Gleich­gewicht, wenn links = rechts |\n> | Grundkräfte | Gravitation, elektro­magnetisch, stark, schwach; Alltags­kräfte sind elektro­magnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
+    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichts­kraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normal­kraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Grundkräfte | Gravitation, elektro­magnetisch, stark, schwach; Alltags­kräfte sind elektro­magnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-kr-st-waage-mc",
-     "ph1-kr-st-hebel",
+     "ph1-kr-grundkraefte-zuord",
      "ph1-kr-st-stellung-mc"
     ]
    }
@@ -6363,7 +6346,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Kraft F | Dreh­moment M = F · r |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
+    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
    },
    {
     "typ": "aufgaben",
@@ -8176,7 +8159,6 @@ const PK_VORLAGEN=/*PAKETE*/[
    "ph1-pk-kr-mars",
    "ph1-kr-reibung",
    "ph1-pk-kr-reibung-mc",
-   "ph1-pk-kr-nuss",
    "ph1-pk-kr-vergleich-zuord",
    "ph1-pk-kr-klick"
   ]

@@ -396,7 +396,6 @@ T('Das Wichtigste auf einen Blick', """Geradlinige Bewegung und Drehung gehorche
 > | Weg s | Winkel φ (in rad) |
 > | Geschwindigkeit v | Winkelgeschwindigkeit ω, v = r · ω |
 > | Masse m | Trägheitsmoment J |
-> | Kraft F | Drehmoment M = F · r |
 > | Impuls p = m · v | Drehimpuls L = J · ω |
 > | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |
 > | Impulserhaltung (Autodrom) | Drehimpulserhaltung (Drehsessel, Pulsar) |

@@ -177,7 +177,6 @@
    "ph1-pk-kr-mars",
    "ph1-kr-reibung",
    "ph1-pk-kr-reibung-mc",
-   "ph1-pk-kr-nuss",
    "ph1-pk-kr-vergleich-zuord",
    "ph1-pk-kr-klick"
   ]

@@ -1,6 +1,6 @@
 """Physik Modul 1, Themengebiet Kräfte: Lernpfade „Newtons Gesetze“ und „Kräfte im Alltag“.
 Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
-Aufgaben: tools/physik_m1.js (ph1-nw-*, ph1-kr-*, ph1-pk-nw-*, ph1-pk-kr-*). Animationen schieben, eislauf, federdia, wippen (ph500v.js)."""
+Aufgaben: tools/physik_m1.js (ph1-nw-*, ph1-kr-*, ph1-pk-nw-*, ph1-pk-kr-*). Animationen schieben, eislauf, federdia (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -243,7 +243,7 @@ PF('newton', 'Newtons Gesetze',
 PK('newton', 'Newtons Gesetze', ['k-traegheit', 'k-newton', 'ph1-pk-nw-rad', 'ph1-pk-nw-luecke', 'ph1-pk-nw-rakete-mc', 'ph1-pk-nw-lift-klick', 'ph1-pk-nw-tab', 'ph1-pk-nw-stellung-mc'], 'Kräfte')
 
 # =====================================================================================================================
-# KRÄFTE 2: Kräfte im Alltag (Gewichtskraft, Federkraft, Zerlegung, Reibung, Drehmoment, Grundkräfte)
+# KRÄFTE 2: Kräfte im Alltag (Gewichtskraft, Federkraft, Zerlegung, Reibung, Grundkräfte)
 # =====================================================================================================================
 T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?
 
@@ -432,42 +432,6 @@ Er **haftet**: Die Stelle, die gerade den Boden berührt, steht für einen Momen
 
 A('Übung 2: Hang und Reibung', ['ph1-kr-hang-mc', 'ph1-kr-haft-tab'])
 
-T('Drehmoment: die Wippe', """**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.
-
-[[Animation wippen]]
-
-[[Klick]]
-
-| | Kraft F | Abstand r | F · r |
-| Tom | 400 N | 1,5 m | 600 N·m |
-| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |
-| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |
-| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |
-
-[[Klick]]
-
-Nicht die Kraft allein zählt, sondern **Kraft mal Abstand**.
-
-[[Klick]]
-
-> **Drehmoment:**
-> [[Skizze ph-mb-hebel]]
-> ~ M = F · r
-> | Zeichen | Bedeutung | Einheit |
-> | M | Drehmoment | N · m |
-> | F | Kraft | N |
-> | r | Hebelarm: Abstand der Kraft vom Drehpunkt | m |
-> **Hebelgesetz (Gleichgewicht):**
-> ~ F₁ · r₁ = F₂ · r₂
-
-[[Klick]]
-
-**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.
-
-[[Klick]]
-
-**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen.""")
-
 T('Die vier Grundkräfte', """**Zwei Kräfte haben fast dieselbe Formel:**
 
 | | Gravitation | elektrische Kraft (Coulomb) |
@@ -498,24 +462,21 @@ Weil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich ni
 
 Alle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome.""")
 
-A('Übung 3: Hebel und Grundkräfte', ['d-wippe', 'ph1-kr-grundkraefte-zuord'])
-
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Masse | kg, überall gleich, Maß für Trägheit und Schwere |
 > | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |
 > | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |
 > | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normalkraft F_N = F_G · cos α |
 > | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |
-> | Drehmoment | M = F · r; Gleichgewicht, wenn links = rechts |
 > | Grundkräfte | Gravitation, elektromagnetisch, stark, schwach; Alltagskräfte sind elektromagnetisch |
 
 **Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist.""")
 
-A('Selbsttest', ['ph1-kr-st-waage-mc', 'ph1-kr-st-hebel', 'ph1-kr-st-stellung-mc'])
+A('Selbsttest', ['ph1-kr-st-waage-mc', 'ph1-kr-grundkraefte-zuord', 'ph1-kr-st-stellung-mc'])
 
 PF('kraefte', 'Kräfte im Alltag',
-   'Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte.',
+   'Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung und die vier Grundkräfte.',
    'Kräfte')
-PK('kraefte', 'Kräfte im Alltag', ['k-feder-graph', 'ph1-pk-kr-hooke', 'k-mond', 'ph1-pk-kr-mars', 'ph1-kr-reibung', 'ph1-pk-kr-reibung-mc', 'ph1-pk-kr-nuss', 'ph1-pk-kr-vergleich-zuord', 'ph1-pk-kr-klick'], 'Kräfte')
+PK('kraefte', 'Kräfte im Alltag', ['k-feder-graph', 'ph1-pk-kr-hooke', 'k-mond', 'ph1-pk-kr-mars', 'ph1-kr-reibung', 'ph1-pk-kr-reibung-mc', 'ph1-pk-kr-vergleich-zuord', 'ph1-pk-kr-klick'], 'Kräfte')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE
