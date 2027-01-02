@@ -840,7 +840,7 @@ T('Rechenbeispiel: der Klippensprung', """**Eine Klippenspringerin springt ins M
 
 Sie muss mit mehr als 3 m/s wegspringen, das sind rund 11 km/h: ein paar flotte Laufschritte Anlauf.""")
 
-T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?
+T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du? Die Bälle landen hier auf derselben Höhe, auf der sie abgeworfen werden.
 
 [[Animation wurfdrei]]
 
@@ -852,7 +852,7 @@ T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen
 
 [[Klick]]
 
-Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.
+Am weitesten fliegt der Ball bei **45°**. Das gilt, wenn Abwurf und Landung **gleich hoch** sind. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.
 
 [[Klick]]
 
@@ -860,14 +860,14 @@ Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich we
 
 > **Schiefer Wurf** (auch: schräger Wurf)**:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
 > Die Bahn ist eine **Parabel**.
-> Ohne Luftwiderstand ist die Wurfweite bei **45°** am größten.
+> Sind Abwurf und Landung **gleich hoch**, ist die Wurfweite ohne Luftwiderstand bei **45°** am größten.
 
 [[Klick]]
 
 **Im Sport ist der beste Winkel meistens kleiner. Warum?**
 
 | Sportart | Winkel | Grund |
-| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt schon in 2 m Höhe los. |
+| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt in 2 m Höhe los, landet aber am Boden. |
 | Weitsprung | etwa 20° | [[+]] Das Tempo kommt aus dem Anlauf. Wer steiler abspringt, bremst sich ab. |""")
 
 T('Der Affenschuss', """**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.
@@ -903,7 +903,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Luftwiderstand | wächst mit v; Endgeschwindigkeit, wenn Luftwiderstand = Gewichtskraft (Fallschirm) |
 > | Unabhängigkeitsprinzip | waagrechte und senkrechte Bewegung stören einander nicht; Wurfbahn = Parabel |
 > | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |
-> | schiefer Wurf | größte Weite bei 45°; 30° und 60° gleich weit; Sport: Winkel kleiner wegen Anlauf |
+> | schiefer Wurf | größte Weite bei 45°, wenn Abwurf und Landung gleich hoch sind; 30° und 60° gleich weit; im Sport meistens kleinerer Winkel |
 
 **Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Münzen geglaubt? Formuliere in einem Satz, was dich überzeugt hat.
 

@@ -298,7 +298,7 @@ ANIM.wurfpaar={unter:'Mia lässt den blauen Ball fallen und wirft im selben Mome
     text(t,fertig){return!t?['Welcher Ball ist zuerst unten?','Entscheide dich, dann drück auf den Knopf.']:fertig?[`Beide nach 1 s unten, der rote ${v0} m weiter weg`,v0===4?'Probiere ein anderes Tempo: Ändert sich die Fallzeit?':v0===2?'Langsamer geworfen: gleiche Fallzeit, halbe Weite.':'Kräftiger geworfen: gleiche Fallzeit, größere Weite.']:['In jedem Moment gleich hoch','Der blaue Pfeil (nach unten) wird bei beiden gleich länger, der rote (zur Seite) bleibt gleich lang.']}})}};
 
 /* ---------- Bewegungen 2: drei Würfe mit 30°, 45° und 60° gleichzeitig ---------- */
-ANIM.wurfdrei={unter:'Tom schießt drei Bälle gleichzeitig mit 10 m/s ab: 30° (grün), 45° (rot) und 60° (blau). Zeitlupe, ohne Luftwiderstand.',init(box){
+ANIM.wurfdrei={unter:'Tom schießt drei Bälle gleichzeitig mit 10 m/s ab: 30° (grün), 45° (rot) und 60° (blau). Abwurf und Landung sind gleich hoch. Zeitlupe, ohne Luftwiderstand.',init(box){
   const L=[[30,PH_G,'30°'],[45,PH_R,'45°'],[60,PH_V,'60°']].map(([w,c,n])=>{const r=w*Math.PI/180;return{w,c,n,vx:10*Math.cos(r),vy:10*Math.sin(r),T:2*Math.sin(r),b:20*Math.sin(r)*Math.cos(r)}}),X=m=>40+m*29,Y=h=>172-h*29,TE=1.85;
   phSzene(box,{h:226,T:TE,tempo:0.4,start:'▶ Alle drei schießen',mal(t,fertig,lauf){let s=phRe(0,0,360,172,'#eaf2f8')+phRe(0,172,360,54,'#a9dfbf')+svgL(0,172,360,172,PH_G,2);
       for(let m=0;m<=10;m+=2)s+=svgL(X(m),172,X(m),179,'#1d6b3a',1.6)+svgT(X(m),193,m+(m===10?' m':''),{s:13,a:'middle',c:'#145a32'});
